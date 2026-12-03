@@ -151,7 +151,7 @@ let starSectionObserver = null
 
 const GITHUB_REPO = 'AlkaidLab/foundation-sunshine'
 const GITHUB_REPO_URL = `https://github.com/${GITHUB_REPO}`
-const BILIBILI_SPACE_URL = 'https://space.bilibili.com/3690974838524514'
+const BILIBILI_SPACE_URL = 'https://space.bilibili.com/3747591091129910'
 const INITIAL_SUNSHINE_URLS = getReleaseDownloadUrls('sunshine', currentLang.value)
 const STAR_REPO_URL = 'https://github.com/AlkaidLab/foundation-sunshine'
 const STAR_HISTORY_REPO = 'AlkaidLab/foundation-sunshine'
