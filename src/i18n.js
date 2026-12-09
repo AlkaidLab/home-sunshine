@@ -25,7 +25,7 @@ export const translations = {
       start: '开始串流！',
       github: 'GitHub 仓库',
       bilibili: '关注 B 站',
-      intro: ['瑶光流梦提供增强版 Sunshine 与多平台 Moonlight 客户端，', '从游戏电脑到手边设备，持续打磨画质、操控与连接体验。'],
+      intro: ['在基地串流官网下载 Foundation Sunshine 和 Moonlight V+，', '把电脑游戏串流到手机、平板或电视，打造私人云电脑。'],
       tags: ['HDR 画面优化', '自定义触控', '虚拟显示器'],
       metrics: '已有 1 万+ 位玩家点亮 Star，下载量 100 万+ 次',
       note: '使用时，需要你的游戏电脑保持开机并联网。',

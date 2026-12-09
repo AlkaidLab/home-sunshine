@@ -1,4 +1,5 @@
 ---
+title: 基地版 Sunshine 与 Moonlight V+ 串流入门
 description: 从安装 Foundation Sunshine 和 Moonlight 到 PIN 配对、连接 Desktop，完成第一次有画面、声音和操作的局域网串流。
 ---
 
@@ -6,7 +7,7 @@ description: 从安装 Foundation Sunshine 和 Moonlight 到 PIN 配对、连接
 
 游戏运行在 Windows 电脑上，Sunshine 把画面和声音发给手机、平板、电视或另一台电脑；Moonlight 把你的操作传回去。下文把 Windows 电脑叫作**主机／服务端**，手边游玩的设备叫作**客户端**。
 
-欢迎使用 Foundation Sunshine（基地版）和配套 Moonlight 客户端。先按本章完成局域网串流，确认画面、声音和操作正常，再按设备条件开启增强功能。
+在游戏电脑上安装 Foundation Sunshine（基地版 Sunshine，也叫基地 Sunshine）。如果使用基地版 Moonlight 客户端，请按游玩设备选择对应的 Moonlight V+（简称 V+）版本。先按本章完成局域网串流，确认画面、声音和操作正常，再按设备条件开启增强功能。
 
 本手册适用于 [Foundation Sunshine 2026.1011](https://github.com/AlkaidLab/foundation-sunshine/releases/tag/v2026.1011.150654.%E6%9D%82%E9%B1%BC)、[Android V+ 12.13.0](https://github.com/qiin2333/moonlight-vplus/releases/tag/v12.13.0) 和 [PC V+ 6.5.0](https://github.com/qiin2333/moonlight-qt/releases/tag/v6.5.0)。截图在图注中标明版本，测试版界面可能与正式版略有不同。日常使用建议从正式发行入口下载安装包。
 

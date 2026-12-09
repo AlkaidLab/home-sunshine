@@ -4,7 +4,7 @@
  */
 
 export const SITE_URL = 'https://www.alkaidlab.com'
-export const OG_IMAGE = `${SITE_URL}/log.png`
+export const OG_IMAGE = `${SITE_URL}/share-logo.png`
 
 export const LANGUAGES = ['zh', 'en']
 
@@ -21,9 +21,9 @@ export const HTML_LANG = {
 
 export const siteMeta = {
   zh: {
-    title: '瑶光流梦 - 让游戏串流更优雅',
+    title: 'AlkaidLab 瑶光流梦 · 基地串流官网｜Foundation Sunshine 与 Moonlight V+',
     description:
-      '瑶光流梦是基于 LizardByte/Sunshine 官方分支修改的自托管游戏串流服务端，提供 HDR 友好支持、内置虚拟显示器、远程麦克风与高级控制面板，配合 Moonlight 客户端实现低延迟串流。',
+      '基地串流官网提供 Foundation Sunshine（基地版 Sunshine）和 Moonlight V+ 客户端。服务端基于 LizardByte/Sunshine 开发，提供 HDR 友好支持、内置虚拟显示器、远程麦克风与高级控制面板，配合 Moonlight 客户端实现低延迟串流。',
     keywords:
       'AlkaidLab,瑶光流梦,游戏串流,Sunshine,Moonlight,HDR串流,虚拟显示器,远程串流,游戏流媒体,串流服务端',
     ogLocale: 'zh_CN',
