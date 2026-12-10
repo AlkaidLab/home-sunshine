@@ -24,6 +24,8 @@ function fixture({ pages = { [`${origin}/`]: digest }, previous, checks = [cf()]
     calls.push(url)
     const reply = (data, status = 200) => new Response(JSON.stringify(data), { status })
     if (url.hostname === 'data.zz.baidu.com') {
+      assert.ok(String(input).includes(`?site=${origin}&token=`), 'Baidu requires the unescaped site origin')
+      assert.ok(!String(input).includes('site=https%3A'), 'do not reserialize site with URLSearchParams')
       const batch = options.body.split('\n')
       submitted.push(batch)
       return reply(accept(batch, submitted.length))

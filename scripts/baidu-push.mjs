@@ -35,9 +35,9 @@ export function deploymentStatus(checks) {
 export async function pushBatch(urls, token, request = fetch) {
   // Use the endpoint published in Baidu's resource console. Its HTTPS hostname
   // currently has no matching certificate; never disable TLS verification.
-  const endpoint = new URL('http://data.zz.baidu.com/urls')
-  endpoint.searchParams.set('site', SITE_URL)
-  endpoint.searchParams.set('token', token)
+  // Baidu's legacy parser expects the site origin verbatim, as shown by its
+  // console. URLSearchParams encodes :// and causes "site init fail".
+  const endpoint = `http://data.zz.baidu.com/urls?site=${SITE_URL}&token=${encodeURIComponent(token)}`
   let response
   try {
     response = await request(endpoint, {
@@ -50,7 +50,9 @@ export async function pushBatch(urls, token, request = fetch) {
   if (!response.ok || result.error || result.success !== urls.length ||
       result.not_same_site?.length || result.not_valid?.length) {
     // Never log the response body or request URL: either can contain the token.
-    throw new Error(`Baidu did not accept the complete batch (HTTP ${response.status}, accepted ${Number(result.success) || 0}/${urls.length}, error ${Number(result.error) || 0})`)
+    const knownReasons = ['site init fail', 'site error', 'over quota', 'token is need', 'token error', 'empty content']
+    const reason = knownReasons.includes(result.message) ? `, ${result.message}` : ''
+    throw new Error(`Baidu did not accept the complete batch (HTTP ${response.status}, accepted ${Number(result.success) || 0}/${urls.length}, error ${Number(result.error) || 0}${reason})`)
   }
   return result
 }
