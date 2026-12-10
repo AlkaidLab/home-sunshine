@@ -153,6 +153,18 @@ Markdown 源文件保存在 `docs/`，文档首页为 `docs/index.md`。已有�
 
 测试会递归覆盖全部 Markdown 页面，检查四类导航、内部链接、章节锚点、嵌套目录 canonical、搜索索引、sitemap 和中英文首页的新手册入口。
 
+### 百度 API 自动推送
+
+`.github/workflows/ci.yml` 的 `baidu` 任务只在 `main` 的生产发布中运行，依赖完整构建和测试通过。它等待 **同一提交** 的 Cloudflare Pages 检查成功，并核对生产域名 `/baidu-manifest.json` 中的提交 SHA；部署失败、尚未上线或已被新提交替代时不推送。该清单由完整构建的最后一步 `npm run seo:manifest` 自动生成。
+
+清单从两份 Sitemap 读取实际发布地址，并对页面正文、SEO 元信息、链接和图片引用计算摘要。脚本和样式包的构建噪声、Vue hydration 标记不计入变化；正文、标题、描述及内容图片更新会触发推送。首次启用提交当前全部页面，之后只提交新增或摘要变化的页面，不提交已删除页面。
+
+推送 Token 使用仓库 Secret **`BAIDU_PUSH_TOKEN`**，不放在源码、前端产物、清单或日志中。接口使用百度后台公布的 `http://data.zz.baidu.com/urls`；当前该主机的 HTTPS 证书不匹配，代码不会关闭证书验证。此官方 HTTP 接口的 Token 与请求不受 TLS 保护。
+
+已接收页面的摘要持久保存在 **`codex/baidu-push-state`** 分支的 `baidu-state.json` 中，构建任务只读仓库，推送任务单独拥有写入此状态所需的 `contents: write` 和查询部署所需的 `checks: read`。状态提交带 `[CF-Pages-Skip]`，不发布状态分支。不要删除或手动编辑此分支；删除会使下一轮重新全量初始化。每批最多 100 个地址，只有百度完整接收该批才保存其状态；失败或配额不足使任务失败，保留已确认批次，下次只重试待提交页面。
+
+在 GitHub Actions 的 **Build and verify → Run workflow → main** 可以手动重试，无需重新部署。日志和任务摘要会显示提交数量、链接、剩余配额及失败原因；API 接收成功不等于已被百度索引。没有内容变化时不调用百度接口。
+
 ## 项目结构
 
 ```

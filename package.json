@@ -8,12 +8,14 @@
   "scripts": {
     "dev": "vite",
     "docs:dev": "vitepress dev docs",
-    "build": "npm run build:client && npm run build:ssr && npm run prerender && npm run build:docs",
+    "build": "npm run build:client && npm run build:ssr && npm run prerender && npm run build:docs && npm run seo:manifest",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.js --outDir dist-ssr",
     "prerender": "node scripts/prerender.mjs",
     "build:docs": "vitepress build docs",
-    "test": "node --test tests/downloads.test.mjs tests/docs.test.mjs",
+    "test": "node --test tests/downloads.test.mjs tests/docs.test.mjs tests/baidu.test.mjs",
+    "seo:manifest": "node scripts/baidu-manifest.mjs",
+    "seo:push": "node scripts/baidu-push.mjs",
     "test:docs": "node --test tests/docs.test.mjs",
     "preview": "vite preview"
   },

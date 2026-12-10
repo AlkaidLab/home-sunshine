@@ -6,6 +6,7 @@ on:
       - main
       - master
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,3 +33,26 @@ jobs:
 
       - name: Verify downloads, deployment output, document links and search
         run: npm test
+
+  baidu:
+    name: Push changed pages to Baidu after production deployment
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      checks: read
+    concurrency:
+      group: baidu-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Wait for live production commit and submit changed URLs
+        run: npm run seo:push
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
