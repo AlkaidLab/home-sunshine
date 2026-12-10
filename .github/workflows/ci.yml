@@ -7,12 +7,16 @@ on:
       - master
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Retry only pending changes after Baidu's daily quota resets (09:20 HKT).
+    - cron: '20 1 * * *'
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
 
     steps:
@@ -37,7 +41,10 @@ jobs:
   baidu:
     name: Push changed pages to Baidu after production deployment
     needs: build
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      ((needs.build.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       github.event_name == 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:

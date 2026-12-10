@@ -52,7 +52,9 @@ export async function pushBatch(urls, token, request = fetch) {
     // Never log the response body or request URL: either can contain the token.
     const knownReasons = ['site init fail', 'site error', 'over quota', 'token is need', 'token error', 'empty content']
     const reason = knownReasons.includes(result.message) ? `, ${result.message}` : ''
-    throw new Error(`Baidu did not accept the complete batch (HTTP ${response.status}, accepted ${Number(result.success) || 0}/${urls.length}, error ${Number(result.error) || 0}${reason})`)
+    const error = new Error(`Baidu did not accept the complete batch (HTTP ${response.status}, accepted ${Number(result.success) || 0}/${urls.length}, error ${Number(result.error) || 0}${reason})`)
+    error.quotaExceeded = result.error === 400 && result.message === 'over quota'
+    throw error
   }
   return result
 }
@@ -126,14 +128,30 @@ export async function run({ env = process.env, request = fetch, sleep = ms => ne
     stateFile = { sha: saved.content.sha }
   }
   const accepted = { ...previous.pages }
-  for (let index = 0; index < urls.length; index += 100) {
+  const defer = async pending => {
+    await summary(`::warning::Daily Baidu quota exhausted; ${pending} pages remain pending. The daily retry will resume from confirmed state.`)
+    return { pending }
+  }
+  let batchSize = Math.min(100, urls.length)
+  for (let index = 0; index < urls.length;) {
     if (!await current()) return summary('Stopped: a newer main commit superseded this deployment; accepted batches were checkpointed.')
-    const batch = urls.slice(index, index + 100)
-    const result = await pushBatch(batch, env.BAIDU_PUSH_TOKEN, request)
+    const batch = urls.slice(index, index + batchSize)
+    let result
+    try { result = await pushBatch(batch, env.BAIDU_PUSH_TOKEN, request) } catch (error) {
+      if (!error.quotaExceeded) throw error
+      if (batchSize === 1) return defer(urls.length - index)
+      batchSize = Math.max(1, Math.floor(batchSize / 2))
+      continue
+    }
     for (const url of batch) accepted[url] = manifest.pages[url]
     await save({ version: 1, commit, pages: accepted })
     await summary(`Baidu accepted ${batch.length} URLs; remaining daily quota: ${Number(result.remain) || 0}.`)
     for (const url of batch) log(url)
+    index += batch.length
+    if (index < urls.length && Number.isInteger(result.remain)) {
+      if (result.remain === 0) return defer(urls.length - index)
+      batchSize = Math.min(batchSize, result.remain)
+    }
   }
   // Drop removed URLs only after every changed page has been accepted.
   if (JSON.stringify(accepted) !== JSON.stringify(manifest.pages)) await save(manifest)

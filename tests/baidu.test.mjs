@@ -143,6 +143,28 @@ test('confirmed batches survive a later failure, so the next run retries only pe
   assert.deepEqual(retry.saved.at(-1).pages, pages)
 })
 
+test('limited daily quota shrinks batches and preserves a backlog for the next run', async () => {
+  const pages = Object.fromEntries(Array.from({ length: 5 }, (_, i) => [`${origin}/page-${i}`, digest]))
+  let quota = 2
+  const f = fixture({ pages, accept: batch => {
+    if (batch.length > quota) return { error: 400, message: 'over quota' }
+    quota -= batch.length
+    return { success: batch.length, remain: quota }
+  } })
+  const result = await run(f.options)
+  assert.equal(result.pending, 3)
+  assert.equal(Object.keys(f.saved.at(-1).pages).length, 2)
+  const retry = fixture({ pages, previous: f.saved.at(-1).pages })
+  await run(retry.options)
+  assert.equal(retry.submitted.flat().length, 3)
+})
+
+test('zero daily quota leaves every changed page pending and never advances state', async () => {
+  const f = fixture({ accept: () => ({ error: 400, message: 'over quota' }) })
+  assert.equal((await run(f.options)).pending, 1)
+  assert.equal(f.saved.length, 0)
+})
+
 test('request failures redact credentials and missing secrets fail before sending', async () => {
   await assert.rejects(pushBatch(['a'], 'secret', async () => { throw Error('https://example?token=secret') }),
     error => !error.message.includes('secret'))
