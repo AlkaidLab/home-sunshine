@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
-import { SITE_URL, CN_SITE_URL, absoluteUrl, ogImageFor } from '../../src/site-meta.js'
+import { SITE_URL, OG_IMAGE } from '../../src/site-meta.js'
 import { tokenizeSearch } from './search.js'
 import { manualNavigation, englishManualNavigation } from './manual-nav.js'
 import { hasEnglishTranslation } from '../../src/docs-links.js'
@@ -106,25 +106,26 @@ export default defineConfig({
       }
     } catch {}`,
     ],
-    ['link', { rel: 'icon', type: 'image/webp', href: '/favicon.webp' }],
+    ['link', { rel: 'icon', type: 'image/webp', href: `${SITE_URL}/favicon.webp` }],
+    ['meta', { property: 'og:image', content: OG_IMAGE }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: OG_IMAGE }],
   ],
   transformHead({ pageData }) {
     const english = pageData.relativePath.startsWith('en/')
     const path = `/docs/${pageData.relativePath
       .replace(/(^|\/)index\.md$/, '$1')
       .replace(/\.md$/, '.html')}`
-    const canonical = absoluteUrl(path)
-    const image = ogImageFor(english ? 'en' : 'zh')
+    const canonical = `${SITE_URL}${path}`
     const title = `${pageData.title} - ${english ? 'AlkaidLab' : '瑶光流梦'}`
     const counterpart = path.replace(/^\/docs\/en\//, '/docs/').slice('/docs'.length)
     const alternates = hasEnglishTranslation(counterpart)
       ? [
-          ['link', { rel: 'alternate', hreflang: 'zh-CN', href: absoluteUrl(`/docs${counterpart}`) }],
-          ['link', { rel: 'alternate', hreflang: 'en', href: absoluteUrl(`/docs/en${counterpart}`) }],
+          ['link', { rel: 'alternate', hreflang: 'zh-CN', href: `${SITE_URL}/docs${counterpart}` }],
+          ['link', { rel: 'alternate', hreflang: 'en', href: `${SITE_URL}/docs/en${counterpart}` }],
           [
             'link',
-            { rel: 'alternate', hreflang: 'x-default', href: absoluteUrl(`/docs${counterpart}`) },
+            { rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/docs${counterpart}` },
           ],
         ]
       : []
@@ -141,20 +142,13 @@ export default defineConfig({
         },
       ],
       ['meta', { property: 'og:url', content: canonical }],
-      ['meta', { property: 'og:image', content: image }],
-      ['meta', { name: 'twitter:image', content: image }],
       ['meta', { property: 'og:title', content: title }],
       ['meta', { property: 'og:description', content: pageData.description }],
       ['meta', { name: 'twitter:title', content: title }],
       ['meta', { name: 'twitter:description', content: pageData.description }],
     ]
   },
-  sitemap: {
-    hostname: `${CN_SITE_URL}/docs/`,
-    transformItems: items => items
-      .filter(item => !/^\/?(?:docs\/)?en\//.test(item.url))
-      .map(item => ({ ...item, url: item.url.replace(/\.html$/, '') })),
-  },
+  sitemap: { hostname: `${SITE_URL}/docs/` },
   themeConfig: {
     // Until every chapter is translated, the language menu opens the locale home.
     // Chapter links use the published-translation registry instead of guessing URLs.
@@ -185,7 +179,7 @@ export default defineConfig({
         link: '/getting-started/',
         activeMatch: '/(getting-started|server|clients|troubleshooting)/',
       },
-      { text: '返回官网', link: CN_SITE_URL, target: '_self' },
+      { text: '返回官网', link: SITE_URL, target: '_self' },
     ],
     sidebar: [
       { text: '文档中心', link: '/' },

@@ -4,9 +4,7 @@
  */
 
 export const SITE_URL = 'https://www.alkaidlab.com'
-export const CN_SITE_URL = 'https://www.alkaidlab.cn'
-export const siteOrigin = lang => lang === 'en' ? SITE_URL : CN_SITE_URL
-export const ogImageFor = lang => `${siteOrigin(lang)}/share-logo.png`
+export const OG_IMAGE = `${SITE_URL}/share-logo.png`
 
 export const LANGUAGES = ['zh', 'en']
 
@@ -25,7 +23,7 @@ export const siteMeta = {
   zh: {
     title: 'AlkaidLab 瑶光流梦 · 基地串流官网｜Foundation Sunshine 与 Moonlight V+',
     description:
-      '下载 Foundation Sunshine（Sunshine 基地版）和 Moonlight V+，将电脑游戏低延迟串流到手机、平板、电视等设备。支持 HDR、虚拟显示器及远程麦克风，提供安装教程与常见问题解答。',
+      '基地串流官网提供 Foundation Sunshine（基地版 Sunshine）和 Moonlight V+ 客户端。服务端基于 LizardByte/Sunshine 开发，提供 HDR 友好支持、内置虚拟显示器、远程麦克风与高级控制面板，配合 Moonlight 客户端实现低延迟串流。',
     keywords:
       'AlkaidLab,瑶光流梦,游戏串流,Sunshine,Moonlight,HDR串流,虚拟显示器,远程串流,游戏流媒体,串流服务端',
     ogLocale: 'zh_CN',
@@ -44,13 +42,8 @@ export const siteMeta = {
   },
 }
 
-// Both domains serve the same static build. Only one canonical per language.
-// Pages redirects .html to extensionless URLs; keep internal legacy links intact.
-export const absoluteUrl = (path = '/') => {
-  const pathname = (path.startsWith('/') ? path : `/${path}`).replace(/\.html$/, '')
-  const lang = /^\/(?:docs\/)?en(?:\/|$)/.test(pathname) ? 'en' : 'zh'
-  return `${siteOrigin(lang)}${pathname}`
-}
+export const absoluteUrl = (path = '/') =>
+  `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 
 /** 结构化数据：这是一个可下载的 Windows 软件，用 SoftwareApplication 最贴切。 */
 export const buildJsonLd = (lang) => {
@@ -65,7 +58,7 @@ export const buildJsonLd = (lang) => {
       alternateName: lang === 'zh' ? 'AlkaidLab Sunshine' : '瑶光流梦',
       description: meta.description,
       url,
-      image: ogImageFor(lang),
+      image: OG_IMAGE,
       applicationCategory: 'MultimediaApplication',
       operatingSystem: 'Windows 10 22H2 or later',
       softwareRequirements:
@@ -97,7 +90,7 @@ export const buildJsonLd = (lang) => {
         '@type': 'Organization',
         name: 'AlkaidLab',
         url: SITE_URL,
-        logo: ogImageFor(lang),
+        logo: OG_IMAGE,
       },
     },
   ]

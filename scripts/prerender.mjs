@@ -5,14 +5,12 @@ import {
   HTML_LANG,
   LANGUAGES,
   LANG_PATHS,
-  ogImageFor,
+  OG_IMAGE,
   SITE_URL,
-  CN_SITE_URL,
   absoluteUrl,
   buildJsonLd,
   siteMeta,
 } from '../src/site-meta.js'
-import { englishDocsPaths } from '../src/docs-links.js'
 
 const rootDir = process.cwd()
 const distDir = resolve(rootDir, 'dist')
@@ -58,7 +56,7 @@ const buildHead = (lang) => {
     `    <meta property="og:title" content="${escapeAttr(meta.title)}">`,
     `    <meta property="og:description" content="${escapeAttr(meta.description)}">`,
     `    <meta property="og:url" content="${canonical}">`,
-    `    <meta property="og:image" content="${ogImageFor(lang)}">`,
+    `    <meta property="og:image" content="${OG_IMAGE}">`,
     `    <meta property="og:image:width" content="320">`,
     `    <meta property="og:image:height" content="320">`,
     `    <meta property="og:locale" content="${meta.ogLocale}">`,
@@ -68,7 +66,7 @@ const buildHead = (lang) => {
     `    <meta name="twitter:card" content="summary_large_image">`,
     `    <meta name="twitter:title" content="${escapeAttr(meta.title)}">`,
     `    <meta name="twitter:description" content="${escapeAttr(meta.description)}">`,
-    `    <meta name="twitter:image" content="${ogImageFor(lang)}">`,
+    `    <meta name="twitter:image" content="${OG_IMAGE}">`,
     '',
     '    <!-- Structured data -->',
     `    <script type="application/ld+json">${serializeJsonLd(buildJsonLd(lang))}</script>`,
@@ -92,25 +90,25 @@ const renderPage = async (render, template, lang) => {
     )
 }
 
-const buildSitemap = (lang) => {
+const buildSitemap = () => {
+  // 两个语言首页互为 hreflang 备选，其余是独立的静态页。
   const alternates = LANGUAGES.map(
     code =>
       `    <xhtml:link rel="alternate" hreflang="${HTML_LANG[code]}" href="${absoluteUrl(LANG_PATHS[code])}"/>`,
   ).join('\n')
 
-  const home = `  <url>\n    <loc>${absoluteUrl(LANG_PATHS[lang])}</loc>\n${alternates}\n  </url>`
-  // Chinese docs retain the native VitePress sitemap. The existing translation
-  // registry supplies English docs to the .com root sitemap.
-  const pages = lang === 'en'
-    ? englishDocsPaths.map(path => `/docs/en${path}`)
-    : ['/audio-haptics-demo.html']
-  const entries = pages.map(
+  const localizedHomes = LANGUAGES.map(
+    lang =>
+      `  <url>\n    <loc>${absoluteUrl(LANG_PATHS[lang])}</loc>\n${alternates}\n  </url>`,
+  )
+
+  const standalonePages = ['/audio-haptics-demo.html'].map(
     path => `  <url>\n    <loc>${absoluteUrl(path)}</loc>\n  </url>`,
   )
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[home, ...entries].join('\n')}
+${[...localizedHomes, ...standalonePages].join('\n')}
 </urlset>
 `
 }
@@ -136,11 +134,10 @@ try {
     console.log(`Prerendered ${LANG_PATHS[lang]}`)
   }
 
-  await writeFile(resolve(distDir, 'sitemap.xml'), buildSitemap('en'), 'utf8')
-  await writeFile(resolve(distDir, 'sitemap-cn.xml'), buildSitemap('zh'), 'utf8')
+  await writeFile(resolve(distDir, 'sitemap.xml'), buildSitemap(), 'utf8')
   await writeFile(
     resolve(distDir, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${CN_SITE_URL}/sitemap-cn.xml\nSitemap: ${CN_SITE_URL}/docs/sitemap.xml\n`,
+    `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/docs/sitemap.xml\n`,
     'utf8',
   )
   console.log('Wrote sitemap.xml and robots.txt')
