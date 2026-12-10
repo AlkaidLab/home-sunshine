@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 import { runInNewContext } from 'node:vm'
 import test from 'node:test'
 import config from '../docs/.vitepress/config.js'
-import { SITE_URL, CN_SITE_URL } from '../src/site-meta.js'
+import { SITE_URL } from '../src/site-meta.js'
 import { docsUrl, englishDocsPaths, localizedDocPath } from '../src/docs-links.js'
 import { tokenizeSearch } from '../docs/.vitepress/search.js'
 
@@ -25,7 +25,7 @@ async function findMarkdownPages(directory, prefix = '') {
 }
 const pages = await findMarkdownPages(resolve(rootDir, 'docs'))
 const pagePath = page => `/docs/${page.replace(/(^|\/)index\.html$/, '$1')}`
-const canonicalDoc = page => `${page.startsWith('en/') ? SITE_URL : CN_SITE_URL}${pagePath(page).replace(/\.html$/, '')}`
+const canonicalDoc = page => `${SITE_URL}${pagePath(page).replace(/\.html$/, '')}`
 const htmlByPage = new Map(await Promise.all(pages.map(async page =>
   [page, await readFile(resolve(docsDir, page), 'utf8')],
 )))
@@ -89,6 +89,7 @@ test('all source documents have rendered pages, descriptions and correct canonic
     assert.match(html, /<h1\b[^>]*>[^<]+/u, page)
     assert.match(html, /<meta name="description" content="[^"]+"/u, page)
     assert.ok(html.includes(`<link rel="canonical" href="${canonicalDoc(page)}">`), page)
+    assert.ok(!html.includes('https://www.alkaidlab.cn'), `stale domain in ${page}`)
     assert.ok(!html.includes('本文档由瑶光流梦静态文档系统生成'), page)
   }
   assert.ok(htmlByPage.get(legacyPages[0]).includes('同机对照，逐步排除假设'))
@@ -211,18 +212,20 @@ test('the deployed search index finds Chinese text and mixed Chinese/English ter
 test('document sitemap uses /docs/ and is advertised by robots.txt', async () => {
   const sitemap = await readFile(resolve(docsDir, 'sitemap.xml'), 'utf8')
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu), match => match[1])
-  assert.deepEqual(urls.sort(), pages.filter(page => !page.startsWith('en/')).map(canonicalDoc).sort())
+  assert.deepEqual(urls.sort(), pages.map(canonicalDoc).sort())
   const robots = await readFile(resolve(rootDir, 'dist/robots.txt'), 'utf8')
   assert.ok(robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`))
-  assert.ok(robots.includes(`Sitemap: ${CN_SITE_URL}/sitemap-cn.xml`))
-  assert.ok(robots.includes(`Sitemap: ${CN_SITE_URL}/docs/sitemap.xml`))
+  assert.ok(robots.includes(`Sitemap: ${SITE_URL}/docs/sitemap.xml`))
+  assert.ok(!robots.includes('alkaidlab.cn'))
+  assert.ok(!sitemap.includes('alkaidlab.cn'), 'alternate document URLs must also use .com')
   const locs = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => match[1]).sort()
   const cn = await readFile(resolve(rootDir, 'dist/sitemap-cn.xml'), 'utf8')
-  const en = await readFile(resolve(rootDir, 'dist/sitemap.xml'), 'utf8')
-  assert.deepEqual(locs(cn), [`${CN_SITE_URL}/`, `${CN_SITE_URL}/audio-haptics-demo`].sort())
-  assert.deepEqual(locs(en), [`${SITE_URL}/en/`, ...pages.filter(page => page.startsWith('en/')).map(canonicalDoc)].sort())
+  const rootMap = await readFile(resolve(rootDir, 'dist/sitemap.xml'), 'utf8')
+  assert.deepEqual(locs(cn), [`${SITE_URL}/`, `${SITE_URL}/audio-haptics-demo`].sort())
+  assert.deepEqual(locs(rootMap), [`${SITE_URL}/`, `${SITE_URL}/en/`, `${SITE_URL}/audio-haptics-demo`].sort())
+  for (const xml of [cn, rootMap]) assert.ok(!xml.includes('alkaidlab.cn'))
   const demo = await readFile(resolve(rootDir, 'dist/audio-haptics-demo.html'), 'utf8')
-  assert.ok(demo.includes(`<link rel="canonical" href="${CN_SITE_URL}/audio-haptics-demo">`))
+  assert.ok(demo.includes(`<link rel="canonical" href="${SITE_URL}/audio-haptics-demo">`))
 })
 
 test('published English translations have stable routes, localized UI and reciprocal SEO links', () => {
@@ -274,8 +277,10 @@ test('building docs preserves both prerendered homepages', async () => {
   for (const [page, lang] of [['index.html', 'zh'], ['en/index.html', 'en']]) {
     const html = await readFile(resolve(rootDir, 'dist', page), 'utf8')
     assert.ok(html.includes(`data-prerendered data-lang="${lang}"`), page)
-    assert.ok(html.includes(`<link rel="canonical" href="${lang === 'en' ? SITE_URL + '/en/' : CN_SITE_URL + '/'}">`), page)
-    assert.ok(html.includes(`hreflang="zh-CN" href="${CN_SITE_URL}/"`), page)
+    assert.ok(!html.includes('https://www.alkaidlab.cn'), `stale homepage metadata in ${page}`)
+    assert.ok(html.includes('<meta name="baidu-site-verification" content="codeva-bjrgYrpRaY"'), page)
+    assert.ok(html.includes(`<link rel="canonical" href="${lang === 'en' ? SITE_URL + '/en/' : SITE_URL + '/'}">`), page)
+    assert.ok(html.includes(`hreflang="zh-CN" href="${SITE_URL}/"`), page)
     assert.ok(html.includes(`hreflang="en" href="${SITE_URL}/en/"`), page)
     assert.ok(html.includes(`href="${docsUrl(lang)}"`), page)
     assert.ok(html.includes(`href="${docsUrl(lang, '/getting-started/')}"`), page)

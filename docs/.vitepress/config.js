@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
-import { SITE_URL, CN_SITE_URL, absoluteUrl, ogImageFor } from '../../src/site-meta.js'
+import { SITE_URL, absoluteUrl, ogImageFor } from '../../src/site-meta.js'
 import { tokenizeSearch } from './search.js'
 import { manualNavigation, englishManualNavigation } from './manual-nav.js'
 import { hasEnglishTranslation } from '../../src/docs-links.js'
@@ -150,9 +150,8 @@ export default defineConfig({
     ]
   },
   sitemap: {
-    hostname: `${CN_SITE_URL}/docs/`,
+    hostname: `${SITE_URL}/docs/`,
     transformItems: items => items
-      .filter(item => !/^\/?(?:docs\/)?en\//.test(item.url))
       .map(item => ({ ...item, url: item.url.replace(/\.html$/, '') })),
   },
   themeConfig: {
@@ -185,7 +184,7 @@ export default defineConfig({
         link: '/getting-started/',
         activeMatch: '/(getting-started|server|clients|troubleshooting)/',
       },
-      { text: '返回官网', link: CN_SITE_URL, target: '_self' },
+      { text: '返回官网', link: SITE_URL, target: '_self' },
     ],
     sidebar: [
       { text: '文档中心', link: '/' },

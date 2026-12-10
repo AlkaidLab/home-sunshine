@@ -4,9 +4,7 @@
  */
 
 export const SITE_URL = 'https://www.alkaidlab.com'
-export const CN_SITE_URL = 'https://www.alkaidlab.cn'
-export const siteOrigin = lang => lang === 'en' ? SITE_URL : CN_SITE_URL
-export const ogImageFor = lang => `${siteOrigin(lang)}/share-logo.png`
+export const ogImageFor = () => `${SITE_URL}/share-logo.png`
 
 export const LANGUAGES = ['zh', 'en']
 
@@ -44,12 +42,11 @@ export const siteMeta = {
   },
 }
 
-// Both domains serve the same static build. Only one canonical per language.
+// Both domains serve the same static build; .com is canonical for every language.
 // Pages redirects .html to extensionless URLs; keep internal legacy links intact.
 export const absoluteUrl = (path = '/') => {
   const pathname = (path.startsWith('/') ? path : `/${path}`).replace(/\.html$/, '')
-  const lang = /^\/(?:docs\/)?en(?:\/|$)/.test(pathname) ? 'en' : 'zh'
-  return `${siteOrigin(lang)}${pathname}`
+  return `${SITE_URL}${pathname}`
 }
 
 /** 结构化数据：这是一个可下载的 Windows 软件，用 SoftwareApplication 最贴切。 */
