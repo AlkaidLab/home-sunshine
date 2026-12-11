@@ -2,6 +2,15 @@
   "version": 1,
   "commit": "a65e2dc4d0d04c973ae237437c542e8689094fc1",
   "pages": {
-    "https://www.alkaidlab.com/": "a0be8ec8495604689d4818d7645a9353ef467b3701b4662b614a1472e7e1337c"
+    "https://www.alkaidlab.com/": "a0be8ec8495604689d4818d7645a9353ef467b3701b4662b614a1472e7e1337c",
+    "https://www.alkaidlab.com/audio-haptics-demo": "b627d222cee99d5cc91b9608c67aaa9fb82c110354e1cc9a279cddf6ae0ce599",
+    "https://www.alkaidlab.com/docs/": "9f41d8ad0a8c2d446b7b0e0fd38bbb285b47394b25d14d85a5d5d16700aa8f7d",
+    "https://www.alkaidlab.com/docs/clients/": "d140ace13b57f95d725bbcc02c51c9413a49355359d70c66d3cc5ec5083419dd",
+    "https://www.alkaidlab.com/docs/clients/advanced-video": "ad2dd29f96f9332971d3d47e73875a362b18ea774dd2a3b4e2c2a9119eaf3ec0",
+    "https://www.alkaidlab.com/docs/clients/android": "08d7c58dec3d56348ca625f5b0c1f5fa44be65626e3ce792f39b420eb72b5687",
+    "https://www.alkaidlab.com/docs/clients/controllers": "313a788c1ffba97ba104e066841d9dba12cc6f674425830117849a8f5bb06abe",
+    "https://www.alkaidlab.com/docs/clients/crown": "367581021acce1c0c91a5200d7fc68a617d4d79a56b4a39b9306241f915eff19",
+    "https://www.alkaidlab.com/docs/clients/desktop": "2ac20bea2e4af080a46a0d3f71e994e256143ed3ea89f63d2de97c881a8aab22",
+    "https://www.alkaidlab.com/docs/clients/harmony-apple": "1684bab3e66055d93dc6f5e56ba95ac29b1f7c5f39d1641048ec36fc6c8cdcb9"
   }
 }
