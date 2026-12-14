@@ -30,6 +30,8 @@
     "https://www.alkaidlab.com/docs/server/enhancements": "f4a223dad73405a15c22574b24f27e3d5791a583035807b9f9825ff62a59bcf4",
     "https://www.alkaidlab.com/docs/server/hdr": "eb03ec894bd74fdb7a0952a758d2e39523877f36cd53173d447412866ddbdd49",
     "https://www.alkaidlab.com/docs/server/integrations": "aa035c42d0a9ac8e0b8ab130d02fe4417d455e2a40abf52696f6d8dac01d610d",
-    "https://www.alkaidlab.com/docs/server/network": "b5775ab4e78416285294d21d06cc4bd7d5872f5a3f19d05b4a8c9fe70ba16a70"
+    "https://www.alkaidlab.com/docs/server/network": "b5775ab4e78416285294d21d06cc4bd7d5872f5a3f19d05b4a8c9fe70ba16a70",
+    "https://www.alkaidlab.com/docs/server/video": "a00579d3024063260c65a742e189e175767d83457d655d572f7b6f5616a5ee5f",
+    "https://www.alkaidlab.com/docs/troubleshooting/": "d18b2f5273802737e09efe57b7968ad31a7c8aab9a717bd645bb94d80dbf2d40"
   }
 }
