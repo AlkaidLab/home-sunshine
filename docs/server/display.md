@@ -24,6 +24,12 @@ description: 使用 ZakoDisplay 基地虚拟显示器配置无头主机、熄屏
   <figcaption>“虚拟显示器 → 概览”（Foundation Sunshine 2026.1015.51059 / GUI 0.5.8）。驱动安装与排查位于“驱动与诊断”。可用格式和帧率还取决于客户端的解码及显示能力。</figcaption>
 </figure>
 
+## 一键配置息屏串流 {#screen-off}
+
+先确认虚拟屏可以正常串流，记下原来的显示策略。打开主机的显示器配置，在 **息屏串流** 卡片点 **一键配置**，保存后重新连接 Desktop。串流期间所有物理屏会变黑，客户端应能看到虚拟桌面。
+
+希望最后一台设备断开时自动恢复物理屏，可开启[自动结束串流](./apps.md#断开和结束应用)。首次在主机旁测试，确认退出后物理屏恢复。需要本地和远程同时工作时，改回扩展策略并保存。
+
 ## 选择你的使用方式
 
 <ManualDiagram kind="display" />
@@ -58,7 +64,7 @@ description: 使用 ZakoDisplay 基地虚拟显示器配置无头主机、熄屏
 
 ## 按设备和游戏复用显示设置 {#saved-display}
 
-1. Android V+ 12.13.0 在应用列表提供主机显示器与屏幕组合选择。选中要启动的应用，指定基地虚拟屏及所需策略，再开始串流。
+1. Android V+ {{release.android}} 在应用列表提供主机显示器与屏幕组合选择。选中要启动的应用，指定基地虚拟屏及所需策略，再开始串流。
 2. 在 Windows 显示设置中验证屏幕、主屏和长宽比；结束串流后检查恢复。
 3. 已有该游戏的启动记录后，长按应用选择 **使用上一次设置启动**，复用已记录配置；无记录时不会出现该菜单项。
 4. 为手机和平板分别设置显示请求，按各自的屏幕尺寸和使用方式选择策略。
@@ -83,5 +89,5 @@ description: 使用 ZakoDisplay 基地虚拟显示器配置无头主机、熄屏
 ## 参考
 
 - [Foundation Sunshine：基地虚拟显示器](https://github.com/AlkaidLab/foundation-sunshine/blob/master/docs/zh-CN/features.md#基地虚拟显示器-zakodisplay)
-- [Android 12.13.0：应用显示设置与启动菜单](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/app/src/main/java/com/limelight/AppView.kt#L1520-L1570)
+- [Android 12.19.0：应用显示设置与启动菜单](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/app/src/main/java/com/limelight/AppView.kt)
 - [ZakoDisplay 项目](https://github.com/qiin2333/zako-vdd)

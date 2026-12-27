@@ -8,7 +8,7 @@ description: 在 HarmonyOS NEXT、iPhone、iPad 和 Apple TV 上选择兼容客�
 
 ## 鸿蒙 NEXT
 
-Moonlight V+ for HarmonyOS 需要 **HarmonyOS NEXT 5.0 或更高版本**。在应用市场搜索 **Moonlight V+**，或打开[应用详情页](https://appgallery.huawei.com/app/detail?id=com.alkaidlab.sdream)。无法唤起市场时，回到设备的应用市场内搜索。
+月光薇薇需要 **HarmonyOS NEXT 5.0 或更高版本**。在应用市场搜索 **月光薇薇**，或打开[应用详情页](https://appgallery.huawei.com/app/detail?id=com.alkaidlab.sdream)。无法唤起市场时，回到设备的应用市场内搜索。
 
 1. 安装并打开应用，让设备与 Sunshine 主机处于同一局域网。
 2. 选择发现的主机，或手动添加主机地址。
@@ -20,6 +20,8 @@ Moonlight V+ for HarmonyOS 需要 **HarmonyOS NEXT 5.0 或更高版本**。在�
 部分实验性设置位于当前版本的开发者入口中，普通串流保持默认即可。鸿蒙 NEXT 使用独立的安装包、菜单与扩展配置，请按鸿蒙客户端的操作提示设置。
 
 ## iPhone、iPad 与 Apple TV {#apple-devices}
+
+在电脑旁使用 iPhone 或 iPad 时，可按 [VoidLink USB 有线串流](../server/usb-stream.md)连接。
 
 你可以使用社区维护的 **VoidLink**，通过[中国区商店](https://apps.apple.com/cn/app/voidlink/id6747717070)或[其他地区商店](https://apps.apple.com/us/app/voidlink-extreme/id6755103808)获取适合自己设备的版本，也可从[产品矩阵](https://www.alkaidlab.com/#products)查看其他客户端。具体设备、地区和发行方式请查看商店页面。
 
@@ -42,5 +44,5 @@ VoidLink 的上述商店版本面向 iPhone、iPad 和 Apple TV，分别需要 i
 
 ## 参考
 
-- [Moonlight V+ for HarmonyOS：安装与使用](https://github.com/AlkaidLab/moonlight-harmony#下载安装)
+- [月光薇薇：安装与使用](https://github.com/AlkaidLab/moonlight-harmony#下载安装)
 - [官网产品矩阵](https://www.alkaidlab.com/#products)

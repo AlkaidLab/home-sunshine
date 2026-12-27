@@ -8,7 +8,7 @@ next: false
 
 Your game runs on a Windows PC. Sunshine sends its video and audio to a phone, tablet, TV, or another computer, while Moonlight sends your input back. This guide calls the Windows PC the **host** and your playing device the **client**.
 
-Welcome to Foundation Sunshine and the companion Moonlight clients. This guide covers [Foundation Sunshine 2026.1011](https://github.com/AlkaidLab/foundation-sunshine/releases/tag/v2026.1011.150654.%E6%9D%82%E9%B1%BC), [Android V+ 12.13.0](https://github.com/qiin2333/moonlight-vplus/releases/tag/v12.13.0), and [PC V+ 6.5.0](https://github.com/qiin2333/moonlight-qt/releases/tag/v6.5.0). Follow the steps below to get video, audio, and input working on your local network. Then enable advanced features supported by your apps, operating systems, and hardware.
+Welcome to Foundation Sunshine and the companion Moonlight clients. This guide covers {{release.list}}. Follow the steps below to get video, audio, and input working on your local network. Then enable advanced features supported by your apps, operating systems, and hardware.
 
 ::: info Translation availability
 English chapters are being added. Links marked **中文** open the Chinese manual. Search covers the current language; switch to 简体中文 to search all Chinese chapters. The language menu opens the documentation home in the selected language.
@@ -43,6 +43,10 @@ The desktop control panel is the main management interface. The optional browser
 ## 3. Install a client
 
 Use the [client selection guide (中文)](../../clients/index.md) to choose a client for your device. Allow local network access when requested. Android uses an APK; Windows offers an installer; Apple and HarmonyOS devices use the project’s release channel or app store.
+
+On Intel and Apple Silicon Macs, choose the PC V+ universal DMG. On HarmonyOS NEXT, search AppGallery for **月光薇薇**.
+
+For a wired iPhone or iPad, use VoidLink. Check that Apple Mobile Device Service is running on Windows. Under **Host settings → Network**, enable USB wired streaming, save and apply, then restart Sunshine. Connect a USB data cable and select the PC from **USB** in VoidLink. You can pair over the cable with Wi-Fi off. See [wired setup (中文)](../../server/usb-stream.md).
 
 ## 4. Add the host and enter the PIN
 
@@ -100,11 +104,15 @@ If Desktop is missing, see [restore the built-in application (中文)](../../ser
 
 Save your game before disconnecting through the client. **Disconnecting may leave the game running.** To close it, quit inside the game or explicitly use the client’s end-application action.
 
-Android V+ 12.13 distinguishes pausing and quitting a stream; the quit behavior can also be configured. See [stream menu and exit behavior (中文)](../../clients/android.md#串流菜单与退出).
+With automatic stream termination enabled, the host restores displays when the last video client leaves. Apps keep running by default unless you also enable application termination.
+
+Android V+ distinguishes pausing and quitting a stream; the quit behavior can also be configured. See [stream menu and exit behavior (中文)](../../clients/android.md#串流菜单与退出).
 
 If using a virtual display or display switching, check that Windows restores the expected layout after the session. Displays may remain active for other streaming sessions.
 
 Next, explore [features and platform support (中文)](../../getting-started/features.md), [add games (中文)](../../server/apps.md), [set up HDR (中文)](../../server/hdr.md), or [configure remote access (中文)](../../server/network.md).
+
+Try [offline Crown editing (中文)](../../clients/crown.md#offline) or [10-bit SDR (中文)](../../clients/settings.md#sdr10) on Android. On PC V+, customize the [statistics bar (中文)](../../clients/settings.md#stats-bar), [copy files (中文)](../../server/collaboration.md#file-clipboard) on Windows or macOS, or set up [spatial audio on Mac (中文)](../../clients/spatial-audio.md).
 
 ## References
 

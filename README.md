@@ -125,33 +125,21 @@ Markdown 源文件保存在 `docs/`，文档首页为 `docs/index.md`。已有�
 
 ### 使用手册的来源与维护
 
-新版手册于 **2026-10-16** 重新编写，首页的使用手册入口指向 `/docs/getting-started/`，特色功能总入口为 `/docs/getting-started/features.html`。按四类任务维护，共 28 页中文手册，另提供英文首页与快速开始：
+首页的使用手册入口指向 `/docs/getting-started/`，特色功能总入口为 `/docs/getting-started/features.html`。按四类任务维护，共 36 页中文手册，另提供英文首页与快速开始：
 
 - `docs/getting-started/`：第一次串流、系统与网络准备、功能与平台支持导航。
 - `docs/server/`：安装更新、应用、显示器、HDR 校准、捕获与画质增强、音频输入、剪贴板／文件／USB、自动化、可选集成与远程网络。
 - `docs/clients/`：客户端选择、各平台安装、王冠、手柄与高级触觉、画质统计、实验视频与帧生成。
 - `docs/troubleshooting/`：连接、黑屏／503、性能、音频输入及日志反馈。
 
-已阅读[旧腾讯文档入口](https://docs.qq.com/aio/DSGdQc3htbFJjSFdO?p=YTpMj5JNNdB5hEKJhhqlSB)、其中的《Sunshine基地版使用手册初版》和《丸子君的新基地尊享版教程》主页面。它们用于确认迁移主题；旧截图、附属视频、历史网盘和安装命令未原样搬运。感谢旧版教程与社区资料的贡献者。
+### 手册版本与配图复核
 
-| 本轮核验材料 | 核验范围 |
-| --- | --- |
-| [Foundation 正式版 2026.1011](https://github.com/AlkaidLab/foundation-sunshine/releases/tag/v2026.1011.150654.%E6%9D%82%E9%B1%BC)，提交 `f0ec742` | 实际安装包、虚拟屏系统要求、已记录的 NVIDIA 驱动问题 |
-| [Foundation 文档快照 `04d9188`](https://github.com/AlkaidLab/foundation-sunshine/tree/04d9188a5da6985e6d2423040e8ded903d7f0365/docs/zh-CN) 与同提交 README | 桌面 GUI、PIN、应用、ZakoDisplay、HDR、设备组件、更新与排障 |
-| [Android V+ 文档快照 `799f50d`](https://github.com/qiin2333/moonlight-vplus/tree/799f50d6e7bd288cd69fe6df2081c9d9502c45b4/docs)，正式包 `v12.13.0` | 首次连接、王冠、麦克风、备份与兼容条件 |
-| [PC V+ README 快照 `817da6f`](https://github.com/qiin2333/moonlight-qt/blob/817da6f993229e4e316031e14c7a0bed18cdf17c/README.md)，正式包 `v6.5.0` | 桌面客户端架构、AppImage 运行库、便携版迁移与协作功能 |
-| [鸿蒙 README 快照 `2caa429`](https://github.com/AlkaidLab/moonlight-harmony/blob/2caa42936a4bd3ef89a1fb17b85fcfe7b1becb65/README.md) | NEXT 系统要求、应用市场与平台差异 |
-| [macOS Enhanced 发行页](https://github.com/skyhua0224/moonlight-macos-enhanced/releases)（当时最新为 `v1.3.9-rc.5`）及项目 README；VoidLink 当前商店页面 | Mac 架构与客户端选择、Apple 设备发行入口；预发布不等同于正式版 |
+[当前版本表](docs/maintenance/releases.json)管理正式版标签、各项目复核范围和截图清单。VitePress 在解析 Markdown 前展开 `{{release.list}}` 和 `{{release.android}}` 等标记，供中英文入门、平台表和搜索共用。固定出处与截图版本独立保存。[10 月核验记录](docs/maintenance/manual-audit.json)保留当时的资料和写作约定。
 
-核验方式为公开文档、发行资产和源码入口检查，**不代表已在所有硬件上实测**。手册不填未经核实的最低功能版本；组件、动态 HDR、触觉等能力写明双方条件，具体发布情况以目标发行说明为准。后续更新先核实发行包与 UI，再改步骤、链接及验证日期。
-
-本轮内容复核覆盖全部 28 页中文手册及两篇历史技术文章，记录在 [`docs/maintenance/manual-audit.json`](docs/maintenance/manual-audit.json)。复核基线为 Foundation `2026.1011`、Android V+ `12.13.0`、PC V+ `6.5.0`；手势、长按和手柄快捷键还核对了 Android 正式版标签的实现／文案。已修正或补全主机音频控制来源、暂停／退出菜单、FEC 与手动码率、PyroWave 限制、Windows ARM64 获取方式及虚拟屏系统要求的适用范围。macOS Enhanced 的 README 仍写 RC4，而发行页已提供 `v1.3.9-rc.5`，本次架构和资产核对以发行页为准；版本名中的 RC 与 GitHub 的 Pre-release 标记分别记录，不相互推断。
-
-特色功能扩编另核对 Foundation 的 `04d9188` 与其固定 GUI 子模块 `6b5b810`，以及 Android `v12.13.0`、PC `v6.5.0`。9 个新页面包含开启、验证及回退流程；平台表区分已记录、实验性、待核实与明确不支持的路径。文件共享按当前 GUI 的只读范围描述；Android USB 转发与手动 USB/IP 的释放行为分别说明。原来只存在于薇薇提示中的亮度校准、显示记录、超级指令、渲染比例、触控手势和手柄快捷键已进入正式章节，提示仅保留补充与教程链接。
-
-旧文档中的固定历史下载链接改为当前官方渠道；IddSampleDriver 与手动禁用驱动的说明改为 ZakoDisplay GUI 流程；“所有笔记本都要独显直连”“所有手柄都安装同一旧驱动”“所有设置必须全开”等绝对建议改为按症状定位。每篇手册保留相关项目参考链接，便于继续核对。
-
-测试会递归覆盖全部 Markdown 页面，检查四类导航、内部链接、章节锚点、嵌套目录 canonical、搜索索引、sitemap 和中英文首页的新手册入口。
+1. 用已登录的 GitHub CLI 运行 `npm run manual:check`。独立工作流 Manual release check 每周一香港时间 09:17 运行，也可手动触发。四个发行仓库比较 GitHub 标记的最新正式版，鸿蒙应用市场版比较 README 最近一次修改。VoidLink 的区域商店和设备要求需人工复核。
+2. 在 Actions 摘要查看变化与截图清单。版本变化产生警告，查询失败导致检查失败。工作流只读，不自动改文案或发布，也不影响站点构建。
+3. 对照发行包、版本标签下的界面和兼容条件，更新中英文入门、平台表、专题、薇薇提示及官网。新版功能尚未确认时保留限制，预发布入口单独标注。核对 [截图来源](docs/assets/manual/sources.json) 的实际版本、裁剪与图注，界面变更时重新取图。
+4. 最后更新版本表、复核日期及章节中的固定参考链接。运行 `npm run build` 和 `npm test`，检查搜索、链接、移动端表格和双主题。新增章节同步维护两种语言的导航，未翻译页面保留中文标识。
 
 ### 百度 API 自动推送
 

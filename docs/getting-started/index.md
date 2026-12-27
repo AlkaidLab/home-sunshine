@@ -9,14 +9,16 @@ description: 从安装 Foundation Sunshine 和 Moonlight 到 PIN 配对、连接
 
 在游戏电脑上安装 Foundation Sunshine（基地版 Sunshine，也叫基地 Sunshine）。如果使用基地版 Moonlight 客户端，请按游玩设备选择对应的 Moonlight V+（简称 V+）版本。先按本章完成局域网串流，确认画面、声音和操作正常，再按设备条件开启增强功能。
 
-本手册适用于 [Foundation Sunshine 2026.1011](https://github.com/AlkaidLab/foundation-sunshine/releases/tag/v2026.1011.150654.%E6%9D%82%E9%B1%BC)、[Android V+ 12.13.0](https://github.com/qiin2333/moonlight-vplus/releases/tag/v12.13.0) 和 [PC V+ 6.5.0](https://github.com/qiin2333/moonlight-qt/releases/tag/v6.5.0)。截图在图注中标明版本，测试版界面可能与正式版略有不同。日常使用建议从正式发行入口下载安装包。
+本手册适用于 {{release.list}}。截图在图注中标明版本，测试版界面可能与正式版略有不同。日常使用建议从正式发行入口下载安装包。
 
 <ManualDiagram kind="streaming" />
+
+在电脑旁用 iPhone 或 iPad 时，也可以直接按 [VoidLink USB 有线串流](../server/usb-stream.md)完成配对。
 
 想先了解基地版与配套客户端能做什么，可查看[功能与平台支持](./features.md)。先完成本页的基础串流，再选择需要的增强功能。
 
 <SunshineTip title="薇薇的隐藏手势：三指唤出键盘">
-  <p>先在记事本里测试触控与键盘，再进游戏配置布局。完整操作见<a href="../clients/crown.html#gestures">触控手势与本地键盘</a>。</p>
+  <p>Android V+ 的触控板模式下，三指轻点切换键盘。想放大桌面时，先打开<a href="../clients/input.html">三指平移缩放</a>，再按住移动。更多手势见<a href="../clients/crown.html#gestures">触控手势与本地键盘</a>。</p>
 </SunshineTip>
 
 ## 1. 准备两台设备
@@ -109,11 +111,13 @@ ipconfig
 
 先保存游戏进度，再使用客户端的断开连接入口退出串流。**断开连接不一定会退出正在运行的游戏**；需要关游戏时，先在游戏内退出，或明确使用客户端提供的结束应用操作。
 
-Android V+ 12.13 的菜单使用“暂停串流”和“退出串流”两个名称，其中“退出”的行为还能单独配置，详见[串流菜单与退出](../clients/android.md#串流菜单与退出)。
+主机开启“自动结束串流”时，最后一台设备断开后默认保留应用。需要同时结束游戏，请查看[退出设置](../server/apps.md#断开和结束应用)。
+
+Android V+ 的菜单使用“暂停串流”和“退出串流”两个名称，其中“退出”的行为还能单独配置，详见[串流菜单与退出](../clients/android.md#串流菜单与退出)。
 
 使用虚拟屏或熄屏策略时，确认连接结束后的 Windows 显示布局符合预期。仍有其他串流会话时，显示器可能继续为它们保留。
 
-完成后，你可以[添加游戏](../server/apps.md)、[设置虚拟屏](../server/display.md)、[开启 HDR](../server/video.md#开启-hdr)，或[配置外网访问](../server/network.md)。
+下一步可按[场景选择配置](./presets.md)。你也可以[添加游戏](../server/apps.md)、[设置虚拟屏](../server/display.md)、[开启 HDR](../server/video.md#开启-hdr)，或[配置外网访问](../server/network.md)。
 
 ## 参考
 

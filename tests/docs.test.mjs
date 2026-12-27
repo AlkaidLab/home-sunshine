@@ -30,6 +30,20 @@ const htmlByPage = new Map(await Promise.all(pages.map(async page =>
   [page, await readFile(resolve(docsDir, page), 'utf8')],
 )))
 
+test('manual release links and platform table match the reviewed releases', async () => {
+  const { projects } = JSON.parse(await readFile(resolve(rootDir, 'docs/maintenance/releases.json'), 'utf8'))
+  for (const [page, html] of htmlByPage) assert.ok(!html.includes('{{release.'), page)
+  for (const { tag, repo } of Object.values(projects)) {
+    if (!tag) continue
+    for (const page of ['getting-started/index.html', 'en/getting-started/index.html']) {
+      assert.ok(htmlByPage.get(page).includes(`/${repo}/releases/tag/${encodeURIComponent(tag)}`), page)
+    }
+  }
+  for (const key of ['android', 'pc']) {
+    assert.ok(htmlByPage.get('getting-started/features.html').includes(projects[key].tag.slice(1)))
+  }
+})
+
 test('docs do not load the unused Inter font', async () => {
   for (const [page, html] of htmlByPage) {
     assert.ok(!html.includes('inter-roman'), page)
@@ -180,6 +194,14 @@ test('the deployed search index finds Chinese text and mixed Chinese/English ter
     ['Crown', 'clients/android.html'],
     ['503', 'troubleshooting/black-screen.html'],
     ['中继', 'server/network.html'],
+    ['有线串流', 'server/usb-stream.html'],
+    ['自动共享', 'server/usb-forwarding.html'],
+    ['三指平移', 'clients/input.html'],
+    ['空间音频', 'clients/spatial-audio.html'],
+    ['PyroWave', 'clients/pyrowave.html'],
+    ['性能统计条', 'clients/settings.html'],
+    ['月光薇薇', 'clients/harmony-apple.html'],
+    ['文件剪贴板', 'server/collaboration.html'],
     ['平台支持', 'getting-started/features.html'],
     ['ICC', 'server/hdr.html'],
     ['DLSS NR', 'server/enhancements.html'],

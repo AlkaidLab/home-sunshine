@@ -39,9 +39,11 @@ description: 按两端能力选择 H.264、HEVC 和 AV1，配置捕获方式、H
 | Desktop Duplication | Windows 桌面捕获与兼容性回退 |
 | Windows Graphics Capture（WGC） | 按版本支持捕获桌面或指定窗口 |
 
-WGC 的窗口捕获需要用户模式，不能在 SYSTEM 服务模式下直接使用。请在桌面 GUI 中确认运行模式，再验证目标窗口能否正常捕获。AMD Display Capture 不适用于基地虚拟屏。
+窗口模式请在 **高级 → 捕获目标**（实验性）中设置。WGC 的窗口捕获需要用户模式，不能在 SYSTEM 服务模式下直接使用。请在桌面 GUI 中确认运行模式，再验证目标窗口能否正常捕获。AMD Display Capture 不适用于基地虚拟屏。
 
 捕获失败时，先恢复默认／自动路径；选定窗口被关闭、最小化或权限不匹配时，也要回到 Desktop 对照测试。
+
+只想改善普通画面的渐变色带时，先试 [10 位 SDR](../clients/settings.md#sdr10)。
 
 ## 开启 HDR
 
@@ -68,7 +70,7 @@ RTX HDR、DLSS NR、客户端超分和帧生成会引入额外处理与兼容条
 
 RTX HDR 用于将 SDR 内容转换为 HDR，不用于重复处理已有原生 HDR / HLG 输入。出现异常时先关掉新增处理，回到普通路径。实验性编码路径也应在普通串流正常后再尝试。
 
-**Android V+ 12.13.0 的 PyroWave 限制：**该版提供 Vulkan 解码与 HDR 呈现，暂不支持 HDR10+／Dolby Vision 等动态 HDR 元数据，也不支持帧生成。需要这些功能时，选择当前客户端明确支持它们的普通路径，并确认实际输出格式。升级后可查看目标版本的发行说明了解兼容范围。
+Android V+ 的 [PyroWave](../clients/pyrowave.md) 不支持帧生成。需要插帧时切回兼容的常规编码，重连后检查实际输出。
 
 调优方法见[画质设置与性能统计](../clients/settings.md)。
 
@@ -76,4 +78,4 @@ RTX HDR 用于将 SDR 内容转换为 HDR，不用于重复处理已有原生 HD
 
 - [Foundation Sunshine：画面、捕获与编码](https://github.com/AlkaidLab/foundation-sunshine/blob/master/docs/zh-CN/features.md)
 - [Moonlight V+ for PC：格式与硬件能力](https://github.com/qiin2333/moonlight-qt#画质与性能)
-- [Android V+ 12.13.0：PyroWave 已知限制](https://github.com/qiin2333/moonlight-vplus/releases/tag/v12.13.0)
+- [Android V+ 12.19.0 发行说明](https://github.com/qiin2333/moonlight-vplus/releases/tag/v12.19.0)

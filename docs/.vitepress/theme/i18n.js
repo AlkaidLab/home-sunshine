@@ -49,13 +49,13 @@ export const messages = {
         [
           '服务端',
           '准备好你的游戏电脑',
-          '配置虚拟显示器、HDR、画质增强、文件共享与会话自动化。',
+          '设置一键息屏、HDR、USB 有线串流和文件传输。',
           'Sunshine 配置指南',
         ],
         [
           '客户端',
           '找到适合你的游玩方式',
-          '选择客户端，调整画质，使用王冠、手柄与兼容的增强功能。',
+          '编辑王冠布局，调试手柄触觉、PyroWave 和空间音频。',
           'Moonlight 设备指南',
         ],
         [
@@ -136,13 +136,13 @@ export const messages = {
         [
           'Server',
           'Prepare your gaming PC',
-          'Set up virtual displays, HDR, video enhancements, file sharing, and session automation.',
+          'Set up screen-off streaming, HDR, USB streaming and file transfers.',
           'Sunshine setup',
         ],
         [
           'Clients',
           'Find your way to play',
-          'Choose a client, tune video quality, and explore Crown layouts, controllers, and supported enhancements.',
+          'Explore Crown layouts, haptics, PyroWave and spatial audio.',
           'Moonlight devices',
         ],
         [
