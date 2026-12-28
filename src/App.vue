@@ -1017,7 +1017,7 @@ const closeEggRoom = () => {
               class="footer-infrastructure-link"
             >
               <img :src="s.logo" :alt="s.name" width="168" height="34" loading="lazy" decoding="async" />
-              <span>{{ t.footer.handshakeInfrastructure }} · Hosted on {{ s.name }}</span>
+              <span>Hosted on {{ s.name }}</span>
             </a>
           </div>
         </div>
