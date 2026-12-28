@@ -12,7 +12,7 @@ description: 为基地虚拟屏选择 Zako Direct 或 WGC，安装并启用 RTX 
 2. 查看日志，确认实际捕获路径与编码器。Zako Direct 可借用 GPU 帧减少拷贝，也可能采用复制或回退到 Desktop Duplication；请以本次会话日志为准。
 3. 对比同一场景的捕获／编码耗时、丢帧和 GPU 负载，再决定是否保留。
 
-需要单窗口时选择 **Windows Graphics Capture（WGC）** 和窗口捕获目标，填写对应窗口标题。WGC 窗口捕获需要用户模式，SYSTEM 服务模式不能直接使用；先确认主机运行方式，再测试窗口显示、最小化和退出行为。AMD Display Capture 不用于基地虚拟屏。
+需要单窗口时选择 **Windows Graphics Capture（WGC）**，再到 **高级 → 捕获目标**（实验性）选择窗口捕获，填写对应窗口标题。WGC 窗口捕获需要用户模式，SYSTEM 服务模式不能直接使用；先确认主机运行方式，再测试窗口显示、最小化和退出行为。AMD Display Capture 不用于基地虚拟屏。
 
 黑屏或捕获初始化失败时，撤销窗口目标并恢复自动捕获，连接 Desktop 对照；不要同时更换编码器和显示策略。
 

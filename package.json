@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "manual:check": "node scripts/check-manual.mjs",
     "docs:dev": "vitepress dev docs",
     "build": "npm run build:client && npm run build:ssr && npm run prerender && npm run build:docs && npm run seo:manifest",
     "build:client": "vite build",

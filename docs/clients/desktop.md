@@ -10,7 +10,7 @@ description: 安装 Moonlight V+ for PC 或 macOS Enhanced，选择正确架构�
 
 从 [Moonlight V+ for PC 正式发行页](https://github.com/qiin2333/moonlight-qt/releases/latest)选择 VPlus 安装程序。普通用户优先用安装版；确实需要多套独立配置或便携部署时再选 ZIP。
 
-**PC V+ 6.5.0** 提供 x64 安装程序与 ARM64 便携包：常见 Intel / AMD 电脑选择 x64，Windows on ARM 设备选择 ARM64。
+**PC V+ {{release.pc}}** 提供 x64 安装程序及 x64、ARM64 便携包：常见 Intel / AMD 电脑选择 x64，Windows on ARM 设备选择 ARM64。
 
 安装后启动客户端，允许适用的网络访问，添加主机并完成 PIN 配对，再用 Desktop 测试。键鼠先在客户端本机正常使用，进入串流后区分游戏的相对鼠标模式与桌面的直接鼠标模式。
 
@@ -22,18 +22,24 @@ description: 安装 Moonlight V+ for PC 或 macOS Enhanced，选择正确架构�
 
 | 选择 | 当前发行与架构注意事项 |
 | --- | --- |
-| Moonlight V+ for PC | 当前预编译 DMG 为 Apple Silicon（arm64）；Intel Mac 不能直接使用该包 |
+| Moonlight V+ for PC | Intel 和 Apple Silicon 均使用文件名以 `-universal.dmg` 结尾的通用包 |
 | Moonlight macOS Enhanced | 独立的 macOS 客户端；发行页提供 universal、arm64、x86_64 等包时，按实际 Mac 选择，不确定可选 universal |
 
-从 [PC V+](https://github.com/qiin2333/moonlight-qt/releases/latest) 或 [macOS Enhanced](https://github.com/skyhua0224/moonlight-macos-enhanced/releases) 获取 DMG，打开后按安装说明将应用放入“应用程序”。Enhanced 要求 macOS 12 或更高版本，下载前请确认目标发行版的系统要求。
+从 [PC V+](https://github.com/qiin2333/moonlight-qt/releases/latest) 或 [macOS Enhanced](https://github.com/skyhua0224/moonlight-macos-enhanced/releases) 获取 DMG，打开后按安装说明将应用放入“应用程序”。Enhanced {{release.mac}} 要求 macOS 12 或更高版本，下载前请确认目标发行版的系统要求。
 
 首次启动允许**本地网络**访问。系统拦截应用时，先核对来源，再按该项目的安装说明处理，不要全局关闭系统安全设置。
 
 两个项目的菜单与快捷键不同。Enhanced 使用 `Ctrl + Option` 释放鼠标、`Ctrl + Option + C` 打开全屏控制中心；PC V+ 请查看自己的快捷键设置。
 
+### Mac 键盘映射与声音
+
+Apple Silicon Mac 上的 PC V+ 可在 **设置 → 输入** 打开 **Mac 键盘映射**，默认关闭。启用后 Command、Option、Control、Delete、Fn+Delete 默认依次对应主机 Ctrl、Win、Alt、Backspace、Delete。选择已占用的目标键会交换两项。重连后在记事本里测试复制、粘贴和删除，需要时恢复默认并重连。Intel Mac 沿用原有键盘行为。
+
+戴耳机玩支持环绕声的游戏时，可试[空间音频与头部追踪](./spatial-audio.md)。文件夹传输请看[用 Finder 复制文件](../server/collaboration.md#file-clipboard)。
+
 ## Linux
 
-PC V+ 6.5.0 提供 x86_64 和 aarch64 AppImage。x86_64 包需要 glibc 2.35 或更新版本，aarch64 包需要 glibc 2.39 或更新版本。下载前请同时确认处理器架构、Linux 发行版和运行库版本。
+PC V+ {{release.pc}} 提供 x86_64 和 aarch64 AppImage。x86_64 包需要 glibc 2.35 或更新版本，aarch64 包需要 glibc 2.39 或更新版本。下载前请同时确认处理器架构、Linux 发行版和运行库版本。
 
 把 AppImage 保存到自己的目录，使用文件属性中的权限选项赋予可执行权限后启动。需要用终端时，可在文件所在目录运行以下示例，替换为实际文件名：
 
@@ -53,6 +59,8 @@ chmod +x ./Moonlight-VPlus-版本-x86_64.AppImage
 首次同样从 1080p / 60 FPS、SDR 和立体声开始，先验证输入、声音和实际解码能力。
 
 ## 串流中的操作
+
+可按需要配置[性能统计条](./settings.md#stats-bar)、[PyroWave](./pyrowave.md)或 [USB 设备转发](../server/usb-forwarding.md)。
 
 PC V+ 的悬浮菜单可按版本提供全屏、性能统计、鼠标、麦克风和主机文件等入口。办公时使用适合桌面的鼠标模式；游戏时再锁定／捕获指针。
 

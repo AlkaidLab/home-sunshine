@@ -1,8 +1,8 @@
 ---
-description: 配置双向文本与图片剪贴板、只读主机文件共享，以及 Android V+ 的实验性 USB 转发，并验证授权与释放。
+description: 配置文本、图片和文件剪贴板，管理只读共享目录和访问权限。
 ---
 
-# 剪贴板、文件共享与 USB
+# 剪贴板与文件传输
 
 这些能力把客户端与主机的桌面工作流连接起来，需要兼容的主机与客户端，并先完成配对。先查[平台支持](../getting-started/features.md)，再按下面的客户端范围操作。
 
@@ -11,11 +11,22 @@ description: 配置双向文本与图片剪贴板、只读主机文件共享，�
 1. 在主机保持 Foundation 桌面控制面板运行，查看 **剪贴板同步** 工具的状态。若提示本地代理未运行，先重开控制面板；若服务配置强制关闭，先按对应配置恢复允许。
 2. Android V+ 在设置中分别开启 **同步剪贴板文本**、**同步剪贴板图片**；PC V+ 使用其剪贴板同步选项。文本与图片同步分别控制，请按需要开启。
 3. 开始串流，在客户端复制一段测试文本并粘贴到主机记事本，再从主机复制另一段文字粘贴回客户端。
-4. 再用小图片测试。PC V+ 支持双向 PNG 图片同步。Android V+ 12.13.0 请先测试从本机发送图片到主机；主机图片回传 Android 的兼容性尚未确认。
+4. 再用小图片测试。PC V+ 支持双向 PNG 图片同步。Android V+ {{release.android}} 请先测试从本机发送图片到主机；主机图片回传 Android 的兼容性尚未确认。
 
 Android 的系统剪贴板访问与应用前后台限制也会影响表现。主机工具显示已激活后仍不同步时，检查客户端类型、复制格式及当前会话；先用纯文本排除图片格式问题。大截图会增加流量，先用小图。
 
 同步的复制内容会离开当前设备，包括密码或验证码。结束工作时关闭不需要的同步选项，重新连接后验证停止同步；同步范围是设备剪贴板，请留意复制内容中的私人信息。
+
+## 在两台电脑之间复制文件 {#file-clipboard}
+
+偶尔传一份存档或一组截图时，直接复制文件即可。要长期浏览主机目录，使用下方的只读共享。
+
+1. 在支持文件剪贴板的 Foundation Sunshine 和桌面控制面板上启用剪贴板同步，保持面板运行。用 Windows 或 macOS 的 PC V+ 连接 Desktop，确认文本能双向复制。
+2. 在客户端的资源管理器或 Finder 中复制一个小文件，切到主机桌面，在可写的测试目录里粘贴。Windows 使用 Ctrl+C 和 Ctrl+V，Mac 本地使用 Command+C 和 Command+V。
+3. 打开目标文件确认内容，再反向复制一个文件夹。Windows 在粘贴时传输内容，传输完成前请保留源文件，复制其他内容会中止原传输。Mac 接收主机文件时要允许自动下载并等下载完成，才能在 Finder 中粘贴。
+4. 传输结束后关闭不需要的同步选项。撤销共享或断开串流后，已粘贴的副本仍保留在目标设备。
+
+文件剪贴板不会改变共享目录的只读权限。只有文字能粘贴时，见[文件传输排查](../troubleshooting/transfers.md#clipboard)。
 
 ## 共享主机文件夹给 PC V+ {#files}
 
@@ -31,34 +42,12 @@ Android 的系统剪贴板访问与应用前后台限制也会影响表现。主
 
 ## 把 Android USB 外设转发到主机 {#usb-forwarding}
 
-本节是 **Android V+ 12.13.0 的实验性 USB 设备转发**。客户端要求 Android 9 或更新与支持的 ARM 架构；ARMv7 设备的兼容性尚未完成实机验证。主机需提供运行时 USB 转发配置及可用的 USB/IP 接收组件。
-
-### 准备主机
-
-1. 保存正在使用 USB 设备的工作并结束活动串流，在桌面 GUI **设备中心 → USB 透传／组件管理** 检查共享 USB 驱动。
-2. 按 GUI 提示安装或修复 USB/IP 传输，提示重启时先完成重启，再确认状态就绪。安装过程可能让本机 USB 设备短暂重连。
-3. 开启 **允许已配对客户端转发 USB 设备**，保存后按提示重启 Sunshine。WebUI 的输入设置也可能提供同一配置入口。
-4. 使用客户端自动发现的转发端口；不要把 Moonlight 转发通道与高级“手动 USB/IP”端口混用。
-
-### 选择设备并验证
-
-1. 将一个普通测试外设接到 Android，确认它在本机可用；先与目标 Sunshine 主机完成配对。
-2. 打开客户端的 **USB 外设／USB 共享** 面板，对当前主机启用转发，核对 **共享到** 的主机名称。
-3. 选择外设，点 **共享到电脑**，接受 Android 对这台设备的 USB 授权。
-4. 等待“连接已建立”，再在 Windows 设备管理器和目标应用确认设备可用；客户端显示成功并不替代主机的实际使用验证。
-5. 点 **停止共享**，确认 Windows 中的挂载释放、Android 恢复本机使用，再测试正常结束串流后的恢复。
-
-共享期间设备交由主机使用，不应同时让 Android 本地手柄驱动占用。该版不支持转发蓝牙 USB 适配器；多个相同厂商／产品 ID 的设备还可能受 Android 设备区分限制。出现等待授权、主机不可用或挂载失败时，保留面板错误信息，并检查对应权限与组件状态。
-
-### 手动 USB/IP 是另一条路径
-
-GUI 的高级区域可以挂载可信导出主机明确开放的设备。这条手动连接独立于串流，**不会随串流退出自动释放**，应在主机的“已挂载到本机”中手动释放。标准 USB/IP 本身不提供额外加密与客户端认证，只在可信局域网或受控 VPN 中使用。
-
-共享 USB 驱动也可能供 HD Haptics 或实验性麦克风后端使用。排查时先停止设备共享并保存错误信息，再按组件提示修复，保留其他功能需要的驱动。
+要让 Windows 直接使用手机接入的外设，请按 [USB 转发与自动共享](./usb-forwarding.md)安装组件、授权并释放设备。使用 iPad 通过数据线连接电脑，请看 [USB 有线串流](./usb-stream.md)。
 
 ## 参考
 
+- [Windows 文件剪贴板](https://github.com/qiin2333/moonlight-qt/releases/tag/v6.5.9)与 [macOS 文件剪贴板](https://github.com/qiin2333/moonlight-qt/releases/tag/v6.5.11)
 - [Foundation：桌面协作](https://github.com/AlkaidLab/foundation-sunshine/blob/04d9188a5da6985e6d2423040e8ded903d7f0365/docs/zh-CN/features.md#桌面协作与连接管理)
-- [PC V+ 6.5.0 协议与串流能力](https://github.com/qiin2333/moonlight-qt/blob/v6.5.0/README.md#协议与串流能力)
+- [PC V+ 6.6.2 协议与串流能力](https://github.com/qiin2333/moonlight-qt/blob/v6.6.2/README.md)
 - [GUI 文件共享与 USB 的范围说明](https://github.com/qiin2333/sunshine-control-panel/blob/6b5b810722fc589558a82d7aa0f5b3b087e540ea/src/renderer/desktop/i18n/zh.js)
-- [Android 12.13.0：剪贴板设置](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/app/src/main/res/values-zh-rCN/strings.xml)与[USB 转发状态说明](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/app/src/main/res/values-zh/usb_forwarding.xml)
+- [Android 12.19.0：剪贴板设置](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/app/src/main/res/values-zh-rCN/strings.xml)与[USB 转发状态说明](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/app/src/main/res/values-zh/usb_forwarding.xml)

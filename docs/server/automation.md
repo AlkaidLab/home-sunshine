@@ -48,7 +48,7 @@ cmd /c echo end>>"%TEMP%\sunshine-prep-demo.txt"
 
 在支持的客户端和主机配置中区分断开、结束应用和发送睡眠命令。Sunshine 的 **睡眠模式**可将请求映射为挂起、休眠或离开模式；离开模式保持系统运行，不等于关机。
 
-使用“最后一个视频会话结束后退出应用”等策略前，先保存游戏进度，并用两个客户端验证：一端断开时另一端应按预期继续；最后一端离开时再确认应用行为。多个客户端共享同一 Windows 桌面，应用与显示操作可能相互影响。
+启用[自动结束串流与断开后同时结束应用](./apps.md#断开和结束应用)前，先保存游戏进度，并用两个客户端验证：一端断开时另一端应按预期继续；最后一端离开时再确认应用行为。多个客户端共享同一 Windows 桌面，应用与显示操作可能相互影响。
 
 不符合预期时恢复原退出／睡眠策略，重新连接测试。不要在唯一远程连接中第一次尝试关机或休眠；跨网唤醒需要单独验证。
 
@@ -67,5 +67,5 @@ Webhook 配置保存在实际 `sunshine.conf` 同目录的 **`webhook_auth.json`
 ## 参考
 
 - [应用编辑器：准备命令与菜单命令](https://github.com/AlkaidLab/foundation-sunshine/blob/04d9188a5da6985e6d2423040e8ded903d7f0365/src_assets/common/assets/web/components/AppEditor.vue)
-- [Android 12.13.0：串流时控制主机](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/docs/VPLUS_FEATURES.md#串流时控制-foundation-sunshine)
+- [Android 12.19.0：串流时控制主机](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/docs/VPLUS_FEATURES.md#串流时控制-foundation-sunshine)
 - [Foundation：会话功能与集成](https://github.com/AlkaidLab/foundation-sunshine/blob/04d9188a5da6985e6d2423040e8ded903d7f0365/docs/zh-CN/features.md#桌面协作与连接管理)

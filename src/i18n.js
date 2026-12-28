@@ -86,7 +86,7 @@ export const translations = {
       platforms: {
         android: { label: 'Android', name: 'Android 客户端', detail: 'Moonlight V+ · 手机 · 平板' },
         windows: { label: 'Windows', name: 'Windows 客户端', detail: 'PC Moonlight V+ · 电脑' },
-        harmony: { label: '鸿蒙 NEXT', name: '鸿蒙客户端', detail: 'Moonlight V+ · 应用市场下载' },
+        harmony: { label: '鸿蒙 NEXT', name: '鸿蒙客户端', detail: '月光薇薇 · 应用市场下载' },
         ios: { label: 'iPhone / iPad', name: '基地版 iOS 客户端', detail: '适用于 iPhone 与 iPad' },
         macos: { label: 'macOS', name: 'macOS 客户端', detail: 'PC Moonlight V+', alternateName: 'macOS 增强客户端', alternateDetail: 'Moonlight macOS Enhanced · 基地成员维护' },
         linux: { label: 'Linux', name: 'Linux 客户端', detail: 'PC Moonlight V+ · 桌面端' },
@@ -105,15 +105,15 @@ export const translations = {
       note: '生态客户端包含社区项目，具体功能、系统要求与收费情况以各项目页面为准。',
       friends: '友情链接',
       friendProducts: {
-        'voidlink-ios': { name: 'VoidLink', description: '社区独立维护的 iPhone / iPad 串流客户端，连接 Sunshine 主机，在手机或平板上游玩电脑游戏。' },
+        'voidlink-ios': { name: 'VoidLink', description: '社区维护的 iPhone / iPad 客户端，支持通过 USB 数据线直连 Windows 主机。' },
         'voidlink-apple-tv': { name: 'VoidLink', description: '社区独立维护的 Apple TV 串流客户端，从 App Store 安装，连接 Sunshine 主机，在电视上游玩电脑游戏。' }
       },
       friendAction: '查看 ↗',
       products: {
         sunshine: { name: 'Sunshine', description: '安装在游戏电脑上，运行游戏并将画面串流到其他设备。' },
-        'android-vplus': { name: 'Android 客户端', description: 'Moonlight V+ · 在手机、平板与电视上连接游戏电脑。' },
-        'moonlight-pc': { name: 'PC 客户端', description: 'PC Moonlight V+ · 适用于 Windows、macOS 与 Linux。' },
-        'harmonyos-vplus': { name: '鸿蒙客户端', description: 'Moonlight V+ · 前往应用市场安装。' },
+        'android-vplus': { name: 'Android 客户端', description: 'Moonlight V+ · 离线编辑王冠布局，三指缩放桌面。' },
+        'moonlight-pc': { name: 'PC 客户端', description: 'PC V+ · 自定义性能统计条，Mac 支持空间音频。' },
+        'harmonyos-vplus': { name: '鸿蒙客户端', description: '月光薇薇 · 前往应用市场安装。' },
         ios: { name: '基地版 iOS 客户端', description: 'iPhone 与 iPad 客户端，敬请期待。' },
         'macos-enhanced': { name: 'macOS 增强客户端', description: 'Moonlight macOS Enhanced · 基地成员维护。' },
         'apple-tv': { name: 'Apple TV 客户端', description: 'Apple TV 客户端，敬请期待。' },
@@ -130,7 +130,7 @@ export const translations = {
         },
         {
           title: '虚拟显示器',
-          description: '通过 ZakoDisplay 管理无头、熄屏和副屏串流，按设备调整显示配置'
+          description: '用 ZakoDisplay 一键配置息屏串流，也可将手机设为扩展屏'
         },
         {
           title: '远程麦克风',
@@ -138,7 +138,7 @@ export const translations = {
         },
         {
           title: '画质与网络调优',
-          description: '配合硬件捕获与编码，使用自适应码率、丢包保护和性能统计调整体验'
+          description: '按网络调整码率与丢包保护，在兼容设备上试用 PyroWave 实验编码'
         },
         {
           title: '桌面控制面板',
@@ -146,7 +146,7 @@ export const translations = {
         },
         {
           title: '输入与桌面协作',
-          description: '搭配 V+ 使用王冠、兼容手柄反馈、剪贴板和按授权开放的主机文件'
+          description: '用王冠自定义触控，体验 DualSense 触觉，在 Windows 或 Mac 与主机间复制文件'
         }
       ]
     },
@@ -308,7 +308,7 @@ export const translations = {
       platforms: {
         android: { label: 'Android', name: 'Android Client', detail: 'Moonlight V+ · Phones · Tablets' },
         windows: { label: 'Windows', name: 'Windows Client', detail: 'PC Moonlight V+ · Desktop' },
-        harmony: { label: 'HarmonyOS NEXT', name: 'HarmonyOS Client', detail: 'Moonlight V+ · AppGallery' },
+        harmony: { label: 'HarmonyOS NEXT', name: 'HarmonyOS Client', detail: '月光薇薇 · AppGallery' },
         ios: { label: 'iPhone / iPad', name: 'AlkaidLab iOS Client', detail: 'For iPhone and iPad' },
         macos: { label: 'macOS', name: 'macOS Client', detail: 'PC Moonlight V+', alternateName: 'macOS Enhanced Client', alternateDetail: 'Moonlight macOS Enhanced · Lab member maintained' },
         linux: { label: 'Linux', name: 'Linux Client', detail: 'PC Moonlight V+ · Desktop' },
@@ -327,15 +327,15 @@ export const translations = {
       note: 'The ecosystem includes community projects. Features, system requirements and pricing are determined by each project.',
       friends: 'Friends of AlkaidLab',
       friendProducts: {
-        'voidlink-ios': { name: 'VoidLink', description: 'An independently maintained community streaming client for iPhone and iPad. Connect to a Sunshine host to play PC games on your phone or tablet.' },
+        'voidlink-ios': { name: 'VoidLink', description: 'Community client for iPhone and iPad with direct USB streaming from Windows.' },
         'voidlink-apple-tv': { name: 'VoidLink', description: 'An independently maintained community streaming client for Apple TV. Install from the App Store and connect to a Sunshine host to play PC games on your TV.' }
       },
       friendAction: 'View ↗',
       products: {
         sunshine: { name: 'Sunshine', description: 'Install on your gaming PC to stream games to other devices.' },
-        'android-vplus': { name: 'Android Client', description: 'Moonlight V+ · Connect from phones, tablets and TVs.' },
-        'moonlight-pc': { name: 'PC Client', description: 'PC Moonlight V+ · For Windows, macOS and Linux.' },
-        'harmonyos-vplus': { name: 'HarmonyOS Client', description: 'Moonlight V+ · Available on AppGallery.' },
+        'android-vplus': { name: 'Android Client', description: 'Moonlight V+ · Edit Crown layouts offline and zoom with three fingers.' },
+        'moonlight-pc': { name: 'PC Client', description: 'PC V+ · Customize performance stats and enjoy spatial audio on Mac.' },
+        'harmonyos-vplus': { name: 'HarmonyOS Client', description: 'Find 月光薇薇 on AppGallery.' },
         ios: { name: 'AlkaidLab iOS client', description: 'An iPhone and iPad client. Coming soon.' },
         'macos-enhanced': { name: 'macOS Enhanced Client', description: 'Moonlight macOS Enhanced · Maintained by a lab member.' },
         'apple-tv': { name: 'Apple TV client', description: 'An Apple TV client. Coming soon.' },
@@ -352,7 +352,7 @@ export const translations = {
         },
         {
           title: 'Virtual Display',
-          description: 'Use ZakoDisplay for headless, screen-off and extended-display streaming'
+          description: 'Set up screen-off streaming in one click or extend your desktop with ZakoDisplay'
         },
         {
           title: 'Remote Microphone',
@@ -360,7 +360,7 @@ export const translations = {
         },
         {
           title: 'Quality and Network Controls',
-          description: 'Combine hardware capture and encoding with adaptive bitrate, FEC and performance metrics'
+          description: 'Tune bitrate and FEC or try experimental PyroWave on compatible devices'
         },
         {
           title: 'Desktop Control Panel',
@@ -368,7 +368,7 @@ export const translations = {
         },
         {
           title: 'Input and Desktop Collaboration',
-          description: 'Use V+ Crown layouts, compatible controller feedback, clipboard and authorized host files'
+          description: 'Customize Crown controls, feel DualSense haptics and copy files on Windows or Mac'
         }
       ]
     },

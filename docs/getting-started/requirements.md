@@ -22,7 +22,7 @@ description: 检查 Windows 主机、硬件编码、客户端解码、显示器�
 
 ## 客户端：手边的设备
 
-安装与你的系统和处理器架构匹配的客户端。macOS 的 Apple Silicon 和 Intel 包、Linux 的 x86_64 和 aarch64 包不能随意互换，详见[桌面客户端](../clients/desktop.md)。
+安装与你的系统和处理器架构匹配的客户端。PC V+ 的 macOS 通用包适用于 Intel 与 Apple Silicon，Linux 需按架构选择 x86_64 或 aarch64，详见[桌面客户端](../clients/desktop.md)。
 
 客户端屏幕刷新率决定你实际能看到的刷新节奏。60 Hz 屏先用 60 FPS；开启 120 FPS 还需要屏幕、解码器、网络和主机共同跟得上。
 

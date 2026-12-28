@@ -1,10 +1,21 @@
 ---
-description: 在 Android V+ 创建、编辑和切换 Crown 王冠触控布局，从超市王冠导入社区配置并安全导出分享，使用触控手势与本地键盘。
+description: 在 Android V+ 创建、编辑和切换 Crown 王冠触控布局，从王冠超市导入社区配置并安全导出分享，使用触控手势与本地键盘。
 ---
 
 # 王冠布局与触控操作
 
-以下步骤适用于 **Android Moonlight V+ 12.13.0**。王冠（Crown）用来保存屏幕按键、快捷动作、触控方式和振动配置。主机设置在 Sunshine 中管理，配对与完整客户端设置则通过“备份与同步”保存。
+以下步骤适用于 **Android Moonlight V+ {{release.android}}**。王冠（Crown）用来保存屏幕按键、快捷动作、触控方式和振动配置。主机设置在 Sunshine 中管理，配对与完整客户端设置则通过“备份与同步”保存。
+
+## 离线编辑和触屏轮盘 {#offline}
+
+<SunshineTip title="薇薇的布局技巧">
+  <p>电脑关机也能排按键。先导出一份常用布局，在副本里试批量对齐，改错时直接撤销，满意后再带进游戏。</p>
+</SunshineTip>
+
+1. 打开 **设置 → 王冠 → 管理 Crown 配置**，新建或选中布局，打开布局编辑器。先确定游玩时的屏幕方向。
+2. 放置移动和视角区域，多选一排技能键，用对齐工具整理位置。用撤销和重做比较间距，避免按钮覆盖视角拖动区。
+3. 添加触屏轮盘，为不同方向分配常用动作。使用屏幕中心弹出模式时，可分别调整触发按钮和展开轮盘的大小。
+4. 保存并选中布局，连接游戏，按住触发按钮检查方向高亮与实际动作。若挡住视野，缩小展开轮盘或移动触发按钮。
 
 ## 创建第一套王冠 {#create}
 
@@ -18,7 +29,7 @@ description: 在 Android V+ 创建、编辑和切换 Crown 王冠触控布局，
 
 ## 导入、切换与分享 {#share}
 
-1. 打开 **设置 → 王冠 → 超市王冠**，按游戏名搜索，核对描述、设备和屏幕适配范围，再导入到本地。
+1. 打开 **设置 → 王冠 → 王冠超市**，按游戏名搜索，核对描述、设备和屏幕适配范围，再导入到本地。
 2. 回到自己的配置列表选中导入项；进入游戏后从王冠入口切换，测试按钮和多指操作。导入不等于会自动适合你的屏幕。
 3. 分享时使用 Crown 的 **导出配置／导出分享包**；接收者使用对应 **导入配置／导入分享包**。旧 `.mdat` 文件走专门的旧版导入入口。
 4. 要发布到社区商店，使用应用内 GitHub 授权与投稿流程，提交后等待维护者审核；分享包先检查名称、内容与权限。
@@ -26,16 +37,18 @@ description: 在 Android V+ 创建、编辑和切换 Crown 王冠触控布局，
 
 **完整“备份与同步”文件不用于公开分享布局**，因为它可能包含主机配对身份。自己换设备的流程见[备份与换设备](./android.md#备份与换设备)。
 
+更多操作见[三指平移缩放、悬浮球和键鼠](./input.md)。
+
 ## 触控手势与本地键盘 {#gestures}
 
 在 Android V+ 的**触控板模式**串流时，三根手指快速轻点可切换屏幕键盘，双指轻点可发送鼠标右键。先在记事本中测试输入，再用于游戏搜索框；直接触控、分区触控或王冠编辑期间可能走不同手势路径。
 
-在 Android 13 及以上系统中，V+ 12.13.0 还可在远程文本框获得焦点时自动唤起本地键盘，需要主机与客户端同步文本输入状态。未自动唤起时，仍可使用三指轻点或串流菜单的屏幕键盘入口。
+在 Android 13 及以上系统中，V+ {{release.android}} 还可在远程文本框获得焦点时自动唤起本地键盘，需要主机与客户端同步文本输入状态。未自动唤起时，仍可使用三指轻点或串流菜单的屏幕键盘入口。
 
 输入异常时，先关掉新增布局或回到触控板对照，确认键盘关闭后按键显示恢复。实体手柄的操作轮盘与统计快捷键见[手柄操作](./controllers.md#shortcuts)。
 
 ## 参考
 
-- [Android 12.13.0：王冠与特色功能](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/docs/VPLUS_FEATURES.md)
-- [王冠配置导入、导出与社区商店](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/app/src/main/res/values-zh-rCN/strings.xml)
-- [触控手势实现](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/app/src/main/java/com/limelight/TouchInputHandler.kt)
+- [Android 12.19.0：王冠与特色功能](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/docs/VPLUS_FEATURES.md)
+- [王冠配置导入、导出与社区商店](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/app/src/main/res/values-zh-rCN/strings.xml)
+- [触控手势实现](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/app/src/main/java/com/limelight/TouchInputHandler.kt)

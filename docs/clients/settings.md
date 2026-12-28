@@ -43,6 +43,12 @@ description: 从稳定的 SDR 基础配置开始调整分辨率、帧率、码�
 
 请按下面的步骤选择参数。原图中的 FEC、主机优化等高级选项需要结合网络与设备单独配置，建议先完成基础画质测试。
 
+## Android 10 位 SDR {#sdr10}
+
+天空或阴影里有明显的颜色分层时，先保持 HDR 关闭。在 Android V+ 里选择 HEVC 或 AV1，搜索并打开 **启用 10 位视频编码**。主机需要能编码相应的 10 位格式，客户端也要能解码。
+
+重连后用相同码率对比同一片天空。若提示“无法使用 10 位 SDR，已回退到 8 位 SDR”，本次仍使用 8 位。可换另一种支持的编码测试，或关掉开关恢复原配置。开启 HDR 时客户端会自动启用 10 位。
+
 ## 按顺序提高画质
 
 1. 固定一个有持续运动的场景，确认对照配置正常。
@@ -55,7 +61,7 @@ description: 从稳定的 SDR 基础配置开始调整分辨率、帧率、码�
 
 ## 主机渲染尺寸与串流尺寸 {#render-resolution}
 
-Android V+ 12.13.0 及图示版本提供 **主机渲染分辨率比例**；PC V+ 可通过远程分辨率与 AppView 显示控制分别调整渲染和串流尺寸。两端的菜单入口不同，请按所用客户端操作。
+Android V+ {{release.android}} 及图示版本提供 **主机渲染分辨率比例**；PC V+ 可通过远程分辨率与 AppView 显示控制分别调整渲染和串流尺寸。两端的菜单入口不同，请按所用客户端操作。
 
 1. 先固定串流分辨率和帧率，保持主机比例 **100%**，记录游戏帧率、实际主机分辨率及编码耗时。
 2. Android 在串流质量页查找 **主机渲染分辨率比例**，提高一档后重新连接；PC 使用自己的远程分辨率／显示控制入口。
@@ -66,7 +72,7 @@ Android V+ 12.13.0 及图示版本提供 **主机渲染分辨率比例**；PC V+
 
 ## 自动码率与丢包保护（FEC）
 
-**Android V+ 12.13.0 / PC V+ 6.5.0** 提供的自动码率与 FEC 是两项独立控制，需要兼容的 Sunshine 主机支持：
+**Android V+ {{release.android}} / PC V+ {{release.pc}}** 提供的自动码率与 FEC 是两项独立控制，需要兼容的 Sunshine 主机支持：
 
 | 设置 | 作用 | 调整后注意 |
 | --- | --- | --- |
@@ -75,7 +81,7 @@ Android V+ 12.13.0 及图示版本提供 **主机渲染分辨率比例**；PC V+
 | 自动调整 FEC | 让兼容主机按网络反馈选择纠错比例 | 不支持时沿用主机默认行为 |
 | 固定 FEC 比例 | 指定冗余比例；0% 表示关闭纠错 | 比例越高，保护数据占用的传输预算越多 |
 
-Android 12.13 的正式版名称为“丢包保护（FEC）”，图示测试版中的对应名称为“FEC 纠错”。兼容主机会在目标码率内平衡画质与纠错，固定 FEC 越高，可用于画面本身的码率可能越少；实际网络流量仍会波动。建议从跟随主机或自动 FEC 开始，再根据丢包和画质调整。
+Android V+ 正式版名称为“丢包保护（FEC）”，图示测试版中的对应名称为“FEC 纠错”。兼容主机会在目标码率内平衡画质与纠错，固定 FEC 越高，可用于画面本身的码率可能越少；实际网络流量仍会波动。建议从跟随主机或自动 FEC 开始，再根据丢包和画质调整。
 
 这两版客户端还区分**推荐码率**与**手动指定码率**：手动输入后，更改分辨率或帧率会保留该数值。想恢复自动推荐时，使用“恢复推荐”或“使用推荐码率”；改完再检查实际 Mbps，避免误以为提高分辨率会自动获得更高码率。
 
@@ -99,6 +105,18 @@ Android V+ 可结合[串流菜单与退出说明](./android.md#串流菜单与�
 
 静态桌面没有持续画面更新时，发送 FPS 可能降低。应在拖动窗口、播放视频或游戏运动场景中判断是否真正卡顿。
 
+## 自定义 PC 性能统计条 {#stats-bar}
+
+1. 打开 PC V+ **设置 → 高级 → 编辑性能统计**。从 12 项指标里隐藏暂时不用的项，拖动排序，在预览里选择横排或竖排及固定位置。改动即时生效。
+2. 串流中打开悬浮菜单，用 **Performance Stats** 开关统计条，**Compact labels** 切换精简名称。原有统计快捷键也可以继续使用。
+3. 判断网络问题时并排看网络延迟、丢帧比例与码率。定位画面卡顿时比较接收、解码、渲染帧率，再看对应耗时。恢复完整视图时重新显示隐藏项并关闭精简名称。
+
+<SunshineTip title="薇薇的迷你统计条">
+  <p>把最常看的三项拖到最前面，给精简名称填上 ⏱、🎞 和 Mbps。完整名称可以单独保留，排查时切回来就好。</p>
+</SunshineTip>
+
+Steam Link 只能显示部分指标。EGLFS 和部分解码器仍显示文字浮层，详见 [PC V+ 统计条说明](https://github.com/qiin2333/moonlight-qt/releases/tag/v6.6.2)。
+
 ## 默认设置不合适时
 
 出现周期性顿挫时，先让游戏帧率与串流目标稳定，再比较客户端默认的同步／帧节奏选项。每次只调整一项，并记录丢帧和延迟变化，再决定是否保留。
@@ -109,6 +127,6 @@ Android V+ 可结合[串流菜单与退出说明](./android.md#串流菜单与�
 
 - [Foundation Sunshine：性能排查](https://github.com/AlkaidLab/foundation-sunshine/blob/master/docs/zh-CN/faq.md)
 - [Moonlight：性能统计字段说明](https://github.com/moonlight-stream/moonlight-docs/wiki/Frequently-Asked-Questions#what-do-the-numbers-mean-in-the-on-screen-connection-statistics)
-- [Android V+ 12.13.0：画质与 FEC 设置](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/app/src/main/res/values-zh-rCN/strings.xml)
-- [PC V+ 6.5.0：远程分辨率与显示控制](https://github.com/qiin2333/moonlight-qt/blob/v6.5.0/README.md#协议与串流能力)
+- [Android V+ 12.19.0：画质与 FEC 设置](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/app/src/main/res/values-zh-rCN/strings.xml)
+- [PC V+ 6.6.2：远程分辨率与显示控制](https://github.com/qiin2333/moonlight-qt/blob/v6.6.2/README.md)
 - [PC V+ 6.5.0：ABR、FEC 与码率说明](https://github.com/qiin2333/moonlight-qt/releases/tag/v6.5.0)

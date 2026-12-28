@@ -5,7 +5,7 @@ description: 从找不到主机、PIN 失败、503、黑屏、卡顿、无声音
 # 按症状查找问题
 
 <SunshineTip title="薇薇的手柄暗号：快速切换性能统计">
-  <p>先在客户端测试按键映射，再使用游戏内快捷操作。组合键、操作轮盘和适用条件见<a href="../clients/controllers.html#shortcuts">手柄快捷操作</a>。</p>
+  <p>Android V+ 串流时同时按 Select、L1、R1 和 X 可切换性能显示。也可以长按 Start，用轮盘选择显示图层。详见<a href="../clients/controllers.html#shortcuts">手柄快捷操作</a>。</p>
 </SunshineTip>
 
 遇到问题时，先记下发生步骤和现象，再按对应章节检查。安装、发现主机、PIN 配对、启动应用和持续串流是不同阶段，解决方法也不同。
@@ -22,6 +22,8 @@ description: 从找不到主机、PIN 失败、503、黑屏、卡顿、无声音
 | 卡顿、丢帧、画面卡住或操作迟缓 | [性能排查](./performance.md) |
 | 画面正常但无声、麦克风无电平 | [声音与麦克风](./audio-input.md) |
 | 手柄没反应、反馈异常、菜单自动滚动 | [输入与反馈](./audio-input.md#手柄无输入或反馈不正确) |
+| USB 直连失败、设备占用或文件粘贴失败 | [USB 与文件传输](./transfers.md) |
+| 10 位回退、HDR 偏色、增强异常 | [HDR 与画质](./quality.md) |
 | 已排查仍复现 | [收集日志并反馈](./logs.md) |
 
 ## 用一套基础配置复现

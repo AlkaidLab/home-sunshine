@@ -24,7 +24,7 @@ description: 配置 HDR10、HDR10+、HDR Vivid 和 Dolby Vision，按配对设�
 
 在 Sunshine 视频配置中检查 HDR／显示策略及当前版本提供的场景自适应 HDR 选项。开启一项后，用已知内容观察控制面板实时状态，再核对客户端是否实际采用该路径。入口不存在时，先确认主机与桌面控制面板版本是否提供该功能。
 
-**主机有动态信息，不等于终端已经原生显示相同格式。** 尤其是 Android V+ 12.13.0 的 PyroWave 路径，明确不支持 HDR10+／Dolby Vision 动态元数据；应按[实验路径说明](../clients/advanced-video.md#pyrowave)选择兼容路径。
+**主机有动态信息，不等于终端已经原生显示相同格式。** 使用 [PyroWave](../clients/pyrowave.md) 时，先验证 HDR10 输出。需要 HDR10+ 或 Dolby Vision 时，选择明确支持动态元数据的解码方式并检查终端回退提示。
 
 ## 为每个配对设备设置亮度 {#per-device}
 
@@ -58,4 +58,4 @@ ICC 文件选择需要桌面 GUI 提供本机配置文件列表，纯浏览器�
 
 - [Foundation：HDR 与色彩](https://github.com/AlkaidLab/foundation-sunshine/blob/04d9188a5da6985e6d2423040e8ded903d7f0365/docs/zh-CN/features.md#hdr-与色彩)
 - [配对页的亮度与 ICC 实现](https://github.com/AlkaidLab/foundation-sunshine/blob/04d9188a5da6985e6d2423040e8ded903d7f0365/src_assets/common/assets/web/views/Pin.vue)
-- [Android 12.13.0 发行说明](https://github.com/qiin2333/moonlight-vplus/releases/tag/v12.13.0)
+- [Android 12.19.0 发行说明](https://github.com/qiin2333/moonlight-vplus/releases/tag/v12.19.0)

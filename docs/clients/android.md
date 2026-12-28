@@ -31,11 +31,13 @@ Android Moonlight V+ 面向手机、平板和兼容的电视设备。先完成�
 
 同一页向下还可找到“主机渲染分辨率比例”，用于改变向兼容主机请求的渲染尺寸；入门先保持 100%，操作与验证见[渲染尺寸与串流尺寸](./settings.md#render-resolution)。
 
+试试[10 位 SDR](./settings.md#sdr10)改善渐变色带，或用[三指平移缩放和悬浮球](./input.md)操作桌面。
+
 ## 串流菜单与退出
 
 进入串流后，通过客户端提供的菜单入口查看画质、触控、麦克风和性能监控选项。菜单的打开方式以安装版本的操作提示为准。
 
-Android V+ **12.13.0** 的两个入口需要区分：
+Android V+ **{{release.android}}** 的两个入口需要区分：
 
 | 菜单名称 | 行为与检查 |
 | --- | --- |
@@ -50,7 +52,7 @@ Android V+ **12.13.0** 的两个入口需要区分：
 
 当前 V+ 的 **设置 → 王冠 → 管理 Crown 配置** 可建立触屏按键布局。先创建一套适合当前屏幕与游戏的配置，在串流中测试移动、视角、按键和多指操作，再微调。
 
-使用 **超市王冠** 中的社区布局前，核对适配的游戏与设备。屏幕尺寸、长宽比和操作习惯不同，导入后仍可能需要调整；迁移按键布局请使用 Crown 导入入口，完整客户端备份可能包含其他设备的设置和配对身份。
+使用 **王冠超市** 中的社区布局前，核对适配的游戏与设备。屏幕尺寸、长宽比和操作习惯不同，导入后仍可能需要调整；迁移按键布局请使用 Crown 导入入口，完整客户端备份可能包含其他设备的设置和配对身份。
 
 创建、编辑、切换、导出分享及三指键盘手势，按[王冠布局与触控操作](./crown.md)逐步配置。
 
@@ -62,7 +64,7 @@ Android V+ **12.13.0** 的两个入口需要区分：
 
 音频模拟振动会根据声音生成反馈；它与游戏原生振动、DualSense 原生音频触觉是不同路径。效果不对时先分别关闭，只测试一条路径。
 
-原生 DualSense、HD Haptics 组件与手柄轮盘见[手柄与高级触觉](./controllers.md)；USB 外设交给主机使用是独立的[实验性转发流程](../server/collaboration.md#usb-forwarding)。
+原生 DualSense、HD Haptics 组件与手柄轮盘见[手柄与高级触觉](./controllers.md)；USB 外设交给主机使用是独立的[实验性转发流程](../server/usb-forwarding.md)。
 
 ## 电视、盒子与 Quest {#tv-and-quest}
 
@@ -74,7 +76,7 @@ Android V+ **12.13.0** 的两个入口需要区分：
 
 ## 进阶视频与功能范围
 
-PyroWave 能力检测、Vulkan 路径、客户端插帧及弱网补帧见[进阶视频教程](./advanced-video.md)。对照[平台支持](../getting-started/features.md)确认当前路径的限制；普通串流不需要同时开启这些功能。
+[PyroWave](./pyrowave.md) 和[插帧与弱网补帧](./advanced-video.md)需分别配置。对照[平台支持](../getting-started/features.md)确认当前路径的限制；普通串流不需要同时开启这些功能。
 
 ## 备份与换设备
 
@@ -86,4 +88,4 @@ PyroWave 能力检测、Vulkan 路径、客户端插帧及弱网补帧见[进阶
 
 - [Moonlight V+ 功能指南](https://github.com/qiin2333/moonlight-vplus/blob/master/docs/VPLUS_FEATURES.md)
 - [备份、恢复与配置分享](https://github.com/qiin2333/moonlight-vplus/blob/master/docs/BACKUP_AND_MIGRATION.md)
-- [12.13.0 正式版：菜单与退出设置](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/app/src/main/res/values-zh-rCN/strings.xml)
+- [12.19.0 正式版：菜单与退出设置](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/app/src/main/res/values-zh-rCN/strings.xml)

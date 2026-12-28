@@ -1,0 +1,38 @@
+{
+  "checkedOn": "2026-12-27",
+  "projects": {
+    "host": {
+      "name": "Foundation Sunshine",
+      "repo": "AlkaidLab/foundation-sunshine",
+      "tag": "v2026.1202.61647.杂鱼",
+      "review": "安装迁移、服务端菜单、息屏、会话结束、USB 直连与文件传输",
+      "screenshots": "首次向导、PIN、虚拟屏概览和显示能力、最大比特率、USB 有线入口"
+    },
+    "android": {
+      "name": "Android V+",
+      "repo": "qiin2333/moonlight-vplus",
+      "tag": "v12.19.0",
+      "review": "串流菜单、王冠、手势、USB 自动共享、编码和插帧",
+      "screenshots": "串流质量、编码与 HDR、王冠编辑、悬浮球"
+    },
+    "pc": {
+      "name": "PC V+",
+      "repo": "qiin2333/moonlight-qt",
+      "tag": "v6.6.2",
+      "review": "各架构安装包、性能统计、文件剪贴板、USB、手柄、PyroWave 与空间音频",
+      "screenshots": "性能统计编辑、Mac 输入映射与空间音频"
+    },
+    "mac": {
+      "name": "macOS Enhanced",
+      "repo": "skyhua0224/moonlight-macos-enhanced",
+      "tag": "v1.3.9",
+      "review": "独立客户端安装包、系统要求和快捷键"
+    },
+    "harmony": {
+      "name": "月光薇薇",
+      "repo": "AlkaidLab/moonlight-harmony",
+      "readmeCommit": "c68730f49f5cfc10cc1cf28110af96105b243026",
+      "review": "应用市场名称、系统要求与平台支持"
+    }
+  }
+}

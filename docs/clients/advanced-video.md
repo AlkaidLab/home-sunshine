@@ -1,28 +1,14 @@
 ---
-description: 在 Android V+ 检测并尝试 PyroWave Vulkan 视频路径、客户端插帧与弱网补帧，明确版本限制、引擎条件和恢复方法。
+description: Android V+ 插帧引擎导入、设备检查、120 Hz 输出与弱网补帧。
 ---
 
-# PyroWave 与客户端帧生成
+# 客户端插帧与弱网补帧
 
-以下步骤适用于 **Android V+ 12.13.0**。请在普通串流稳定后，分别测试 PyroWave 与客户端帧生成；其他平台的可用功能见[平台支持导航](../getting-started/features.md)。
+以下步骤适用于 Android V+ {{release.android}}。先让普通串流稳定，再测试帧生成。
 
-## PyroWave Vulkan 路径 {#pyrowave}
+## PyroWave 与插帧 {#pyrowave}
 
-### 先检查条件
-
-1. 保留一套已验证的 H.264／HEVC 或 AV1、SDR 配置，并记录画面与性能统计。
-2. 在 Android 设置中打开 **PyroWave 能力检测**，检查 Vulkan、GPU 呈现模块和当前运行库的要求，保存报告。
-3. 能力报告只检查驱动声明，不保证目标窗口、分辨率、HDR 呈现和性能都能工作。该版 GPU 呈现与 SDR 备用路径的 Vulkan 要求也不同，不能只看“支持 Vulkan”就通过判断。
-4. 确认主机具备 PyroWave 编码支持和匹配运行组件；这是与客户端 Vulkan 解码配合的路径，不是普通 H.264 的显示滤镜。
-
-### 开启、验证与回退
-
-1. 在客户端视频编解码器设置选择标为实验性的 **PyroWave**，先关闭 HDR 和帧生成，保持原来的基础分辨率／帧率。
-2. 重新连接 Desktop，查看实际协商格式。出现“PyroWave 协商失败，已回退”时，记录实际使用的编码，不能按 PyroWave 已成功评价性能。
-3. 用持续运动场景观察解码、渲染和丢帧，再比较相同设置下的普通路径。普通 SDR 正常后，才单独验证该版本允许的 HDR 呈现。
-4. 黑屏、异常颜色或性能下降时，恢复之前的视频格式，重连确认普通路径恢复，再提供能力报告与双方日志。
-
-**12.13.0 明确不支持 PyroWave 的 HDR10+／Dolby Vision 动态元数据，也不支持该路径下的帧生成。** 需要这些能力时，请选择当前客户端支持它们的其他视频路径。
+使用 [PyroWave 视频编码](./pyrowave.md)时请关闭插帧。要测试插帧，先切换到设备支持的常规编码并重连。
 
 ## 客户端插帧 {#frame-generation}
 
@@ -30,7 +16,7 @@ description: 在 Android V+ 检测并尝试 PyroWave Vulkan 视频路径、客�
 
 ### 准备设备与引擎
 
-1. 在 **设置 → 解锁开发者功能** 按客户端提示完成验证。12.13.0 需要通过 GitHub 登录并验证项目 Star；基础串流不要求解锁。
+1. 在 **设置 → 解锁开发者功能** 按客户端提示完成验证。解锁时需要通过 GitHub 登录并验证项目 Star；基础串流不要求解锁。
 2. 进入 **帧生成 → 检查设备支持**。该版要求 Android 10+、64 位 ARM 与 Vulkan 1.1 等条件；仍以检测结果和串流实测为准。
 3. 从自己 Windows 电脑上已安装的 **Lossless Scaling** 中取得 `Lossless.dll` 并复制到手机，在 **导入插帧引擎文件** 中选择。先检查导入结果，不从不明来源获取 DLL。
 4. 选择普通支持路径，关闭 PyroWave，先让真实串流帧率稳定；记录设备温度与解码／渲染耗时。
@@ -52,6 +38,6 @@ description: 在 Android V+ 检测并尝试 PyroWave Vulkan 视频路径、客�
 
 ## 参考
 
-- [Android 12.13.0：PyroWave 及已知限制](https://github.com/qiin2333/moonlight-vplus/releases/tag/v12.13.0)
-- [同版特色指南：插帧](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/docs/VPLUS_FEATURES.md#插帧进阶功能)
-- [Android 12.13.0：设备检测与引擎导入设置](https://github.com/qiin2333/moonlight-vplus/blob/v12.13.0/app/src/main/res/values-zh-rCN/strings.xml)
+- [Android 12.19.0 发行说明](https://github.com/qiin2333/moonlight-vplus/releases/tag/v12.19.0)
+- [Android 功能指南：插帧](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/docs/VPLUS_FEATURES.md)
+- [Android 12.19.0：设备检测与引擎导入设置](https://github.com/qiin2333/moonlight-vplus/blob/v12.19.0/app/src/main/res/values-zh-rCN/strings.xml)

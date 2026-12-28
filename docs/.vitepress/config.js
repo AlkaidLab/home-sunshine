@@ -5,6 +5,26 @@ import { SITE_URL, absoluteUrl, ogImageFor } from '../../src/site-meta.js'
 import { tokenizeSearch } from './search.js'
 import { manualNavigation, englishManualNavigation } from './manual-nav.js'
 import { hasEnglishTranslation } from '../../src/docs-links.js'
+import releases from '../maintenance/releases.json' with { type: 'json' }
+
+// Expand before Markdown parsing so search and rendered pages use identical versions.
+function expandReleases(state) {
+  if (!state.src.includes('{{release.')) return
+  const english = state.env.relativePath?.startsWith('en/')
+  const versions = {}
+  const links = []
+  for (const key of ['host', 'android', 'pc', 'mac']) {
+    const { tag, name, repo } = releases.projects[key]
+    const version = tag.slice(1)
+    versions[key] = key === 'host' ? version.split('.').slice(0, 2).join('.') : version
+    links.push(`[${name} ${versions[key]}](https://github.com/${repo}/releases/tag/${encodeURIComponent(tag)})`)
+  }
+  versions.list = links.join(english ? ', ' : '、')
+  state.src = state.src.replace(/{{release[.](\w+)}}/g, (_, key) => {
+    if (!Object.hasOwn(versions, key)) throw new Error(`Unknown manual release: ${key}`)
+    return versions[key]
+  })
+}
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -76,6 +96,7 @@ export default defineConfig({
   },
   markdown: {
     config(md) {
+      md.core.ruler.before('normalize', 'manual-releases', expandReleases)
       // Keep native table layout inside a separate keyboard-scrollable viewport.
       md.renderer.rules.table_open = (tokens, index, options, env, self) =>
         `<div class="docs-table" role="region" aria-label="${env.relativePath?.startsWith('en/') ? 'Table' : '表格'}" tabindex="0">` +
