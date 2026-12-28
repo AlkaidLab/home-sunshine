@@ -16,5 +16,12 @@
     ],
     "silver": [],
     "bronze": []
-  }
+  },
+  "infrastructure": [
+    {
+      "name": "CubePath",
+      "url": "https://cubepath.com/",
+      "logo": "/sponsors/cubepath-dark.png"
+    }
+  ]
 }
