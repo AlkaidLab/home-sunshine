@@ -1006,6 +1006,20 @@ const closeEggRoom = () => {
               </li>
             </ul>
           </div>
+          <div v-if="sponsorsData.infrastructure.length" class="footer-section">
+            <h4>{{ t.footer.infrastructure }}</h4>
+            <a
+              v-for="s in sponsorsData.infrastructure"
+              :key="s.name"
+              :href="s.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-infrastructure-link"
+            >
+              <img :src="s.logo" :alt="s.name" width="168" height="34" loading="lazy" decoding="async" />
+              <span>Hosted on {{ s.name }}</span>
+            </a>
+          </div>
         </div>
         <div class="footer-bottom">
           <p>{{ t.footer.copyright }}</p>
