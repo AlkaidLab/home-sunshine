@@ -18,7 +18,7 @@
     "https://www.alkaidlab.com/docs/getting-started/": "3d0873ddea20fb6c967f958ec31b4d38f39c31b5a3d9b160c5191fad18b22f60",
     "https://www.alkaidlab.com/docs/en/": "e191c8dccd99475078bc311e3918362eac66783cfb6540ff4f4691613568bc0e",
     "https://www.alkaidlab.com/docs/": "1b3d9c312959acf8db8d5e4f1c486f9dd08a6bccc4dbca7556bdad89fa4fa6f0",
-    "https://www.alkaidlab.com/docs/getting-started/features": "40371b356da53a7bc385a5e4c99ed6b3bcdac55ad75c8c7e4b680a47af6c1d05",
+    "https://www.alkaidlab.com/docs/getting-started/features": "539961b24a11d51cda92db1ae15b28e90a944a580956dda8b0b37692ec6a0f68",
     "https://www.alkaidlab.com/docs/getting-started/requirements": "d3c68ed735ea51cb329335027c1b65afeb5b64dc9fe213d04fb5a3691da97ada",
     "https://www.alkaidlab.com/docs/haptics-dev-journal-zh": "ca3e2a184ac696612b3b8d04099fe4b6793111b2483cc6982c4b69a5dcc335f3",
     "https://www.alkaidlab.com/docs/razer-haptics-sdk-announcement-zh": "c5acd26cb2fdb9ec979fdf3d4550fb6745f5fdd58f99799a8a68df2da5d4af23",
@@ -41,6 +41,7 @@
     "https://www.alkaidlab.com/docs/troubleshooting/performance": "6307de600ec1e41a4ed160d165ec1afc1125253ccb7dbd578b20201e07427719",
     "https://www.alkaidlab.com/docs/clients/input": "72e90a5bc502ecd2717bb8d34b8021eee61096bdb565aca857d67d4e31d9de04",
     "https://www.alkaidlab.com/docs/clients/pyrowave": "003c8c53e810d723fe9d62b0e3f5821e3130dd5c119551356b39b0ef8fb6affb",
-    "https://www.alkaidlab.com/docs/clients/spatial-audio": "aee81eae2a957ed20bd0cc45b54d691b2f36d12faf347ba2132084ef3871b19f"
+    "https://www.alkaidlab.com/docs/clients/spatial-audio": "aee81eae2a957ed20bd0cc45b54d691b2f36d12faf347ba2132084ef3871b19f",
+    "https://www.alkaidlab.com/docs/getting-started/presets": "450744e08b9385db6b0966b4339c702e6175b2a8291e516325a0d343dea621ce"
   }
 }
