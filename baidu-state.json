@@ -28,20 +28,22 @@
     "https://www.alkaidlab.com/docs/server/collaboration": "32d67a12d34117f57c3c3b09cc0f11eeede1b5ee61d97de93768712bf4905b53",
     "https://www.alkaidlab.com/docs/server/display": "f302605d6eadcb50df26c86349bc24f0c49a4122d298838cd67d8d921aa803da",
     "https://www.alkaidlab.com/docs/server/enhancements": "13d6c8ee18f3643227c8e396d0d89fdaa08a3723c63c95add97e7e417a8d85d4",
-    "https://www.alkaidlab.com/docs/server/hdr": "eb03ec894bd74fdb7a0952a758d2e39523877f36cd53173d447412866ddbdd49",
+    "https://www.alkaidlab.com/docs/server/hdr": "b88ce59025c88bad893f1a1f5dc913a7d428efe61e198d69ee7062dea616541a",
     "https://www.alkaidlab.com/docs/server/": "4f17bdd71ee6ec1e9c1ce0d4c0c91a57a021b7fc2f2414652d54dbdce323842c",
-    "https://www.alkaidlab.com/docs/server/integrations": "aa035c42d0a9ac8e0b8ab130d02fe4417d455e2a40abf52696f6d8dac01d610d",
-    "https://www.alkaidlab.com/docs/server/network": "b5775ab4e78416285294d21d06cc4bd7d5872f5a3f19d05b4a8c9fe70ba16a70",
-    "https://www.alkaidlab.com/docs/server/video": "a00579d3024063260c65a742e189e175767d83457d655d572f7b6f5616a5ee5f",
+    "https://www.alkaidlab.com/docs/server/integrations": "5a916e4ad51e2b7ccc0fe7b111bf3dc0a4b634871f97753ccc1e1112a57e1caa",
+    "https://www.alkaidlab.com/docs/server/network": "f1da0eea6ac10965a5d6b444df7cef00724acf65329f89b16fa3b7fb1415b89e",
+    "https://www.alkaidlab.com/docs/server/video": "e7f2170c903c5a8802278ecf7a8a0abade09e64c0b70a713c7279df2c4836157",
     "https://www.alkaidlab.com/docs/troubleshooting/audio-input": "1110d7d78bfb5119b082da2138d3221de35652b275e965b8229aa4dad783bc47",
     "https://www.alkaidlab.com/docs/troubleshooting/black-screen": "90b3b104d9ec384dd1f76e2402c9a2b2cd53bc59f0103e7e5c37763602fb4597",
     "https://www.alkaidlab.com/docs/troubleshooting/connection": "d2d098ee47ea0d5fbbda5ee87a23f6df154e8ad767ee676db3ffd6a1d9488a58",
-    "https://www.alkaidlab.com/docs/troubleshooting/": "d18b2f5273802737e09efe57b7968ad31a7c8aab9a717bd645bb94d80dbf2d40",
+    "https://www.alkaidlab.com/docs/troubleshooting/": "a0eb86445f9137261da03ca6806d922a2d40d08e390811fb6489a614bc70b645",
     "https://www.alkaidlab.com/docs/troubleshooting/logs": "6f267ceb89ba416d51a42024810ad67b0319f5b1cc603696ba7f4d24a145fe31",
     "https://www.alkaidlab.com/docs/troubleshooting/performance": "6307de600ec1e41a4ed160d165ec1afc1125253ccb7dbd578b20201e07427719",
     "https://www.alkaidlab.com/docs/clients/input": "72e90a5bc502ecd2717bb8d34b8021eee61096bdb565aca857d67d4e31d9de04",
     "https://www.alkaidlab.com/docs/clients/pyrowave": "003c8c53e810d723fe9d62b0e3f5821e3130dd5c119551356b39b0ef8fb6affb",
     "https://www.alkaidlab.com/docs/clients/spatial-audio": "aee81eae2a957ed20bd0cc45b54d691b2f36d12faf347ba2132084ef3871b19f",
-    "https://www.alkaidlab.com/docs/getting-started/presets": "450744e08b9385db6b0966b4339c702e6175b2a8291e516325a0d343dea621ce"
+    "https://www.alkaidlab.com/docs/getting-started/presets": "450744e08b9385db6b0966b4339c702e6175b2a8291e516325a0d343dea621ce",
+    "https://www.alkaidlab.com/docs/server/usb-forwarding": "562624fd09d15e20f612b8e528d1671125b7ab28fa4b96fbb40c5e79974c3985",
+    "https://www.alkaidlab.com/docs/server/usb-stream": "1dcc60561660b67a50e1367a317ff8697342ae309cbb13966714a8c7c1856b69"
   }
 }
