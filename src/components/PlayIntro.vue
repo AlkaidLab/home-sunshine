@@ -22,7 +22,7 @@ function steer(direction) {
     <div class="wrap">
       <div class="product">Foundation Sunshine <span>×</span> Moonlight V+</div>
       <h1>
-        {{ en ? 'Your PC games,' : '电脑游戏，' }}<span>{{ en ? ' on more screens.' : '换个屏幕玩。' }}</span>
+        {{ en ? 'Your PC games,' : '电脑游戏，' }}<span>{{ en ? ' on any screen.' : '换个屏幕玩。' }}</span>
       </h1>
       <p class="lead">
         {{ en ? 'Your Windows PC runs the game.' : '游戏在 Windows 电脑上运行。' }}

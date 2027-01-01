@@ -130,7 +130,7 @@ export const translations = {
     },
     footer: {
       title: '瑶光流梦',
-      subtitle: '开源游戏串流',
+      subtitle: '让游戏串流更优雅',
       links: '相关链接',
       infrastructure: '基础设施赞助',
       copyright: '© 2024 瑶光流梦 · AlkaidLab',
@@ -267,7 +267,7 @@ export const translations = {
     },
     footer: {
       title: 'AlkaidLab Sunshine',
-      subtitle: 'Open-source game streaming',
+      subtitle: 'Make Game Streaming Greater',
       links: 'Links',
       infrastructure: 'Infrastructure Sponsors',
       copyright: '© 2024 AlkaidLab Sunshine',
