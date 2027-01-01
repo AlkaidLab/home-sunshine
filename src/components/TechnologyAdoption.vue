@@ -44,6 +44,9 @@ function revealProject(event) {
               <td>{{ row.finding[lang] }}</td>
               <td>
                 <a v-for="link in row.links" :key="link.ref + link.lines" :href="references[link.ref] + link.lines" target="_blank" rel="noopener noreferrer">{{ link.label[lang] }} ↗</a>
+                <a class="snapshot" :href="'/evidence/2027-01-01/' + (en ? 'en/' : 'zh/') + row.archiveId + '/'" target="_blank" rel="noopener noreferrer">
+                  {{ en ? 'Snapshot' : '历史快照' }} {{ row.archiveId }} ↗
+                </a>
               </td>
             </tr>
           </tbody>
@@ -111,6 +114,7 @@ details[open] summary::after { transform: rotate(225deg); }
   .project-footer { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; margin-top: 10px; }
   .project-footer span { font-size: 12px; color: var(--text-secondary); }
   td a { display: inline-block; margin-right: 12px; }
+  td a.snapshot { display: block; flex-basis: 100%; font-size: 13px; font-weight: 600; margin-right: 0; }
   @media (max-width: 640px) {
     padding-inline: 14px;
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -38,6 +38,7 @@ export const projects = [
     ],
     rows: [
       {
+        archiveId: 'A20270101-R01',
         topic: [ '色彩处理', 'Color processing' ],
         finding: [
           '部分移植 HDR10+、HDR Vivid 元数据处理代码，参考 HLG 编码曲线，并移植 HDR 转 SDR 的色彩转换。',
@@ -50,6 +51,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-R02',
         topic: [ '场景检测', 'Scene detection' ],
         finding: [
           '沿用亮度变化阈值，并增加了过滤误判的条件。',
@@ -61,6 +63,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-R03',
         topic: [ '杜比视界', 'Dolby Vision' ],
         finding: [
           '用上述画面分析生成 L1 元数据，切场时刷新。RPU 格式参考 dovi_tool。',
@@ -73,6 +76,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-R04',
         topic: [ '图像增强', 'Image enhancement' ],
         finding: [
           '按应用启用画质增强、RTX HDR 处理顺序和 RTX Video 缩放方案均参考了社区实现。',
@@ -83,6 +87,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-R05',
         topic: [ '硬件编码', 'Hardware encoding' ],
         finding: [
           '参考 AMD 低延迟与队列设置，以及 NVENC 的帧预算、码率控制和高刷新率模式。',
@@ -94,6 +99,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-R06',
         topic: [ '视频纠错', 'Video recovery' ],
         finding: [
           '移植了基于丢包反馈的统计纠错算法，参考了编码与纠错的码率分配方法。',
@@ -105,6 +111,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-R07',
         topic: [ '输入与同步', 'Input and sync' ],
         finding: [
           '沿用触控板数据包格式，参考虚拟鼠标模式，以及社区服务端和客户端的图片、文件剪贴板同步方案。',
@@ -116,6 +123,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-R08',
         topic: [ '主机管理', 'Host management' ],
         finding: [
           '应用菜单命令和设置备份参考了社区方案。隐私遮罩与 USB/IP 一键修复受其启发，由 Rubylight 独立实现。',
@@ -138,6 +146,7 @@ export const projects = [
     ],
     rows: [
       {
+        archiveId: 'A20270101-N01',
         topic: [ '交互设计', 'Interface design' ],
         finding: [
           '长按 Start 呼出快捷轮盘、拖动自定义性能面板、校准摇杆等交互参考了 Moonlight V+。',
@@ -148,6 +157,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-N02',
         topic: [ '输入与手柄', 'Input and controllers' ],
         finding: [
           '参考软键盘弹出和画面避让逻辑，移植了随手柄型号切换按键图标的功能。',
@@ -159,6 +169,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-N03',
         topic: [ '视频解码', 'Video decoding' ],
         finding: [
           '参考多款 Android 芯片的低延迟解码策略，移植了画面抖动监测、码率滑块和 HDR 亮度处理。',
@@ -169,6 +180,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-N04',
         topic: [ '桌面画质', 'Desktop graphics' ],
         finding: [
           'Windows 端的 RTX Video HDR、AMF 高清缩放和解码纹理显示参考了 Moonlight V+ PC。',
@@ -179,6 +191,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-N05',
         topic: [ '自适应码率', 'Adaptive bitrate' ],
         finding: [
           'Android 和桌面端适配了 Foundation Sunshine 的带宽测试与自适应码率。',
@@ -190,6 +203,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-N06',
         topic: [ '剪贴板', 'Clipboard' ],
         finding: [
           '采用 Foundation Sunshine 与 Moonlight V+ 的剪贴板消息格式。',
@@ -200,6 +214,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-N07',
         topic: [ 'USB 转发', 'USB forwarding' ],
         finding: [
           '从 Moonlight V+ PC 移植了 Linux USB 转发功能。',
@@ -210,6 +225,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-N08',
         topic: [ '音频直通', 'Audio passthrough' ],
         finding: [
           'Android 数字音频直通改编自 Moonlight V+，macOS 端的 7.1.4 空间音频参考了 Moonlight V+ PC。',
@@ -221,6 +237,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-N09',
         topic: [ '日常使用', 'Everyday tools' ],
         finding: [
           '参考或改编了加密备份、桌面小组件和主机控制台入口，并移植了桌面端更新检查。',
@@ -239,6 +256,7 @@ export const projects = [
     logo: '/adoption/piulink.png',
     rows: [
       {
+        archiveId: 'A20270101-P01',
         topic: [ 'USB/IP', 'USB/IP' ],
         finding: [
           'Windows USB 组件包含 Foundation Sunshine 源码，PiuLink 调整了设备连接方式。',
@@ -251,6 +269,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-P02',
         topic: [ '手柄映射', 'Gamepad input' ],
         finding: [
           'DualSense 按键映射文件与上游逐字节一致。',
@@ -262,6 +281,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-P03',
         topic: [ '麦克风', 'Microphone' ],
         finding: [
           'USB 麦克风实现文件与上游逐字节一致。',
@@ -273,6 +293,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-P04',
         topic: [ '音频设备', 'Audio devices' ],
         finding: [
           'Windows 默认音频设备保护代码文件与上游逐字节一致。',
@@ -291,6 +312,7 @@ export const projects = [
     logo: '/adoption/guesthouse.png',
     rows: [
       {
+        archiveId: 'A20270101-G01',
         topic: [ '虚拟显示', 'Virtual display' ],
         finding: [
           'Windows 虚拟显示驱动基于 ZakoVDD 开发，随安装包分发。',
@@ -301,6 +323,7 @@ export const projects = [
         ],
       },
       {
+        archiveId: 'A20270101-G02',
         topic: [ '驱动接口', 'Driver interface' ],
         finding: [
           '驱动控制接口头文件与 ZakoVDD 对应版本逐字节一致。',

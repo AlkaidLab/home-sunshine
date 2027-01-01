@@ -1,3 +1,4 @@
+import { renderEvidence } from './render-evidence.mjs'
 import { pages, pagePath, pageMeta } from '../src/pages.js'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
@@ -120,6 +121,7 @@ try {
       console.log(`Prerendered ${pagePath(lang, page)}`)
     }
 
+  await renderEvidence(distDir)
   await writeFile(resolve(distDir, 'sitemap.xml'), buildSitemap(), 'utf8')
   // Preserve the previously advertised map URL, with the same .com canonicals.
   await writeFile(resolve(distDir, 'sitemap-cn.xml'), buildSitemap(['zh']), 'utf8')
