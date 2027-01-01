@@ -7,6 +7,9 @@ const i = props.en ? 1 : 0
 const selected = ref('')
 const options = { '': props.en ? 'All projects' : '全部项目', ...projects }
 const visible = computed(() => milestones.filter(item => !selected.value || item.projects.includes(selected.value)))
+const yearStarts = computed(() => visible.value.filter((item, index, list) =>
+  index === 0 || item.time.slice(0, 4) !== list[index - 1].time.slice(0, 4)
+))
 const month = new Intl.DateTimeFormat(props.en ? 'en-US' : 'zh-CN', { year: 'numeric', month: 'long', timeZone: 'UTC' })
 
 function filter(key) {
@@ -37,9 +40,14 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
     <div class="choices" role="group" :aria-label="en?'Filter by project':'按项目筛选'">
       <button v-for="(name, key) in options" :key="key" :aria-pressed="selected === key" @click="filter(key)">{{ name }}</button>
     </div>
-    <p class="legend">
+    <div class="year-links">
       <strong aria-live="polite">{{ visible.length }} {{ en?'milestones':'个里程碑' }}</strong>
-      {{ en?'Each month marks the earliest merge or release listed for that milestone (UTC).':'月份取自每组收录记录中最早的合入或发布日期（UTC）。' }}
+      <nav v-if="yearStarts.length > 1" :aria-label="en?'Jump to year':'按年份跳转'">
+        <a v-for="item in yearStarts" :key="item.id" :href="'#'+item.id">{{ item.time.slice(0,4) }} ↓</a>
+      </nav>
+    </div>
+    <p class="legend">
+      {{ en?'Months follow the earliest implementation commit listed for each milestone (Git author date, UTC). Merge and release dates are shown separately.':'月份按每组收录的最早相关代码提交排列，采用 Git 作者时间（UTC）。合入与发布日期单独标注。' }}
     </p>
     <ol>
       <li v-for="item in visible" :key="item.id" :id="item.id">
@@ -56,15 +64,16 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
             <section v-for="entry in item.entries" :key="entry.id" :id="entry.id">
               <div class="meta">
                 <time :datetime="entry.time">{{ entry.time.slice(0,10) }}</time>
-                {{ entry.tag ? (en?'Released':'公开发布') : (en?'Merged':'合入') }}
+                {{ entry.tag ? (en?'Released':'公开发布') : (en?'Code change':'代码提交') }}
                 · {{ projects[entry.project] }} · @{{ entry.author }}
               </div>
               <h3><a :href="'#'+entry.id">{{ entry.copy[i] }}</a></h3>
               <p>{{ entry.copy[i+2] }}</p>
               <div class="sources">
+                <a v-if="entry.implementation" :href="entry.implementation">{{ en?'View code change':'查看实现提交' }} ↗</a>
                 <a :href="entry.url">{{ entry.tag || 'PR #'+entry.url.split('/').pop() }} ↗</a>
                 <span v-if="entry.opened">{{ en?'PR opened':'提出 PR' }} {{ entry.opened.slice(0,10) }}</span>
-                <a v-if="entry.sha" :href="entry.commit" :title="entry.sha"><code>{{ entry.sha.slice(0,10) }}</code> ↗</a>
+                <a v-if="entry.sha" :href="entry.commit" :title="entry.sha">{{ en?'Merged':'合入' }} {{ entry.merged.slice(0,10) }} <code>{{ entry.sha.slice(0,10) }}</code> ↗</a>
               </div>
             </section>
           </details>
@@ -93,7 +102,10 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
     &:hover { border-color: var(--primary-strong); }
     &[aria-pressed=true] { background: var(--primary-action); color: var(--primary-action-text); border-color: transparent; }
   }
-  .legend { margin: 18px 0 28px; font-size: 14px; }
+  .year-links, .year-links nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .year-links { margin-top: 18px; font-size: 14px; }
+  .year-links a { padding-block: 8px; color: var(--primary-strong); font-weight: 650; }
+  .legend { margin: 4px 0 28px; font-size: 14px; }
   strong { color: var(--text-primary); margin-right: 12px; }
   ol { list-style: none; padding: 0; }
   li {

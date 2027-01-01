@@ -7,6 +7,13 @@ import { milestones, projects } from '../src/timeline.js'
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const entries = milestones.flatMap(item => item.entries)
 
+test('the timeline reaches 2025 and keeps early records linked to their project history', () => {
+  assert.ok(entries.some(entry => entry.time.startsWith('2025-')))
+  const mic = milestones.find(item => item.id === 'microphone-return')
+  assert.deepEqual(mic.projects, ['foundation-sunshine', 'moonlight-vplus', 'moonlight-qt'])
+  assert.ok(mic.entries.every(entry => entry.time.startsWith('2025-')))
+})
+
 test('milestones group records chronologically and credit every project and author', () => {
   const ids = [...milestones, ...entries].map(item => item.id)
   assert.equal(new Set(ids).size, ids.length)
@@ -42,16 +49,40 @@ test('timeline covers the archived PR and release snapshots with traceable credi
       assert.equal(m.url, repo + '/pull/' + m.id.split('-').pop())
       assert.match(m.sha, /^[a-f0-9]{40}$/)
       assert.equal(m.commit, repo + '/commit/' + m.sha)
-      assert.ok(Date.parse(m.opened) <= Date.parse(m.time))
-      assert.equal(m.time, records[m.id].merged_at)
+      assert.ok(Date.parse(m.opened) <= Date.parse(m.merged))
+      assert.equal(m.merged, records[m.id].merged_at)
+      const implementation = records[m.id].implementation
+      assert.match(implementation.sha, /^[a-f0-9]{40}$/)
+      assert.equal(m.implementation, repo + '/commit/' + implementation.sha)
+      assert.equal(m.time, implementation.authored_at)
+      assert.ok(m.time <= m.merged && implementation.title.trim())
     }
   }
+})
+
+test('implementation dates exclude unrelated commits and later fixes', () => {
+  for (const [id, date] of Object.entries({
+    'moonlight-vplus-20': '2025-07-20',
+    'foundation-sunshine-248': '2025-09-30',
+    'moonlight-vplus-295': '2026-04-30',
+    'moonlight-vplus-483': '2026-08-12',
+  })) assert.equal(entries.find(entry => entry.id === id).time.slice(0, 10), date)
+  for (const [id, first] of Object.entries({
+    'android-hdr10-plus': 'moonlight-vplus-483',
+    'image-clipboard': 'foundation-sunshine-620',
+    'dualsense': 'foundation-sunshine-950',
+    'virtual-hdr': 'zako-vdd-41',
+  })) assert.equal(milestones.find(item => item.id === id).entries[0].id, first)
 })
 
 for (const prefix of ['', 'en/']) {
   test('static timeline and home links at /' + prefix, () => {
     const path = prefix + 'timeline/'
     const html = read('dist/' + path + 'index.html')
+    for (const year of new Set(milestones.map(item => item.time.slice(0, 4)))) {
+      const first = milestones.find(item => item.time.startsWith(year))
+      assert.match(html, new RegExp('href="#' + first.id + '"[^>]*>' + year + ' ↓</a>'))
+    }
     assert.ok(read('dist/' + prefix + 'index.html').split('href="/' + path + '"').length >= 4)
     const panels = [...html.matchAll(/<details([^>]*)>(.*?)<\/details>/gs)]
     assert.equal(panels.length, milestones.length)
@@ -67,6 +98,10 @@ for (const prefix of ['', 'en/']) {
       assert.ok(html.includes(m.copy[prefix ? 1 : 0]))
       assert.ok(html.includes(m.url))
       assert.ok(html.includes(m.commit || m.tag))
+      if (!m.tag) {
+        assert.ok(html.includes(m.implementation))
+        assert.ok(html.includes(m.merged.slice(0, 10)))
+      }
     }
   })
 }

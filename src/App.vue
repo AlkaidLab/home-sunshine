@@ -501,8 +501,8 @@ const closeEggRoom = () => {
     <section id="adoption" class="section" aria-labelledby="adoption-title">
       <div class="container">
         <div class="section-header">
-          <h2 id="adoption-title" class="section-title">{{ en ? 'Open-source projects using our technology' : '使用我们技术的开源项目' }}</h2>
-          <p class="section-subtitle">{{ en ? 'We’re glad to see other open-source projects build on the work of the Foundation Streaming Community. We’re still refining the details to make streaming better for everyone.' : '很高兴看到基地串流社区的功能与方案被更多开源项目采用。我们也在继续打磨每一处细节，让串流体验越来越好。' }}</p>
+          <h2 id="adoption-title" class="section-title">{{ en ? 'Projects using our technology' : '使用我们技术的项目' }}</h2>
+          <p class="section-subtitle">{{ en ? 'We’re glad to see other projects build on the work of the Foundation Streaming Community. We’re still refining the details to make streaming better for everyone.' : '很高兴看到基地串流社区的功能与方案被更多项目采用。我们也在继续打磨每一处细节，让串流体验越来越好。' }}</p>
           <div class="section-line"></div>
         </div>
         <TechnologyAdoption :en="en" />
@@ -831,7 +831,7 @@ const closeEggRoom = () => {
             <h4>{{ t.footer.links }}</h4>
             <ul>
               <li><a :href="home+'timeline/'">{{ en?'Engineering timeline':'技术演进时间线' }}</a></li>
-              <li><a :href="home+'#adoption'">{{ en ? 'Open-source projects using our technology' : '使用我们技术的开源项目' }}</a></li>
+              <li><a :href="home+'#adoption'">{{ en ? 'Projects using our technology' : '使用我们技术的项目' }}</a></li>
               <li>
                 <a :href="GITHUB_REPO_URL" target="_blank" rel="noopener noreferrer">GitHub</a>
               </li>
