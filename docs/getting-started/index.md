@@ -33,7 +33,7 @@ description: 从安装 Foundation Sunshine 和 Moonlight 到 PIN 配对、连接
 
 ## 2. 安装并打开 Sunshine
 
-1. 在游戏电脑打开[官网的开始使用区域](https://www.alkaidlab.com/#stream-guide)，或进入[Foundation Sunshine 正式发行页](https://github.com/AlkaidLab/foundation-sunshine/releases/latest)。
+1. 在游戏电脑打开<a target="_self" href="/#stream-guide">官网下载中心</a>，或进入[Foundation Sunshine 正式发行页](https://github.com/AlkaidLab/foundation-sunshine/releases/latest)。
 2. 下载名称以 `WindowsInstaller.exe` 结尾的安装包并安装。首次使用按默认路径安装；需要虚拟屏时保留 Zako Display Driver 组件。
 3. 从 Windows 快捷方式打开 Foundation Sunshine 桌面控制面板，按新手向导选择语言、显卡和要串流的显示器。
 4. 确认服务正常运行，所选显示器可用。需要补装驱动时使用桌面 GUI 的基地显示器设置或设备中心。

@@ -31,7 +31,7 @@ export const siteMeta = {
     siteName: '瑶光流梦',
   },
   en: {
-    title: 'AlkaidLab Sunshine - Make Game Streaming Greater',
+    title: 'AlkaidLab · PC Game Streaming with Foundation Sunshine & Moonlight V+',
     description:
       'AlkaidLab Sunshine is a self-hosted game streaming host forked from LizardByte/Sunshine, adding HDR-friendly encoding, a built-in virtual display, remote microphone support and an advanced control panel for low-latency Moonlight streaming.',
     keywords:

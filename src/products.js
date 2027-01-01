@@ -25,26 +25,10 @@ export const DEVICES = [
   { id: 'apple-tv', icon: 'tv' },
 ]
 
-export const FRIEND_LINKS = [
-  {
-    id: 'voidlink-ios',
-    devices: ['ios'],
-    name: 'VoidLink',
-    urls: {
-      zh: 'https://apps.apple.com/cn/app/voidlink/id6747717070',
-      en: 'https://apps.apple.com/us/app/voidlink-extreme/id6755103808',
-    },
-  },
-  {
-    id: 'voidlink-apple-tv',
-    devices: ['apple-tv'],
-    name: 'VoidLink',
-    urls: {
-      zh: 'https://apps.apple.com/cn/app/voidlink/id6747717070',
-      en: 'https://apps.apple.com/us/app/voidlink-extreme/id6755103808',
-    },
-  },
-]
+export const voidLinkStores = {
+  zh: 'https://apps.apple.com/cn/app/voidlink/id6747717070',
+  en: 'https://apps.apple.com/us/app/voidlink-extreme/id6755103808',
+}
 
 export const getClientsForDevice = id =>
   PRODUCTS.filter(product => product.kind === 'client' && product.devices.includes(id))

@@ -21,4 +21,8 @@ HDMI、DisplayPort、AirPlay 以及环绕扬声器等路径继续使用 SDL。�
 
 只有背景声、听不到对白时，关闭空间音频并切回立体声 / Opus 重连。如果对白恢复，检查主机的中置声道和接收设备配置。仍无声时看[音频排查](../troubleshooting/audio-input.md)。
 
+### Mac 外接多声道输出 {#mac-surround}
+
+在 macOS 声音输出中选中 HDMI 功放，先用 PC V+ 立体声串流确认声音来自外接音箱。主机与功放都支持 5.1 时改选 5.1 并重连，用游戏中的声道测试逐个核对中置和后方音箱。若对白消失，切回立体声复测。电视中转时还需确认电视能传递所选声道数。
+
 [PC V+ 空间音频发行说明](https://github.com/qiin2333/moonlight-qt/releases/tag/v6.6.2)

@@ -19,38 +19,20 @@ export const translations = {
       openMenu: '打开菜单',
       closeMenu: '关闭菜单'
     },
-    hero: {
-      title: '电脑游戏，换个屏幕玩',
-      h1Prefix: '瑶光流梦 — PC 游戏串流到手机、电视与 VR —',
-      start: '开始串流！',
-      github: 'GitHub 仓库',
-      bilibili: '关注 B 站',
-      intro: ['在基地串流官网下载 Foundation Sunshine 和 Moonlight V+，', '把电脑游戏串流到手机、平板或电视，打造私人云电脑。'],
-      tags: ['HDR 画面优化', '自定义触控', '虚拟显示器'],
-      metrics: '已有 1 万+ 位玩家点亮 Star，下载量 100 万+ 次',
-      note: '使用时，需要你的游戏电脑保持开机并联网。',
-    },
     guide: {
-      title: '开始你的串流体验',
-      subtitle: '游戏电脑安装 Sunshine，游玩设备选择对应客户端。',
-      browse: '浏览全部产品',
-      hostStep: '游戏电脑安装 Sunshine',
-      hostName: 'Sunshine',
+      title: '你想用什么设备玩？',
+      subtitle: '电脑负责运行游戏，手边的设备负责显示画面、接收操作。',
+      hostStep: '在运行游戏的电脑上安装 Sunshine（已安装可跳过）',
+      hostName: 'Foundation Sunshine',
       hostPlatform: 'Windows 10 22H2+',
       hostDescription: '负责发送画面，执行操作。',
       hostDownload: '获取应用',
       star: '加星星 ↗',
-      clientStep: '游玩设备安装 Moonlight',
+      clientStep: '在手边的设备上安装客户端',
       clientDescription: '接收画面，将你的操作传回电脑。',
-      alternateHint: '两个版本都能连接主机，任选其一安装即可。',
       platformGroup: '客户端平台',
       download: '获取应用',
       project: '项目主页 ↗',
-      friendTitle: '友情链接',
-      friendAction: '查看 ↗',
-      friendDescription: '社区维护的 iOS 客户端',
-      friendComingSoon: '可以从下方的友情链接获取哦~',
-      comingSoon: '敬请期待',
       empty: '选择游玩设备，查看对应客户端。',
       detected: '已按当前浏览设备预选，你也可以选择其他设备。',
       store: '前往应用市场',
@@ -80,75 +62,21 @@ export const translations = {
         supportDesc: '喜欢这个项目？欢迎前往 GitHub 点亮 Star。',
         starAction: '去 GitHub 点 Star ↗',
         continueAction: '继续选择客户端',
-        continueBrowse: '继续浏览',
+        continueBrowse: '下一步：首次配对',
         close: '关闭'
       },
       platforms: {
         android: { label: 'Android', name: 'Android 客户端', detail: 'Moonlight V+ · 手机 · 平板' },
-        windows: { label: 'Windows', name: 'Windows 客户端', detail: 'PC Moonlight V+ · 电脑' },
+        windows: { label: 'Windows', name: 'Windows 客户端', detail: 'Moonlight V+ for PC · 电脑' },
         harmony: { label: '鸿蒙 NEXT', name: '鸿蒙客户端', detail: '月光薇薇 · 应用市场下载' },
         ios: { label: 'iPhone / iPad', name: '基地版 iOS 客户端', detail: '适用于 iPhone 与 iPad' },
-        macos: { label: 'macOS', name: 'macOS 客户端', detail: 'PC Moonlight V+', alternateName: 'macOS 增强客户端', alternateDetail: 'Moonlight macOS Enhanced · 基地成员维护' },
-        linux: { label: 'Linux', name: 'Linux 客户端', detail: 'PC Moonlight V+ · 桌面端' },
-        steam: { label: 'Steam Link', name: 'Steam Link 客户端', detail: 'PC Moonlight V+ · Steam Link 设备' },
+        macos: { label: 'macOS', name: 'macOS 客户端', detail: 'Moonlight V+ for PC', alternateName: 'macOS 增强客户端', alternateDetail: 'Moonlight macOS Enhanced · 基地成员维护' },
+        linux: { label: 'Linux', name: 'Linux 客户端', detail: 'Moonlight V+ for PC · 桌面端' },
+        steam: { label: 'Steam Link', name: 'Steam Link 客户端', detail: 'Moonlight V+ for PC · Steam Link 设备' },
         'android-tv': { label: 'Android TV', name: 'Android TV 客户端', detail: 'Moonlight V+ · 电视大屏' },
         quest: { label: 'Quest VR', name: 'Quest VR 客户端', detail: 'Moonlight V+ · VR 头显' },
         'apple-tv': { label: 'Apple TV', name: 'Apple TV 客户端', detail: '适用于 Apple TV' }
       }
-    },
-    catalog: {
-      title: '产品矩阵',
-      subtitle: '找到适合你的串流工具，从主机到各平台客户端。',
-      filters: { all: '全部产品', host: '主机', client: '客户端', friend: '友情链接' },
-      filterLabel: '产品分类',
-      empty: '这个分类暂无对应产品。',
-      note: '生态客户端包含社区项目，具体功能、系统要求与收费情况以各项目页面为准。',
-      friends: '友情链接',
-      friendProducts: {
-        'voidlink-ios': { name: 'VoidLink', description: '社区维护的 iPhone / iPad 客户端，支持通过 USB 数据线直连 Windows 主机。' },
-        'voidlink-apple-tv': { name: 'VoidLink', description: '社区独立维护的 Apple TV 串流客户端，从 App Store 安装，连接 Sunshine 主机，在电视上游玩电脑游戏。' }
-      },
-      friendAction: '查看 ↗',
-      products: {
-        sunshine: { name: 'Sunshine', description: '安装在游戏电脑上，运行游戏并将画面串流到其他设备。' },
-        'android-vplus': { name: 'Android 客户端', description: 'Moonlight V+ · 离线编辑王冠布局，三指缩放桌面。' },
-        'moonlight-pc': { name: 'PC 客户端', description: 'PC V+ · 自定义性能统计条，Mac 支持空间音频。' },
-        'harmonyos-vplus': { name: '鸿蒙客户端', description: '月光薇薇 · 前往应用市场安装。' },
-        ios: { name: '基地版 iOS 客户端', description: 'iPhone 与 iPad 客户端，敬请期待。' },
-        'macos-enhanced': { name: 'macOS 增强客户端', description: 'Moonlight macOS Enhanced · 基地成员维护。' },
-        'apple-tv': { name: 'Apple TV 客户端', description: 'Apple TV 客户端，敬请期待。' },
-        upcoming: { name: '更多客户端', description: '基地版 iOS、Apple TV 与 Xbox 客户端正在开发中，敬请期待。', platforms: 'iPhone / iPad · Apple TV · Xbox' }
-      }
-    },
-    features: {
-      title: '核心特性',
-      guideLink: '查看功能教程与平台支持 →',
-      items: [
-        {
-          title: 'HDR 与分设备校准',
-          description: '按客户端配置亮度与色彩，配合兼容设备探索动态 HDR'
-        },
-        {
-          title: '虚拟显示器',
-          description: '用 ZakoDisplay 一键配置息屏串流，也可将手机设为扩展屏'
-        },
-        {
-          title: '远程麦克风',
-          description: '将兼容客户端的麦克风传回主机，用于游戏语音和桌面通话'
-        },
-        {
-          title: '画质与网络调优',
-          description: '按网络调整码率与丢包保护，在兼容设备上试用 PyroWave 实验编码'
-        },
-        {
-          title: '桌面控制面板',
-          description: '集中管理组件、游戏库、运行状态与诊断，保留 WebUI 配置入口'
-        },
-        {
-          title: '输入与桌面协作',
-          description: '用王冠自定义触控，体验 DualSense 触觉，在 Windows 或 Mac 与主机间复制文件'
-        }
-      ]
     },
     download: {
       requirements: '系统要求',
@@ -168,7 +96,7 @@ export const translations = {
       repositories: {
         sunshine: 'Foundation Sunshine',
         androidMoonlight: '安卓 Moonlight V+',
-        moonlightPc: 'PC Moonlight V+',
+        moonlightPc: 'Moonlight V+ for PC',
         macosEnhanced: 'macOS enhanced'
       },
       selectRepository: '点击上方仓库查看 Star 趋势',
@@ -177,20 +105,6 @@ export const translations = {
       viewManually: '手动查看',
       giveStar: '给个 Star',
       viewStats: '查看详细统计'
-    },
-    docs: {
-      title: '文档与支持',
-      view: '查看',
-      userGuide: '使用手册',
-      userGuideDesc: '从第一次串流到配置与故障排查',
-      docCenter: '文档中心',
-      docCenterDesc: '技术公告与项目说明合集',
-      officialDocs: '官方文档',
-      officialDocsDesc: 'LizardByte 官方文档参考',
-      bilibili: 'B 站频道',
-      bilibiliDesc: '观看功能演示与教程视频，关注频道获取更新动态。',
-      qqGroup: 'QQ 交流群',
-      qqGroupDesc: '加入社区获取帮助'
     },
     sponsors: {
       title: '感谢赞助者',
@@ -242,38 +156,20 @@ export const translations = {
       openMenu: 'Open menu',
       closeMenu: 'Close menu'
     },
-    hero: {
-      title: 'PC games, on any screen',
-      h1Prefix: 'AlkaidLab — Stream PC games to phones, TVs and VR —',
-      start: 'Get the App →',
-      github: 'GitHub repository',
-      bilibili: 'Follow Bilibili',
-      intro: ['AlkaidLab offers an enhanced Sunshine host and Moonlight clients for every platform,', 'polishing picture quality, controls and connectivity from your gaming PC to the device in your hand.'],
-      tags: ['HDR picture', 'Custom touch controls', 'Virtual display'],
-      metrics: '10k+ Stars · 1M+ downloads from players worldwide',
-      note: 'Your gaming PC needs to stay on and online while you play.',
-    },
     guide: {
-      title: 'Start your streaming experience',
-      subtitle: 'Install Sunshine on your gaming PC, then pick the right client for your device.',
-      browse: 'Browse all products',
-      hostStep: 'Install Sunshine on your gaming PC',
-      hostName: 'Sunshine',
+      title: 'Where do you want to play?',
+      subtitle: 'Your PC runs the game. Your other device shows the picture and sends back your controls.',
+      hostStep: 'Install on your gaming PC, or skip if installed',
+      hostName: 'Foundation Sunshine',
       hostPlatform: 'Windows 10 22H2+',
       hostDescription: 'Streams the picture and carries out your input.',
       hostDownload: 'Get App',
       star: 'Star on GitHub ↗',
-      clientStep: 'Install Moonlight on your play device',
+      clientStep: 'Install a client on the device you play on',
       clientDescription: 'Receives the picture and sends your controls back to the PC.',
-      alternateHint: 'Both clients work with the host — pick either one.',
       platformGroup: 'Client platform',
       download: 'Get App',
       project: 'Project ↗',
-      friendTitle: 'Friendly Links',
-      friendAction: 'View ↗',
-      friendDescription: 'Community-maintained iOS client',
-      friendComingSoon: 'You can use the friendly link below in the meantime.',
-      comingSoon: 'Coming soon',
       empty: 'Choose your playing device to find a client.',
       detected: 'Selected for your current device. You can choose any other device.',
       store: 'Open AppGallery',
@@ -303,75 +199,21 @@ export const translations = {
         supportDesc: 'Like this project? Visit GitHub and leave a Star.',
         starAction: 'Star on GitHub ↗',
         continueAction: 'Continue to clients',
-        continueBrowse: 'Keep browsing',
+        continueBrowse: 'Next step · Pair devices',
         close: 'Close'
       },
       platforms: {
         android: { label: 'Android', name: 'Android Client', detail: 'Moonlight V+ · Phones · Tablets' },
-        windows: { label: 'Windows', name: 'Windows Client', detail: 'PC Moonlight V+ · Desktop' },
+        windows: { label: 'Windows', name: 'Windows Client', detail: 'Moonlight V+ for PC · Desktop' },
         harmony: { label: 'HarmonyOS NEXT', name: 'HarmonyOS Client', detail: '月光薇薇 · AppGallery' },
         ios: { label: 'iPhone / iPad', name: 'AlkaidLab iOS Client', detail: 'For iPhone and iPad' },
-        macos: { label: 'macOS', name: 'macOS Client', detail: 'PC Moonlight V+', alternateName: 'macOS Enhanced Client', alternateDetail: 'Moonlight macOS Enhanced · Lab member maintained' },
-        linux: { label: 'Linux', name: 'Linux Client', detail: 'PC Moonlight V+ · Desktop' },
-        steam: { label: 'Steam Link', name: 'Steam Link Client', detail: 'PC Moonlight V+ · Steam Link' },
+        macos: { label: 'macOS', name: 'macOS Client', detail: 'Moonlight V+ for PC', alternateName: 'macOS Enhanced Client', alternateDetail: 'Moonlight macOS Enhanced · Lab member maintained' },
+        linux: { label: 'Linux', name: 'Linux Client', detail: 'Moonlight V+ for PC · Desktop' },
+        steam: { label: 'Steam Link', name: 'Steam Link Client', detail: 'Moonlight V+ for PC · Steam Link' },
         'android-tv': { label: 'Android TV', name: 'Android TV Client', detail: 'Moonlight V+ · TV' },
         quest: { label: 'Quest VR', name: 'Quest VR Client', detail: 'Moonlight V+ · VR Headset' },
         'apple-tv': { label: 'Apple TV', name: 'Apple TV Client', detail: 'For Apple TV' }
       }
-    },
-    catalog: {
-      title: 'Product ecosystem',
-      subtitle: 'Find the streaming host and clients that work for you.',
-      filters: { all: 'All products', host: 'Hosts', client: 'Clients', friend: 'Friend links' },
-      filterLabel: 'Product category',
-      empty: 'No products in this category for this platform.',
-      note: 'The ecosystem includes community projects. Features, system requirements and pricing are determined by each project.',
-      friends: 'Friends of AlkaidLab',
-      friendProducts: {
-        'voidlink-ios': { name: 'VoidLink', description: 'Community client for iPhone and iPad with direct USB streaming from Windows.' },
-        'voidlink-apple-tv': { name: 'VoidLink', description: 'An independently maintained community streaming client for Apple TV. Install from the App Store and connect to a Sunshine host to play PC games on your TV.' }
-      },
-      friendAction: 'View ↗',
-      products: {
-        sunshine: { name: 'Sunshine', description: 'Install on your gaming PC to stream games to other devices.' },
-        'android-vplus': { name: 'Android Client', description: 'Moonlight V+ · Edit Crown layouts offline and zoom with three fingers.' },
-        'moonlight-pc': { name: 'PC Client', description: 'PC V+ · Customize performance stats and enjoy spatial audio on Mac.' },
-        'harmonyos-vplus': { name: 'HarmonyOS Client', description: 'Find 月光薇薇 on AppGallery.' },
-        ios: { name: 'AlkaidLab iOS client', description: 'An iPhone and iPad client. Coming soon.' },
-        'macos-enhanced': { name: 'macOS Enhanced Client', description: 'Moonlight macOS Enhanced · Maintained by a lab member.' },
-        'apple-tv': { name: 'Apple TV client', description: 'An Apple TV client. Coming soon.' },
-        upcoming: { name: 'More clients', description: 'AlkaidLab iOS, Apple TV and Xbox clients are in development. Stay tuned.', platforms: 'iPhone / iPad · Apple TV · Xbox' }
-      }
-    },
-    features: {
-      title: 'Core Features',
-      guideLink: 'Feature tutorials and platform support (Chinese) →',
-      items: [
-        {
-          title: 'HDR and Per-Device Calibration',
-          description: 'Tune brightness and color per client, with dynamic HDR on compatible paths'
-        },
-        {
-          title: 'Virtual Display',
-          description: 'Set up screen-off streaming in one click or extend your desktop with ZakoDisplay'
-        },
-        {
-          title: 'Remote Microphone',
-          description: 'Send microphone audio from compatible clients to host games and desktop apps'
-        },
-        {
-          title: 'Quality and Network Controls',
-          description: 'Tune bitrate and FEC or try experimental PyroWave on compatible devices'
-        },
-        {
-          title: 'Desktop Control Panel',
-          description: 'Manage components, games, runtime status and diagnostics, with WebUI configuration available'
-        },
-        {
-          title: 'Input and Desktop Collaboration',
-          description: 'Customize Crown controls, feel DualSense haptics and copy files on Windows or Mac'
-        }
-      ]
     },
     download: {
       requirements: 'System Requirements',
@@ -391,7 +233,7 @@ export const translations = {
       repositories: {
         sunshine: 'Foundation Sunshine',
         androidMoonlight: 'Android Moonlight V+',
-        moonlightPc: 'PC Moonlight V+',
+        moonlightPc: 'Moonlight V+ for PC',
         macosEnhanced: 'macOS enhanced'
       },
       selectRepository: 'Choose a repository above to view its Stars',
@@ -400,20 +242,6 @@ export const translations = {
       viewManually: 'View Manually',
       giveStar: 'Give a Star',
       viewStats: 'View Detailed Stats'
-    },
-    docs: {
-      title: 'Documentation & Support',
-      view: 'View',
-      userGuide: 'User Guide',
-      userGuideDesc: 'Start in English; advanced chapters available in Chinese',
-      docCenter: 'Doc Center',
-      docCenterDesc: 'Guides, technical announcements and project write-ups',
-      officialDocs: 'Official Docs',
-      officialDocsDesc: 'LizardByte official documentation reference',
-      bilibili: 'Bilibili Channel',
-      bilibiliDesc: 'Watch feature demos and tutorials — follow for updates.',
-      qqGroup: 'QQ Group',
-      qqGroupDesc: 'Join the community for help'
     },
     sponsors: {
       title: 'Sponsors',

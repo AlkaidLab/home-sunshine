@@ -1,0 +1,92 @@
+export const hostFeatures = (feature) => [
+  feature(
+    'extendedScreen', 0, 1, 'Host', 'server/display#extended-screen',
+    '远程扩展副屏', 'Remote second screen',
+    '用 ZakoDisplay 扩展 Windows 桌面，把参考资料拖到远程副屏，保留本地主屏。',
+    'Extend your Windows desktop with ZakoDisplay and move reference material to the remote screen while keeping your main monitor active.',
+  ),
+  feature(
+    'displayPresets', 0, 1, 'Host', 'server/display#display-presets',
+    '虚拟屏分辨率与刷新率预置', 'Virtual display modes',
+    '在 ZakoDisplay 中设置向 Windows 提供的分辨率和刷新率，按终端能力选择模式。',
+    'Choose which resolutions and refresh rates ZakoDisplay offers Windows to suit your receiving device.',
+  ),
+  feature(
+    'lastDisplay', 0, 0, 'Android', 'server/display#saved-display',
+    '复用游戏显示设置', 'Reuse display settings',
+    '在 Android V+ 长按玩过的游戏，沿用上次启动时的屏幕组合。',
+    'Long-press a previously played game in Android V+ to reuse its last display layout.',
+  ),
+  feature(
+    'zakoDirect', 0, 1, 'Host', 'server/enhancements#capture',
+    'Zako Direct 捕获', 'Zako Direct capture',
+    '基地虚拟屏可借用 GPU 帧减少复制，实际捕获路径可在会话日志中确认。',
+    'Zako Direct can reuse GPU frames on the virtual display to reduce copying. Check the session log for the active capture path.',
+  ),
+  feature(
+    'windowCapture', 6, 2, 'Host', 'server/enhancements#window-capture',
+    '单窗口捕获', 'Single-window capture',
+    '在 Windows 用户模式下用 WGC 按标题选择窗口，SYSTEM 服务模式无法直接使用。',
+    'Select a window by title with Windows Graphics Capture. This requires user mode and is unavailable directly under SYSTEM.',
+  ),
+  feature(
+    'rtxHdr', 0, 1, 'Host', 'server/enhancements#rtx-hdr',
+    'RTX HDR 转换', 'RTX HDR conversion',
+    '在兼容的 NVIDIA 主机上为指定应用开启 SDR 转 HDR，接收端需支持 HDR。',
+    'Convert SDR content to HDR per app on a compatible NVIDIA host for playback on an HDR device.',
+  ),
+  feature(
+    'dlssNr', 0, 1, 'Host', 'server/enhancements#dlss-nr',
+    'DLSS NR 画面增强', 'DLSS NR enhancement',
+    '在兼容的 NVIDIA 主机上增强编码前的画面，支持实时切换时可直接对比运动细节。',
+    'Enhance frames before encoding on compatible NVIDIA hosts. Compare moving details live where toggling is supported.',
+  ),
+  feature(
+    'libraryScan', 4, 0, 'Host', 'server/apps#library-scan',
+    '扫描本机游戏库', 'Scan local game libraries',
+    '用 Windows 桌面控制面板扫描 Steam、Epic、GOG 或本地目录，勾选要添加的游戏。',
+    'Scan Steam, Epic, GOG or a local folder in the Windows desktop panel and select games to add.',
+  ),
+  feature(
+    'keepGame', 4, 0, 'Host', 'server/apps#keep-game',
+    '断开后保留游戏', 'Keep games running',
+    '启用自动结束串流，关闭同时结束应用。换设备连接同一应用，接着玩。',
+    'Enable automatic stream termination but keep the app running. Resume it from another device.',
+  ),
+  feature(
+    'menuCommands', 7, 0, 'Android', 'server/automation#super-commands',
+    '串流菜单超级指令', 'In-stream commands',
+    '为不同应用预设主机命令，在 Android V+ 串流菜单中按需执行。',
+    'Define host commands for each app and run them on demand from the Android V+ streaming menu.',
+  ),
+  feature(
+    'eventWebhook', 7, 1, 'Host', 'server/automation#webhook',
+    'Webhook 事件通知', 'Webhook notifications',
+    '选择配对、应用或会话事件，将 JSON 通知发给自己的接收服务。',
+    'Send selected pairing, app or session events as JSON to your own webhook endpoint.',
+  ),
+  feature(
+    'wakeLan', 5, 1, 'Android', 'server/network#wake-lan',
+    '局域网唤醒主机', 'Wake on LAN',
+    '从 Android V+ 向已记录 MAC 地址的主机发送唤醒请求，需要网卡与固件支持。',
+    'Send a wake request from Android V+ using the saved host MAC address. Requires compatible network hardware and firmware.',
+  ),
+  feature(
+    'aiLogs', 8, 1, 'Host', 'server/integrations#ai-diagnosis',
+    'AI 日志诊断', 'AI log analysis',
+    '接入自己的模型服务，结合报错时间分析串流故障。提交前检查日志中的私人信息。',
+    'Connect a model service to investigate streaming errors by timestamp. Review logs for private data before sharing.',
+  ),
+  feature(
+    'moonlightWeb', 6, 1, 'Host', 'server/integrations#web-client',
+    '浏览器串流', 'Browser streaming',
+    '在桌面控制面板安装 Moonlight Web，通过组件生成的访问链接从浏览器连接。',
+    'Install Moonlight Web in the desktop panel and open the generated link to stream in a browser.',
+  ),
+  feature(
+    'lanQr', 5, 2, 'Host', 'server/integrations#qr-pairing',
+    '局域网扫码配对', 'Local QR pairing',
+    '在主机 PIN 码页生成限时二维码，用同一局域网内支持扫码配对的客户端扫描。',
+    'Generate a temporary QR code on the host PIN page and scan it with a compatible client on the same LAN.',
+  ),
+]

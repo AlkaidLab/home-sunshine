@@ -23,6 +23,7 @@
   "dependencies": {
     "@vue/runtime-vapor": "3.6.0-rc.11",
     "@vue/server-renderer": "3.6.0-rc.11",
+    "qrcode-generator": "^2.0.4",
     "vue": "3.6.0-rc.11"
   },
   "devDependencies": {

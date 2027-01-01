@@ -9,7 +9,8 @@ const metadata = {
   channels: {
     latest: {
       version: 'v2099.0101',
-      assets: [{ type: 'windows-x64-installer', url: cnbFile, fallbackUrl: githubFile }],
+      publishedAt: '2099-01-01T00:00:00Z',
+      assets: [{ type: 'windows-x64-installer', url: cnbFile, fallbackUrl: githubFile, size: 12345 }],
     },
     'pre-latest': {
       assets: [{ type: 'windows-x64-installer', url: 'https://example.com/beta.exe' }],
@@ -36,7 +37,14 @@ test('website metadata returns the stable asset and is cached', async t => {
     return Response.json(metadata)
   })
   const { resolveReleaseDownloadUrls } = await loadDownloads()
-  const result = await resolveReleaseDownloadUrls('sunshine', 'windows', 'zh')
+  const [result, concurrent] = await Promise.all([
+    resolveReleaseDownloadUrls('sunshine', 'windows', 'zh'),
+    resolveReleaseDownloadUrls('sunshine', 'windows', 'zh'),
+  ])
+  assert.deepEqual(result, concurrent)
+  assert.equal(result.version, 'v2099.0101')
+  assert.equal(result.size, 12345)
+  assert.equal(result.publishedAt, '2099-01-01T00:00:00Z')
   assert.equal(result.official, cnbFile)
   assert.equal(result.mirror, githubFile)
   assert.equal(result.source, 'release-metadata')

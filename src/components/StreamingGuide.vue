@@ -1,12 +1,16 @@
 <script setup vapor>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { translations } from '../i18n.js'
+import ReleaseInfo from './ReleaseInfo.vue'
+import PhoneCode from './PhoneCode.vue'
+import { docsUrl } from '../docs-links.js'
+import { productSlug } from '../pages.js'
 import DeviceIcon from './DeviceIcon.vue'
 import DownloadModal from './DownloadModal.vue'
 import {
   DEVICE_STORAGE_KEY,
   DEVICES,
-  FRIEND_LINKS,
+  voidLinkStores,
   getClientsForDevice,
   detectDevice,
   isDeviceId,
@@ -40,13 +44,9 @@ const clientResultSubtitle = computed(() => {
   return [clientCopy.value.name, clientDevices.value].filter(Boolean).join(' · ')
 })
 const clientReleaseUrls = ref({})
-const clientFriendLink = computed(() => FRIEND_LINKS.find(link => link.devices.includes(selected.value)) || null)
-const clientFriendUrl = computed(() => clientFriendLink.value?.urls[props.lang] || null)
-const clientFriendDescription = computed(() => {
-  const id = clientFriendLink.value?.id
-  return id ? copy.value.catalog.friendProducts[id]?.description || guide.value.friendDescription : ''
-})
-const clientFriendAction = computed(() => guide.value.friendAction)
+const en = props.lang === 'en'
+const partner = computed(() => ['ios','apple-tv'].includes(selected.value))
+const slug = computed(() => productSlug(client.value?.id))
 const clientOtherOptions = computed(() => selected.value === 'macos' && client.value?.id === 'moonlight-pc' ? [getClientsForDevice(selected.value)[1]] : [])
 const clientReleaseKey = computed(() => {
   if (!client.value || !selected.value) return null
@@ -120,7 +120,7 @@ const openDownloadCard = ({ scope, icon, projectName, title, subtitle, downloadU
   nextTick(() => window.setTimeout(async () => {
     const resolved = beforeDownloadPromise ? await beforeDownloadPromise : null
     if (resolved) Object.assign(product, resolved)
-    if (product.downloadUrl) {
+    if (showDownloadModal.value && modalProduct.value === product && product.downloadUrl) {
       triggerDownload(product.downloadUrl, { newTab: getLinkKind(product.downloadUrl) !== 'file' })
     }
     product.resolving = false
@@ -159,7 +159,7 @@ const startHostDownload = event => {
     scope: 'host',
     icon: 'sun',
     projectName: 'Sunshine',
-    title: guide.value.downloadModal.productTitle,
+    title: guide.value.hostName,
     subtitle: guide.value.downloadModal.productSubtitle,
     downloadUrl: props.hostUrl,
     mirrorUrl: props.mirrorUrl,
@@ -174,7 +174,7 @@ const startHostMirrorDownload = event => {
     scope: 'host',
     icon: 'sun',
     projectName: 'Sunshine',
-    title: guide.value.downloadModal.productTitle,
+    title: guide.value.hostName,
     subtitle: guide.value.downloadModal.productSubtitle,
     downloadUrl: props.mirrorUrl,
     projectUrl: props.projectUrl,
@@ -182,7 +182,7 @@ const startHostMirrorDownload = event => {
   })
 }
 const startClientDownload = event => {
-  if (!client.value?.download || !clientCopy.value) return
+  if (!client.value?.download || client.value.store || !clientCopy.value) return
   event.preventDefault()
   downloadTrigger.value = event.currentTarget
   const deviceId = selected.value
@@ -253,11 +253,9 @@ const retryModalDownload = () => {
 const continueFromModal = () => {
   const wasHost = modalProduct.value?.scope === 'host'
   closeDownloadCard()
-  if (wasHost) {
-    nextTick(() => {
-      document.getElementById('stream-guide-client')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
-  }
+  nextTick(() => {
+    document.getElementById(wasHost ? 'stream-guide-client' : 'pairing')?.scrollIntoView({ block: 'start' })
+  })
 }
 const closeDownloadCard = () => {
   showDownloadModal.value = false
@@ -275,12 +273,22 @@ const selectPlatform = id => {
   selected.value = id
   manuallySelected.value = true
   detectedSelection.value = false
+  const url = new URL(location.href)
+  if (url.searchParams.has('device')) {
+    url.searchParams.set('device',id)
+    history.replaceState(history.state,'',url)
+  }
   try { localStorage.setItem(DEVICE_STORAGE_KEY, id) } catch { /* storage is optional */ }
 }
 
 onMounted(() => {
   document.addEventListener('click', onGlobalClick)
   document.addEventListener('keydown', onGlobalKeydown)
+  const requested = new URLSearchParams(location.search).get('device')
+  if (isDeviceId(requested)) {
+    selected.value = requested
+    return
+  }
   try {
     const stored = localStorage.getItem(DEVICE_STORAGE_KEY)
     if (isDeviceId(stored)) {
@@ -307,13 +315,12 @@ onBeforeUnmount(() => {
 <template>
   <section id="stream-guide" class="stream-guide section-alt" aria-labelledby="stream-guide-title">
     <div class="container">
-      <div class="stream-guide-card">
+      <div id="products" class="stream-guide-card">
       <div class="guide-heading">
         <div>
           <h2 id="stream-guide-title">{{ guide.title }}</h2>
           <p>{{ guide.subtitle }}</p>
         </div>
-        <a class="guide-browse" href="#products">{{ guide.browse }} ↗</a>
       </div>
       <div class="guide-columns">
         <div class="guide-host">
@@ -330,6 +337,7 @@ onBeforeUnmount(() => {
                   <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
               </small>
+              <ReleaseInfo :lang="lang" slug="sunshine" product="sunshine" :project="projectUrl" device="windows" />
               <ul v-if="showRequirements" class="guide-requirements-list">
                 <li v-for="(req, index) in copy.download.requirementsList" :key="index" v-html="req"></li>
               </ul>
@@ -337,10 +345,10 @@ onBeforeUnmount(() => {
             <div class="guide-host-actions">
               <a :href="hostUrl" class="btn btn-primary guide-host-download" target="_blank" rel="noopener noreferrer" @click="startHostDownload">
                 <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-                {{ guide.hostDownload }}
+                {{ en?'Download Sunshine':'下载 Sunshine' }} · Windows
               </a>
               <div class="guide-more">
-                <button type="button" class="guide-more-trigger" :aria-expanded="openMenu === 'host'" @click="toggleMenu('host')">
+                <button type="button" class="guide-more-trigger" :aria-label="guide.moreActions" :aria-expanded="openMenu === 'host'" @click="toggleMenu('host')">
                   <span class="guide-more-label">{{ guide.moreActions }}</span>
                   <span class="guide-more-dots" aria-hidden="true">⋯</span>
                   <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -374,21 +382,30 @@ onBeforeUnmount(() => {
           </div>
           <p v-if="detectedSelection && !manuallySelected" class="guide-detected">{{ guide.detected }}</p>
           <p v-if="!client" class="guide-empty" aria-live="polite">{{ guide.empty }}</p>
+          <div v-else-if="partner" class="guide-result">
+            <div class="guide-result-info">
+              <strong>VoidLink · {{ en?'Partner client':'合作客户端' }}</strong>
+              <small>{{ selected==='ios' ? (en?'iOS / iPadOS 13+ · Connect to Windows over USB, too.':'iOS / iPadOS 13+ · 也支持用 USB 数据线直连 Windows 电脑。') : 'Apple TV · tvOS 16+' }}</small>
+              <small>{{ en?'Check regional pricing and compatibility in the App Store.':'价格及兼容设备以所在地区的 App Store 为准。' }}</small>
+              <small><a href="/docs/clients/harmony-apple.html#apple-devices">{{ en?'Setup (中文)':'配对说明' }}</a> · <a :href="voidLinkStores[en?'zh':'en']">{{ en?'China store':'美区商店' }} ↗</a></small>
+            </div>
+            <a class="btn btn-primary" :href="voidLinkStores[lang]" target="_blank" rel="noopener noreferrer">{{ en?'Get VoidLink':'下载 VoidLink' }} · App Store ↗</a>
+          </div>
           <div v-else class="guide-result">
             <div aria-live="polite" class="guide-result-info">
               <strong>{{ clientResultTitle }}</strong>
               <small v-if="clientResultSubtitle" class="guide-result-subtitle">{{ clientResultSubtitle }}</small>
-              <small v-if="!client.download" class="guide-coming-soon-inline">
-                {{ guide.comingSoon }}<template v-if="clientFriendUrl">，{{ guide.friendComingSoon }}</template>
-              </small>
+              <small v-if="selected==='windows'">{{ en?'Install this on the PC receiving the stream.':'安装在接收画面的另一台电脑上。' }}</small>
+              <small v-if="selected==='macos'">{{ en?'Intel or Apple silicon · Choose PC V+ for shared folders and desktop work.':'Intel / Apple 芯片 · 需要文件夹映射、跨平台办公，选 PC V+。' }}</small>
+              <ReleaseInfo :key="selected" :lang="lang" :slug="slug" :product="client.id" :project="client.project" :device="client.id==='android-vplus'?'android':selected" />
             </div>
             <div v-if="client.download" class="guide-result-actions">
               <a :href="clientDownloadUrl" class="btn btn-primary" target="_blank" rel="noopener noreferrer" @click="startClientDownload">
                 <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-                {{ client.store ? guide.store : guide.download }}
+                {{ en?'Get':'下载' }} {{ clientProductName }} · {{ client.store?(en?'AppGallery':'华为应用市场'):clientCopy.label }}
               </a>
               <div v-if="client.project" class="guide-more">
-                <button type="button" class="guide-more-trigger" :aria-expanded="openMenu === 'client-main'" @click="toggleMenu('client-main')">
+                <button type="button" class="guide-more-trigger" :aria-label="guide.moreActions" :aria-expanded="openMenu === 'client-main'" @click="toggleMenu('client-main')">
                   <span class="guide-more-label">{{ guide.moreActions }}</span>
                   <span class="guide-more-dots" aria-hidden="true">⋯</span>
                   <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -410,31 +427,20 @@ onBeforeUnmount(() => {
               </div>
             </div>
           </div>
-          <div v-if="clientFriendUrl" class="guide-friend-section">
-            <p class="guide-friend-title">{{ guide.friendTitle }}</p>
-            <div class="guide-friend-card">
-              <div>
-                <strong>{{ clientFriendLink.name }}</strong>
-                <small v-if="clientFriendDescription">{{ clientFriendDescription }}</small>
-              </div>
-              <div class="guide-result-actions">
-                <a :href="clientFriendUrl" class="btn btn-primary" target="_blank" rel="noopener noreferrer">{{ clientFriendAction }}</a>
-              </div>
-            </div>
-          </div>
-          <div v-for="option in clientOtherOptions" :key="option.id" class="guide-alternate-result">
+          <small v-if="partner">{{ en?'AlkaidLab’s own iOS and tvOS clients are not yet released.':'基地版 iOS 和 Apple TV 客户端尚未发布。' }}</small>
+          <div v-for="option in clientOtherOptions" :key="option.id" :id="option.id" class="guide-alternate-result">
             <div>
-              <strong>{{ clientCopy.alternateName }}</strong>
-              <small>{{ clientCopy.alternateDetail }}</small>
-              <small class="guide-alternate-hint">{{ guide.alternateHint }}</small>
+              <strong>Moonlight macOS Enhanced</strong>
+              <small>{{ en?'macOS 12+ · Intel or Apple silicon · Choose Enhanced for controller navigation and MetalFX.':'macOS 12+ · Intel / Apple 芯片 · 偏爱手柄导航和 MetalFX 画质增强，选 Enhanced。' }}</small>
+              <ReleaseInfo :lang="lang" slug="macos" :product="option.id" :project="option.project" device="macos" />
             </div>
             <div class="guide-result-actions">
               <a :href="alternateDownloadUrls?.official || option.download" class="btn btn-primary" target="_blank" rel="noopener noreferrer" @click="startAlternateDownload($event, option)">
                 <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-                {{ guide.download }}
+                {{ en?'Download Enhanced':'下载 Enhanced' }} · macOS
               </a>
               <div v-if="option.project" class="guide-more">
-                <button type="button" class="guide-more-trigger" :aria-expanded="openMenu === 'client-alt'" @click="toggleMenu('client-alt')">
+                <button type="button" class="guide-more-trigger" :aria-label="guide.moreActions" :aria-expanded="openMenu === 'client-alt'" @click="toggleMenu('client-alt')">
                   <span class="guide-more-label">{{ guide.moreActions }}</span>
                   <span class="guide-more-dots" aria-hidden="true">⋯</span>
                   <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -451,6 +457,18 @@ onBeforeUnmount(() => {
                 </div>
               </div>
             </div>
+          </div>
+          <PhoneCode :lang="lang" :device="selected" :platforms="guide.platforms" />
+        </div>
+        <div id="pairing">
+          <p class="guide-step"><span>3</span>{{ en?'Pair for the first time':'第一次连接' }}</p>
+          <p>{{ en?'On the same local network, choose your PC in the client. Enter the displayed PIN in Sunshine on your PC. Start Desktop to check video, sound and input before adding games.':'两台设备连上同一局域网。在客户端选中电脑，把显示的 PIN 码填到电脑的 Sunshine 配对页面。先打开「桌面」确认画面、声音和操作正常，再添加游戏。' }}</p>
+          <div class="guide-help-links">
+            <a :href="docsUrl(lang,'/getting-started/')">{{ en?'Pairing guide':'图文配对教程' }} →</a>
+            <a v-if="selected==='android'" href="/docs/server/integrations.html#qr-pairing">{{ en?'QR pairing (experimental)':'已安装？试试扫码配对（实验性）' }}</a>
+            <a href="/docs/troubleshooting/connection.html">{{ en?'PC not found':'找不到电脑' }}</a>
+            <a href="/docs/troubleshooting/performance.html">{{ en?'Stuttering':'画面卡顿' }}</a>
+            <a href="/docs/getting-started/presets.html">{{ en?'Quality presets':'画质怎么选' }}</a>
           </div>
         </div>
       </div>
@@ -477,11 +495,10 @@ onBeforeUnmount(() => {
 
 <style scoped lang="less">
 .stream-guide { padding: 2.5rem 0 1.5rem; scroll-margin-top: 0; }
-.stream-guide > .container { width: 100%; max-width: 1200px; margin-inline: auto; }
+.stream-guide > .container { width: 100%; max-width: 1200px; padding-inline: 1.5rem; margin-inline: auto; }
 .stream-guide-card { width: 100%; margin-inline: auto; padding: 2rem; border: 1px solid var(--border-color); border-radius: 24px; background: linear-gradient(135deg, var(--background-primary), var(--background-secondary)); box-shadow: var(--card-shadow); }
-.guide-heading { display: flex; align-items: center; justify-content: center; position: relative; gap: 1rem; margin-bottom: 1.75rem; padding-inline: 12rem; text-align: center; h2 { margin: 0 0 0.5rem; color: var(--text-primary); font-family: var(--font-sans); font-size: 1.75rem; font-weight: 700; line-height: 1.25; letter-spacing: normal; } p { margin: 0; color: var(--text-secondary); font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; } }
+.guide-heading { display: flex; align-items: center; justify-content: center; position: relative; gap: 1rem; margin-bottom: 1.75rem;  text-align: center; h2 { margin: 0 0 0.5rem; color: var(--text-primary); font-family: var(--font-sans); font-size: 1.75rem; font-weight: 700; line-height: 1.25; letter-spacing: normal; } p { margin: 0; color: var(--text-secondary); font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; } }
 .guide-heading > div { width: 100%; min-width: 0; }
-.guide-browse { position: absolute; top: 50%; right: 0; transform: translateY(-50%); font-size: 0.875rem; white-space: nowrap; }
 a { color: var(--primary-strong); font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; flex-shrink: 0; }
 [data-theme="chocolate"] a { color: var(--primary-light); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 36px; padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid transparent; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; line-height: 1.25; text-decoration: none; }
@@ -513,12 +530,6 @@ small { display: block; margin-top: 0.3rem; color: var(--text-secondary); font-f
 .chev { width: 14px; height: 14px; flex-shrink: 0; }
 .guide-more-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 168px; padding: 0.4rem; border: 1px solid var(--border-color); border-radius: 10px; background: var(--background-primary); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); z-index: 30; display: flex; flex-direction: column; a { display: flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.6rem; border-radius: 6px; color: var(--text-primary); font-weight: 500; text-decoration: none; white-space: nowrap; svg { width: 15px; height: 15px; color: var(--text-muted); flex-shrink: 0; } &:hover { background: color-mix(in srgb, var(--primary-color) 10%, var(--background-primary)); color: var(--primary-color); svg { color: var(--primary-color); } } } }
 [data-theme="chocolate"] .guide-more-menu { background: var(--background-secondary); }
-.guide-coming-soon-inline { color: var(--primary-strong); font-weight: 600; }
-.guide-friend-section { margin-top: 0.9rem; }
-.guide-friend-title { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid color-mix(in srgb, var(--primary-color) 32%, var(--border-color)); border-radius: 999px; background: color-mix(in srgb, var(--primary-color) 8%, var(--background-primary)); color: var(--primary-strong); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.04em; }
-.guide-friend-title::before { content: '✦'; color: var(--primary-color); font-size: 0.7rem; }
-.guide-friend-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1rem; border: 1px dashed var(--border-color); border-radius: 10px; background: var(--background-secondary); }
-.guide-friend-card small { margin-top: 0.2rem; }
 .guide-alternate-result { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 10px; background: var(--background-secondary); }
 .guide-client-note { margin: -0.55rem 0 0.9rem; color: var(--text-secondary); font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.6; }
 .guide-alternate-hint { margin-top: 0.2rem; color: var(--text-secondary); }
@@ -530,7 +541,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary-color);
 @media (max-width: 1050px) {
   .guide-platforms { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .guide-heading { flex-direction: column; padding-inline: 0; gap: 0.55rem; }
-  .guide-browse { position: static; transform: none; align-self: center; display: inline-flex; align-items: center; min-height: 40px; }
 }
 @media (max-width: 768px) { .guide-heading h2 { font-size: 1.5rem; } }
 @media (max-width: 640px) {
@@ -555,7 +565,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary-color);
   .guide-platforms button { flex: 0 0 auto; flex-direction: row; justify-content: flex-start; width: auto; height: 44px; min-height: 44px; padding: 0 0.75rem; gap: 0.45rem; font-size: 0.875rem; text-align: left; white-space: nowrap; }
   .guide-platforms svg { width: 18px; height: 18px; flex: 0 0 auto; }
   .guide-result, .guide-alternate-result { align-items: flex-start; flex-direction: column; padding: 1rem; gap: 0.7rem; }
-  .guide-friend-card { align-items: flex-start; flex-direction: column; padding: 0.7rem 0.8rem; }
   .guide-result-actions { width: 100%; flex-wrap: wrap; gap: 0.5rem; }
   .guide-result-actions .btn { flex: 1 1 auto; min-height: 42px; }
   .guide-result-actions .guide-more { flex: 0 0 44px; }
@@ -564,4 +573,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary-color);
   .guide-help { margin-top: 0.8rem; padding-top: 0.25rem; }
   .guide-help-links { gap: 0.25rem 0.9rem; }
 }
+#pairing {border-top:1px solid var(--border-color);padding-top:18px}
+#pairing p:not(.guide-step) {font-size:15px;color:var(--text-secondary);line-height:1.75}
+.guide-result-actions .btn,.guide-host-download {white-space:normal;text-align:center;overflow-wrap:anywhere}
+@media(max-width:900px){.guide-result,.guide-alternate-result,.guide-host-product {flex-wrap:wrap}.guide-result-actions {max-width:100%}}
 </style>

@@ -19,15 +19,19 @@ description: 在 HarmonyOS NEXT、iPhone、iPad 和 Apple TV 上选择兼容客�
 
 部分实验性设置位于当前版本的开发者入口中，普通串流保持默认即可。鸿蒙 NEXT 使用独立的安装包、菜单与扩展配置，请按鸿蒙客户端的操作提示设置。
 
+### 鸿蒙串流格式核验 {#harmony-format}
+
+在月光薇薇连接 Desktop，打开性能浮窗，记录 SDR 下显示的格式。保持主机、分辨率和帧率不变，若当前版本提供 HLG 选项，在兼容设备上启用后重连，对照同一字段。若仍显示 SDR，先核对主机输出和终端解码支持。若浮窗只列编码名称，仅凭 HEVC 无法判断动态范围，先恢复 SDR 作为对照。
+
 ## iPhone、iPad 与 Apple TV {#apple-devices}
 
 在电脑旁使用 iPhone 或 iPad 时，可按 [VoidLink USB 有线串流](../server/usb-stream.md)连接。
 
-你可以使用社区维护的 **VoidLink**，通过[中国区商店](https://apps.apple.com/cn/app/voidlink/id6747717070)或[其他地区商店](https://apps.apple.com/us/app/voidlink-extreme/id6755103808)获取适合自己设备的版本，也可从[产品矩阵](https://www.alkaidlab.com/#products)查看其他客户端。具体设备、地区和发行方式请查看商店页面。
+你可以使用合作客户端 **VoidLink**，通过[中国区商店](https://apps.apple.com/cn/app/voidlink/id6747717070)或[其他地区商店](https://apps.apple.com/us/app/voidlink-extreme/id6755103808)获取适合自己设备的版本，也可从<a target="_self" href="/#products">下载中心</a>查看其他客户端。具体设备、地区和发行方式请查看商店页面。
 
 VoidLink 的上述商店版本面向 iPhone、iPad 和 Apple TV，分别需要 iOS 13、iPadOS 13、tvOS 16 或更高版本。Apple TV 可在电视的 App Store 获取对应版本。下载时需核对所在地区的当前兼容范围。
 
-基地版 iOS 与 Apple TV 客户端暂未发布，现阶段可选用上述社区客户端。各应用的安装方式、增强功能和支持渠道独立。
+基地版 iOS 与 Apple TV 客户端暂未发布，现阶段可选用上述合作客户端。各应用的安装方式、增强功能和支持渠道独立。
 
 1. 首次启动允许**本地网络**访问；此前拒绝过时，回到系统隐私设置检查该应用的权限。
 2. 先与主机连同一个可互访的家庭网络，手动添加时填主机 IP。
@@ -45,4 +49,4 @@ VoidLink 的上述商店版本面向 iPhone、iPad 和 Apple TV，分别需要 i
 ## 参考
 
 - [月光薇薇：安装与使用](https://github.com/AlkaidLab/moonlight-harmony#下载安装)
-- [官网产品矩阵](https://www.alkaidlab.com/#products)
+- <a target="_self" href="/#products">官网下载中心</a>

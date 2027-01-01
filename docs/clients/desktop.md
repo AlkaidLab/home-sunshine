@@ -31,9 +31,27 @@ description: 安装 Moonlight V+ for PC 或 macOS Enhanced，选择正确架构�
 
 两个项目的菜单与快捷键不同。Enhanced 使用 `Ctrl + Option` 释放鼠标、`Ctrl + Option + C` 打开全屏控制中心；PC V+ 请查看自己的快捷键设置。
 
-### Mac 键盘映射与声音
+### Enhanced 手柄导航 {#enhanced-gamepad}
 
-Apple Silicon Mac 上的 PC V+ 可在 **设置 → 输入** 打开 **Mac 键盘映射**，默认关闭。启用后 Command、Option、Control、Delete、Fn+Delete 默认依次对应主机 Ctrl、Win、Alt、Backspace、Delete。选择已占用的目标键会交换两项。重连后在记事本里测试复制、粘贴和删除，需要时恢复默认并重连。Intel Mac 沿用原有键盘行为。
+在 macOS 系统中连接手柄，确认方向键和确认键能被识别，再打开 Enhanced。先用方向键选中已配对的电脑，进入游戏库，移动焦点并启动一个游戏。若能选择封面却无法操作游戏，检查[主机虚拟手柄](../server/audio-input.md#基础手柄输入)。客户端菜单导航和主机接收到的游戏输入可以分开测试。
+
+### Enhanced 画质增强 {#enhanced-video}
+
+先用 SDR 连接同一场景，保持输出窗口大小不变，选择低于显示区域的串流分辨率。在提供 MetalFX 的设备上切换缩放方式，对比远处的细线、文字边缘和转动视角时的流畅度。若解码或渲染跟不上，恢复默认缩放方式。
+
+验证杜比视界时先恢复原缩放设置，按[动态 HDR 格式](../server/hdr.md#hdr-formats)核对内容、主机和屏幕。连接后查看实际输出格式。只看到 HDR 标志时，仍需核对是否使用了 Dolby Vision；没有明确格式信息时，先按普通 HDR 排查。
+
+### Enhanced 全屏控制中心 {#enhanced-controls}
+
+用 macOS Enhanced 全屏连接 Desktop，按 **Ctrl + Option + C**，确认控制中心出现在画面上。需要操作本机时按 **Ctrl + Option** 释放指针，试着移到本机菜单栏。若组合键无效，先核对应用名称，PC V+ 的快捷键另行配置。
+
+<span id="mac-键盘映射与声音"></span>
+
+### Mac 修饰键映射 {#mac-keymap}
+
+Apple Silicon Mac 上的 PC V+ 可在 **设置 → 输入** 打开 **Mac 键盘映射**，默认关闭。启用后 Command、Option、Control、Delete、Fn+Delete 默认依次对应主机 Ctrl、Win、Alt、Backspace、Delete。选择已占用的目标键会交换两项。Intel Mac 沿用原有键盘行为。
+
+重连后在主机记事本输入两行文字。选中第一行按 Command+C，再到第二行末按 Command+V，确认粘贴成功。需要时恢复默认并重连。
 
 戴耳机玩支持环绕声的游戏时，可试[空间音频与头部追踪](./spatial-audio.md)。文件夹传输请看[用 Finder 复制文件](../server/collaboration.md#file-clipboard)。
 
@@ -67,6 +85,14 @@ PC V+ 的悬浮菜单可按版本提供全屏、性能统计、鼠标、麦克�
 剪贴板、主机文件映射、麦克风和显示控制需要兼容的 Foundation Sunshine。只授权确实需要的目录或设备，并确认服务端相应功能已开启。
 
 文字／图片双向测试、主机只读文件夹共享和撤销步骤见[桌面协作教程](../server/collaboration.md)。远程显示配置见[虚拟显示器](../server/display.md)，支持的增强范围见[功能与平台支持](../getting-started/features.md)。
+
+### 桌面与游戏鼠标模式 {#pointer-mode}
+
+在 PC V+ 悬浮菜单切换鼠标模式。办公时选绝对模式，在远端窗口的两个角分别点击，确认落点准确。进入需要转动视角的游戏后改用相对模式并捕获鼠标，连续向同一方向转动，检查视角是否会在屏幕边缘停住。返回桌面再切回绝对模式。
+
+### 本地显示远程光标 {#local-pointer}
+
+在 PC V+ 输入设置选择绝对鼠标模式，打开 **Display remote cursor locally**，连接 Desktop。将鼠标从窗口边框移到文本框，分别检查点击位置和光标形状。若出现双指针，在悬浮菜单切换视频光标显示，保留一个可见指针。形状不变时先确认主机支持。
 
 ## 参考
 

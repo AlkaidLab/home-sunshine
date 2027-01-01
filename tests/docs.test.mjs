@@ -243,8 +243,21 @@ test('document sitemap uses /docs/ and is advertised by robots.txt', async () =>
   const locs = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => match[1]).sort()
   const cn = await readFile(resolve(rootDir, 'dist/sitemap-cn.xml'), 'utf8')
   const rootMap = await readFile(resolve(rootDir, 'dist/sitemap.xml'), 'utf8')
-  assert.deepEqual(locs(cn), [`${SITE_URL}/`, `${SITE_URL}/audio-haptics-demo`].sort())
-  assert.deepEqual(locs(rootMap), [`${SITE_URL}/`, `${SITE_URL}/en/`, `${SITE_URL}/audio-haptics-demo`].sort())
+  const routes = ['', 'about/', 'business/', 'features/', 'stats/', 'sunshine/',
+    'moonlight-vplus/', 'moonlight-pc/', 'macos/', 'harmonyos/']
+  const siteUrls = prefix => routes.map(route => SITE_URL + prefix + route)
+  const common = [...siteUrls('/'), SITE_URL + '/audio-haptics-demo']
+  assert.deepEqual(locs(cn), common.slice().sort())
+  assert.deepEqual(locs(rootMap), [...common, ...siteUrls('/en/')].sort())
+  for (const route of routes) {
+    for (const prefix of ['', 'en/']) {
+      const html = await readFile(resolve(rootDir, 'dist', prefix, route, 'index.html'), 'utf8')
+      assert.ok(html.includes(`rel="canonical" href="${SITE_URL}/${prefix}${route}"`), route)
+      assert.ok(html.includes(`hreflang="zh-CN" href="${SITE_URL}/${route}"`), route)
+      assert.ok(html.includes(`hreflang="en" href="${SITE_URL}/en/${route}"`), route)
+      assert.equal(html.match(/<h1[ >]/g)?.length, 1, prefix + route)
+    }
+  }
   for (const xml of [cn, rootMap]) assert.ok(!xml.includes('alkaidlab.cn'))
   const demo = await readFile(resolve(rootDir, 'dist/audio-haptics-demo.html'), 'utf8')
   assert.ok(demo.includes(`<link rel="canonical" href="${SITE_URL}/audio-haptics-demo">`))
@@ -323,5 +336,37 @@ test('deployment has root and document 404 pages with valid recovery routes', as
   for (const pathname of ['/', '/en/', '/docs/']) {
     assert.ok(root404.includes(`href="${pathname}"`), pathname)
     await readFile(resolve(rootDir, 'dist', `.${pathname}`, 'index.html'))
+  }
+})
+
+test('feature explorer links point to published guides and real headings', async () => {
+  const { features } = await import('../src/features.js')
+  const { productInfo } = await import('../src/pages.js')
+  const ids = new Set(features.map(f => f.id))
+  assert.equal(features.length, ids.size)
+  for (const f of features) {
+    const [path, hash] = f.url.split('#')
+    const html = await readFile(resolve(rootDir, 'dist', '.' + path), 'utf8')
+    if (hash) assert.ok(html.includes(`id="${hash}"`), f.url)
+  }
+  for (const info of Object.values(productInfo)) {
+    for (const id of info.features) assert.ok(ids.has(id), id)
+  }
+})
+
+test('both feature explorers and the manual share the complete feature index', async () => {
+  const { features, categories, states } = await import('../src/features.js')
+  const manual = htmlByPage.get('getting-started/features.html')
+  assert.ok(!manual.includes('<!-- feature-index -->'))
+  for (const [i, route] of ['features/', 'en/features/'].entries()) {
+    const html = await readFile(resolve(rootDir, 'dist', route, 'index.html'), 'utf8')
+    assert.equal(html.match(/<article\b/g)?.length, features.length)
+    assert.doesNotMatch(html, /<select\b/)
+    assert.ok(!html.includes(i ? 'All devices' : '全部设备'))
+    for (const f of features) {
+      assert.ok(categories[f.category] && states[f.status] && f.platforms.length, f.id)
+      assert.ok(f.title[i] && f.body[i] && html.includes('id="feature-' + f.id + '"'), f.id)
+      assert.ok(manual.includes('>' + f.title[0] + '</a>'), f.id)
+    }
   }
 })

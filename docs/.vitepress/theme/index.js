@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme-without-fonts'
 import { useData } from 'vitepress'
 import { defineAsyncComponent, watch } from 'vue'
+import WebsiteHomeLink from './components/WebsiteHomeLink.vue'
 import Layout from './Layout.vue'
 import './teek.css'
 import './teek-common.scss'
@@ -10,6 +11,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
+    app.component('WebsiteHomeLink', WebsiteHomeLink)
     app.component(
       'DocsHome',
       defineAsyncComponent(() => import('./components/DocsHome.vue')),

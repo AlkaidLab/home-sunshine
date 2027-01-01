@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#bbdbdf"/><stop offset=".2" stop-color="#668692"/><stop offset=".86" stop-color="#162836"/><stop offset="1" stop-color="#405461"/>
+    </linearGradient>
+    <linearGradient id="shell" x1=".3" y1="0" x2=".6" y2="1">
+      <stop stop-color="#fcffff"/><stop offset=".48" stop-color="#e5f3f3"/><stop offset=".92" stop-color="#89a9b5"/><stop offset="1" stop-color="#70909f"/>
+    </linearGradient>
+    <linearGradient id="neck" x2="0" y2="1">
+      <stop stop-color="#263f51"/><stop offset="1" stop-color="#99b5bd"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0b123a"/><stop offset=".18" stop-color="#39418b"/><stop offset=".36" stop-color="#c5658c"/><stop offset=".47" stop-color="#ff985b"/><stop offset=".55" stop-color="#ffd38e"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#fff5bf"/><stop offset=".34" stop-color="#ffb04a" stop-opacity=".92"/><stop offset="1" stop-color="#ff7052" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tarmac" x2="0" y2="1">
+      <stop stop-color="#d78378"/><stop offset=".13" stop-color="#765677"/><stop offset=".47" stop-color="#34315a"/><stop offset="1" stop-color="#0b1129"/>
+    </linearGradient>
+    <linearGradient id="paint" x2="0" y2="1">
+      <stop stop-color="#fff9d9"/><stop offset=".09" stop-color="#ffb338"/><stop offset=".42" stop-color="#f35515"/><stop offset=".64" stop-color="#9f2217"/><stop offset=".9" stop-color="#fc6117"/><stop offset="1" stop-color="#721226"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#ffb888"/><stop offset=".22" stop-color="#ac6582"/><stop offset=".55" stop-color="#432f57"/><stop offset="1" stop-color="#1e1a3d"/>
+    </linearGradient>
+    <linearGradient id="reflection" x2="0" y2="1">
+      <stop stop-color="#ff4524" stop-opacity=".92"/><stop offset="1" stop-color="#e71859" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="lights" width="7" height="6" patternUnits="userSpaceOnUse">
+      <path d="M1 0h2v.8H1zm3 3h2v.7H4z" fill="#ffb994"/>
+      <path d="M0 3h2v1H0z" fill="#85b3ee"/>
+    </pattern>
+    <g id="skyline">
+      <path d="M0 130V32h11v21h5v-9h10v39h7V69h13v29h5V78h7V49h4V31h2v18h4v6h5v37h7V71h11v24h6V83h8v18h7V85h3v-9h6v23h6V87h5v21h5v-7h7v14h5V98h9v16h6v-8h4v9h4v-4h5v19Z"/>
+    </g>
+    <g id="lamps" fill="none">
+      <path stroke="#131331" stroke-width="1.5" d="M33 129V49l22-6M98 130V78l14-3M145 130V99l9-2M171 129v-17l5-1"/>
+      <path stroke="#ffecab" stroke-width="1.6" d="M43 47l12-3m50 33 7-1m37 22 5-1m19 14h3"/>
+    </g>
+    <g id="verge">
+      <path fill="#17112e" d="M0 105l195 22L0 192z"/>
+      <path fill="#85529c" d="M0 126l195 1L0 134z"/>
+      <path fill="#e24469" d="M0 109l194 18L0 114zM0 160l194-33L0 155z"/>
+      <path fill="#ffe8cb" d="M0 143l191-16L0 147zM0 163l191-36L0 168z"/>
+      <path fill="#f74148" d="M0 183l190-55L0 187z"/>
+      <path fill="#c2d9ff" d="M0 120l188 7L0 121z"/>
+      <path fill="#e99c85" d="M0 194l190-66L0 198z"/>
+      <path fill="#f2b4a1" d="M46 225l98-65-87 65zm115-76 15-9-12 9z"/>
+      <path fill="#f3949a" opacity=".4" d="M3 224l146-77L0 215zm99 0 76-83-68 84z"/>
+    </g>
+    <!-- One half of the rear bodywork. -->
+    <g id="body">
+      <path fill="#08091a" d="M-57 13l1 29 3 3h18l2-5H0V0Z"/>
+      <path fill="url(#paint)" d="M0-14q-23 0-30 3l-14 13-11 1-4 8 2 19 7 7 50 1z"/>
+      <path fill="#ffc64d" d="M0-14q-22 0-30 3l-12 12 16-10L0-12zM-58 8l16-6 17 4z"/>
+      <path fill="url(#glass)" d="M0-12l-26 2-12 13 12 1L0 2Z"/>
+      <path fill="#100f24" d="M0-6h-27l-2 2H0zm0 4h-31l-3 3H0zM-42 2l-4-4-12 1 2 4 12 1z"/>
+      <path fill="#ff8d44" d="M-58 0l1-2 9-1 2 2z"/>
+      <path fill="#270e1d" d="M0 7l-58 2 3 12L0 24Z"/>
+      <path fill="#080717" d="M0 8l-57 2 5 9L0 16zM0 28l-33-2-17 7 14 7H0z"/>
+      <path stroke="#ff0032" stroke-width="4" d="M0 13l-55-1 4 5h17"/>
+      <path stroke="#ffedbd" stroke-width="1.2" fill="none" d="M0 13l-55-1 4 5h17"/>
+      <path fill="#ff822c" d="M-56 21l30 4-17 2-10 5z"/>
+      <path fill="#351025" d="M-55 26l3 11h16z"/>
+      <path stroke="#853b36" stroke-width="1" d="M-19 31l-2 6m6-6-1 7m7-7v7"/>
+      <circle cx="-31" cy="33" r="4" fill="#040514" stroke="#937477" stroke-width="1.3"/>
+      <circle cx="-31" cy="33" r="2.2" fill="#f64b24"/>
+      <path fill="#0a0c1c" d="M-31 7l-3-9h-26l-2-7 13 1 3 3H0v3h-29l4 9Z"/>
+      <path stroke="#e29781" stroke-width=".7" d="M0-5h-47l-2-3h-12"/>
+    </g>
+    <g id="road">
+      <path fill="url(#sky)" d="M0 0h400v225H0z"/>
+      <circle fill="url(#sun)" cx="206" cy="103" r="115"/>
+      <circle fill="#fff8cf" cx="206" cy="103" r="33"/>
+      <path fill="#ffd5ae" opacity=".66" d="M65 70l91-11 40 2-26 3 32 1zm131 20 124-16 13 5zM85 34l132 5-37-4zm163 2 85-23 33 4z"/>
+      <path fill="#b25970" d="M0 90l87-15 82 34 14-3 11 6 12-1 14 4 40-20 39 2 78-42 23 38v40H0z"/>
+      <g fill="#44335c">
+        <use xlink:href="#skyline" transform="translate(51 24) scale(.75 .8)"/>
+        <use xlink:href="#skyline" transform="translate(354 27) scale(-.75 .78)"/>
+      </g>
+      <g fill="#171636">
+        <use xlink:href="#skyline"/><use xlink:href="#skyline" transform="translate(400 -24) scale(-1 1.2)"/>
+      </g>
+      <g fill="url(#lights)" opacity=".72">
+        <use xlink:href="#skyline"/><use xlink:href="#skyline" transform="translate(400 -24) scale(-1 1.2)"/>
+      </g>
+      <path fill="#11102c" d="M0 9l29 5v86h19v-8h15v21l78 8 49 6H0zm400 0-34 11v70l-45 10v12l-108 15h187z"/>
+      <path fill="#f57f75" d="M29 14l-4-1v84l4 2zm338 6 4-1v78l-4 1z"/>
+      <path stroke="#ffbdb6" stroke-width=".9" d="M67 51v21m53 9v12m178-35v28m26-49v29"/>
+      <path fill="url(#tarmac)" d="M0 126h400v99H0z"/>
+      <use xlink:href="#lamps"/><use xlink:href="#lamps" transform="translate(400 0) scale(-1 1)"/>
+      <use xlink:href="#verge"/><use xlink:href="#verge" transform="translate(400 0) scale(-1 1)"/>
+      <path fill="#ffba85" opacity=".47" d="M198 126h13l47 99H140z"/>
+      <path fill="#f5ebcd" d="M197 152l2-20 2 20zm-6 73 6-44h6l6 44z"/>
+    </g>
+    <g id="car">
+      <path fill="url(#reflection)" d="M145 167h110l25 58H119z"/>
+      <ellipse fill="#130922" cx="200" cy="180" rx="73" ry="6"/>
+      <use xlink:href="#body" transform="translate(200 139)"/>
+      <use xlink:href="#body" transform="translate(200 139) scale(-1 1)"/>
+      <path fill="#161223" d="M190 159h20v7h-20z"/>
+      <path fill="#ffdb9d" d="M196 160h2l2 3 2-3h2l-4 5z"/>
+    </g>
+    <g id="art">
+      <use xlink:href="#road"/>
+      <use xlink:href="#car"/>
+    </g>
+    <g id="padBody">
+      <path fill="#061c2c" d="M27 32V17Q29 8 47 7l18 12h70l18-12q18 1 20 10v15z"/>
+      <path fill="url(#shell)" stroke="#637f8f" d="M100 18C68 18 38 2 21 31 10 50-8 117 15 120c16 4 31-36 53-36h64c22 0 37 40 53 36 23-3 5-70-6-89-17-29-47-13-79-13Z"/>
+      <path fill="#152d40" d="M46 19q54 11 108 0l-15 67-13 5H74l-13-5z"/>
+      <path fill="#334e5f" stroke="#57eee0" stroke-width="2" d="M59 23q41 6 82 0l-12 26H71z"/>
+      <path stroke="#11283a" stroke-width="8" d="M30 48h28M44 34v28"/>
+      <g fill="#092035" stroke="#557181" stroke-width="2">
+        <circle cx="75" cy="73" r="14"/><circle cx="125" cy="73" r="14"/>
+        <circle cx="155" cy="35" r="6"/><circle cx="169" cy="48" r="6"/><circle cx="141" cy="48" r="6"/><circle cx="155" cy="61" r="6"/>
+      </g>
+      <path fill="#51e1cd" d="M94 60h12l-6 8Z"/>
+    </g>
+  </defs>
+  <symbol id="track" viewBox="0 0 400 225"><use xlink:href="#road"/></symbol>
+  <symbol id="racer" viewBox="0 0 400 225"><use xlink:href="#car"/></symbol>
+  <symbol id="view" viewBox="0 0 400 225"><use xlink:href="#art"/></symbol>
+  <symbol id="pad" viewBox="0 0 200 125"><use xlink:href="#padBody"/></symbol>
+  <symbol id="monitor" viewBox="0 0 420 290">
+    <path fill="url(#neck)" d="M176 235h68l5 40 44 8v5H127v-5l44-8z"/>
+    <rect width="420" height="248" rx="15" fill="url(#rim)"/>
+    <rect x="3" y="3" width="414" height="241" rx="12" fill="#102334"/>
+    <path stroke="#50ffdb" stroke-width="3" d="M197 239h26"/>
+  </symbol>
+  <symbol id="tablet" viewBox="0 0 420 245">
+    <rect width="420" height="245" rx="23" fill="url(#rim)"/>
+    <rect x="3" y="3" width="414" height="239" rx="20" fill="#0b1c2b"/>
+    <rect x="10" y="10" width="400" height="225" rx="14" fill="url(#sky)"/>
+    <clipPath id="round"><rect x="10" y="10" width="400" height="225" rx="14"/></clipPath>
+    <g clip-path="url(#round)"><use xlink:href="#art" x="10" y="10"/></g>
+  </symbol>
+</svg>

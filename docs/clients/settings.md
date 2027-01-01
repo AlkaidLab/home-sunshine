@@ -123,6 +123,14 @@ Steam Link 只能显示部分指标。EGLFS 和部分解码器仍显示文字浮
 
 已确认是网络瓶颈时，兼容版本可尝试自适应码率，但它不能替代可达性配置，也不能让不足的带宽变大。更多按症状定位的方法见[卡顿与延迟排查](../troubleshooting/performance.md)。
 
+## 软硬件解码对照 {#decoder-test}
+
+在 PC V+ 选 H.264、1080p / 60 FPS，保持码率不变。先用自动解码记录运动场景的统计，再在 **Video decoder** 分别强制软件和硬件解码，每次重连并重复同一场景。若硬解无法启动或软解负载过高，恢复自动。PyroWave 自行选择解码器，此选项只影响它的回退编码。
+
+## 切到后台自动静音 {#focus-mute}
+
+在 PC V+ 音频设置开启 Moonlight 窗口非活动时静音。用窗口模式播放一段连续声音，点击本机其他应用，确认串流声消失，再点回串流窗口确认恢复。该选项控制客户端播放，主机扬声器与麦克风回传需分别设置。
+
 ## 参考
 
 - [Foundation Sunshine：性能排查](https://github.com/AlkaidLab/foundation-sunshine/blob/master/docs/zh-CN/faq.md)

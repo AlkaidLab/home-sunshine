@@ -2,10 +2,25 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { SITE_URL, absoluteUrl, ogImageFor } from '../../src/site-meta.js'
+import { categories, features, states, deviceName } from '../../src/features.js'
 import { tokenizeSearch } from './search.js'
 import { manualNavigation, englishManualNavigation } from './manual-nav.js'
 import { hasEnglishTranslation } from '../../src/docs-links.js'
 import releases from '../maintenance/releases.json' with { type: 'json' }
+
+// Use the same catalog for the searchable manual and the website.
+function expandFeatureIndex(state) {
+  if (!state.src.includes('<!-- feature-index -->')) return
+  const index = categories.map(([label], category) => {
+    const rows = features.filter(f => f.category === category).map(f => {
+      const link = f.url.replace('/docs/', '../').replace('.html', '.md')
+      const platforms = f.platforms.map(d => deviceName(d, false)).join('、')
+      return `| [${f.title[0]}](${link}) | ${platforms} | ${states[f.status][0]} |`
+    })
+    return [`### ${label}`, '', '| 功能与教程 | 适用端 | 状态 |', '| --- | --- | --- |', ...rows].join('\n')
+  })
+  state.src = state.src.replace('<!-- feature-index -->', index.join('\n\n'))
+}
 
 // Expand before Markdown parsing so search and rendered pages use identical versions.
 function expandReleases(state) {
@@ -53,7 +68,7 @@ export default defineConfig({
             link: '/en/getting-started/',
             activeMatch: '/en/getting-started/',
           },
-          { text: 'Website', link: `${SITE_URL}/en/`, target: '_self' },
+          { component: 'WebsiteHomeLink' },
         ],
         sidebar: [
           { text: 'Documentation', link: '/en/' },
@@ -96,6 +111,7 @@ export default defineConfig({
   },
   markdown: {
     config(md) {
+      md.core.ruler.before('normalize', 'feature-index', expandFeatureIndex)
       md.core.ruler.before('normalize', 'manual-releases', expandReleases)
       // Keep native table layout inside a separate keyboard-scrollable viewport.
       md.renderer.rules.table_open = (tokens, index, options, env, self) =>
@@ -205,7 +221,7 @@ export default defineConfig({
         link: '/getting-started/',
         activeMatch: '/(getting-started|server|clients|troubleshooting)/',
       },
-      { text: '返回官网', link: SITE_URL, target: '_self' },
+      { component: 'WebsiteHomeLink' },
     ],
     sidebar: [
       { text: '文档中心', link: '/' },

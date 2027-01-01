@@ -1,10 +1,10 @@
+import { pages, pagePath, pageMeta } from '../src/pages.js'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import {
-  HTML_LANG,
   LANGUAGES,
-  LANG_PATHS,
+  HTML_LANG,
   ogImageFor,
   SITE_URL,
   absoluteUrl,
@@ -21,27 +21,22 @@ const outlet = '<div id="app"><!--ssg-outlet--></div>'
 const headStart = '<!--seo-head-start-->'
 const headEnd = '<!--seo-head-end-->'
 
-const escapeAttr = value => value
-  .replaceAll('&', '&amp;')
-  .replaceAll('"', '&quot;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
+const escapeAttr = (value) =>
+  value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 /** JSON-LD 直出到 <script> 里，只需防止 </script> 提前闭合。 */
-const serializeJsonLd = data =>
-  JSON.stringify(data).replaceAll('<', '\\u003c')
+const serializeJsonLd = (data) => JSON.stringify(data).replaceAll('<', '\\u003c')
 
-const buildHead = (lang) => {
-  const meta = siteMeta[lang]
-  const canonical = absoluteUrl(LANG_PATHS[lang])
+const routes = ['', ...Object.keys(pages)]
+const buildHead = (lang, page) => {
+  const meta = pageMeta(lang, page, siteMeta[lang])
+  const canonical = absoluteUrl(pagePath(lang, page))
 
   const alternates = LANGUAGES.map(
-    code =>
-      `    <link rel="alternate" hreflang="${HTML_LANG[code]}" href="${absoluteUrl(LANG_PATHS[code])}">`,
+    (code) =>
+      `    <link rel="alternate" hreflang="${HTML_LANG[code]}" href="${absoluteUrl(pagePath(code, page))}">`,
   )
-  alternates.push(
-    `    <link rel="alternate" hreflang="x-default" href="${absoluteUrl(LANG_PATHS.zh)}">`,
-  )
+  alternates.push(`    <link rel="alternate" hreflang="x-default" href="${absoluteUrl(pagePath('zh', page))}">`)
 
   return [
     `    <title>${escapeAttr(meta.title)}</title>`,
@@ -69,41 +64,35 @@ const buildHead = (lang) => {
     `    <meta name="twitter:image" content="${ogImageFor(lang)}">`,
     '',
     '    <!-- Structured data -->',
-    `    <script type="application/ld+json">${serializeJsonLd(buildJsonLd(lang))}</script>`,
+    `    <script type="application/ld+json">${serializeJsonLd(page ? { '@context': 'https://schema.org', '@type': 'WebPage', name: meta.title, description: meta.description, url: canonical, inLanguage: HTML_LANG[lang] } : buildJsonLd(lang))}</script>`,
   ].join('\n')
 }
 
-const renderPage = async (render, template, lang) => {
-  const headBlock = template.slice(
-    template.indexOf(headStart) + headStart.length,
-    template.indexOf(headEnd),
-  )
+const renderPage = async (render, template, lang, page) => {
+  const headBlock = template.slice(template.indexOf(headStart) + headStart.length, template.indexOf(headEnd))
 
-  const appHtml = await render(lang)
+  const appHtml = await render(lang, page)
 
   return template
     .replace(`<html lang="zh-CN"`, `<html lang="${HTML_LANG[lang]}"`)
-    .replace(headBlock, `\n${buildHead(lang)}\n    `)
-    .replace(
-      outlet,
-      `<div id="app" data-prerendered data-lang="${lang}">${appHtml}</div>`,
-    )
+    .replace(headBlock, `\n${buildHead(lang, page)}\n    `)
+    .replace(outlet, `<div id="app" data-prerendered data-lang="${lang}">${appHtml}</div>`)
 }
 
 const buildSitemap = (languages = LANGUAGES) => {
-  const alternates = LANGUAGES.map(
-    code =>
-      `    <xhtml:link rel="alternate" hreflang="${HTML_LANG[code]}" href="${absoluteUrl(LANG_PATHS[code])}"/>`,
-  ).join('\n')
+  const homes = routes.flatMap((page) => {
+    const alternates = LANGUAGES.map(
+      (code) =>
+        `    <xhtml:link rel="alternate" hreflang="${HTML_LANG[code]}" href="${absoluteUrl(pagePath(code, page))}"/>`,
+    ).join('\n')
 
-  const homes = languages.map(lang =>
-    `  <url>\n    <loc>${absoluteUrl(LANG_PATHS[lang])}</loc>\n${alternates}\n  </url>`,
-  )
+    return languages.map(
+      (lang) => `  <url>\n    <loc>${absoluteUrl(pagePath(lang, page))}</loc>\n${alternates}\n  </url>`,
+    )
+  })
   // VitePress supplies all translated and Chinese documents in /docs/sitemap.xml.
-  const pages = ['/audio-haptics-demo.html']
-  const entries = pages.map(
-    path => `  <url>\n    <loc>${absoluteUrl(path)}</loc>\n  </url>`,
-  )
+  const extraPages = ['/audio-haptics-demo.html']
+  const entries = extraPages.map((path) => `  <url>\n    <loc>${absoluteUrl(path)}</loc>\n  </url>`)
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -113,10 +102,7 @@ ${[...homes, ...entries].join('\n')}
 }
 
 try {
-  const [{ render }, template] = await Promise.all([
-    import(serverEntryUrl),
-    readFile(clientEntryPath, 'utf8'),
-  ])
+  const [{ render }, template] = await Promise.all([import(serverEntryUrl), readFile(clientEntryPath, 'utf8')])
 
   if (!template.includes(outlet)) {
     throw new Error('Unable to find the SSG outlet in dist/index.html')
@@ -125,13 +111,14 @@ try {
     throw new Error('Unable to find the SEO head markers in dist/index.html')
   }
 
-  for (const lang of LANGUAGES) {
-    const html = await renderPage(render, template, lang)
-    const outputPath = resolve(distDir, LANG_PATHS[lang].replace(/^\//, ''), 'index.html')
-    await mkdir(dirname(outputPath), { recursive: true })
-    await writeFile(outputPath, html, 'utf8')
-    console.log(`Prerendered ${LANG_PATHS[lang]}`)
-  }
+  for (const page of routes)
+    for (const lang of LANGUAGES) {
+      const html = await renderPage(render, template, lang, page)
+      const outputPath = resolve(distDir, pagePath(lang, page).replace(/^\//, ''), 'index.html')
+      await mkdir(dirname(outputPath), { recursive: true })
+      await writeFile(outputPath, html, 'utf8')
+      console.log(`Prerendered ${pagePath(lang, page)}`)
+    }
 
   await writeFile(resolve(distDir, 'sitemap.xml'), buildSitemap(), 'utf8')
   // Preserve the previously advertised map URL, with the same .com canonicals.

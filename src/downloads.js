@@ -113,7 +113,16 @@ const metadataCache = new Map()
 const METADATA_CACHE_TTL_MS = 10 * 60 * 1000
 const RELEASE_REQUEST_TIMEOUT_MS = 5000
 
-const fetchReleaseJson = async (url, accept = 'application/json') => {
+// The visible version label and a concurrent download use the same response.
+const pending = new Map()
+function fetchReleaseJson(url, accept) {
+  if (!pending.has(url)) {
+    pending.set(url, requestJson(url, accept).finally(() => pending.delete(url)))
+  }
+  return pending.get(url)
+}
+
+const requestJson = async (url, accept = 'application/json') => {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), RELEASE_REQUEST_TIMEOUT_MS)
   try {
@@ -159,7 +168,8 @@ const fetchGithubLatestAsset = async (productKey, device) => {
   const release = Array.isArray(releases)
     ? releases.find(item => !item.draft && !item.prerelease && !PRE_RELEASE_PATTERN.test(item.tag_name || ''))
     : null
-  const asset = release ? pickAsset(release.assets, predicates) : null
+  const file = release && pickAsset(release.assets, predicates)
+  const asset = file ? { ...file, version: release.tag_name, publishedAt: release.published_at } : null
   githubReleaseCache.set(cacheKey, { timestamp: Date.now(), asset })
   return asset
 }
@@ -188,6 +198,8 @@ export const resolveReleaseDownloadUrls = async (productKey, device = 'windows',
           mirror: github,
           source,
           version: channel.version || null,
+          size: asset.size || asset.sizeBytes,
+          publishedAt: channel.publishedAt || channel.published_at,
           candidates: [asset.url, github],
         }
       } catch {
@@ -206,7 +218,9 @@ export const resolveReleaseDownloadUrls = async (productKey, device = 'windows',
         official: github,
         mirror: cnb,
         source: 'github',
-        version: null,
+        version: asset.version,
+        size: asset.size,
+        publishedAt: asset.publishedAt,
         candidates: [github, cnb].filter(Boolean),
       }
     }

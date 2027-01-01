@@ -45,6 +45,8 @@ Sunshine：版本、正式版/测试版、安装版/便携版
 
 日志与截图可能带有用户名、路径、IP、主机名和应用信息。保留排查所需的错误和上下文，但遮盖私人内容；不要上传 PIN、管理密码、配对证书、组网密钥或整份配置／客户端备份。
 
+请在副本上脱敏，同一台设备的名称和地址统一替换为「主机 A」「客户端 B」等代称。截图请裁掉无关窗口和通知，用不透明色块盖住配对二维码、访问链接及账号信息，导出后重新打开核对。
+
 遮盖敏感值时，请保留错误行及相邻上下文。能用最短操作复现时，提供这组步骤比上传长时间录屏更有效。
 
 ## 选择反馈位置
@@ -52,7 +54,7 @@ Sunshine：版本、正式版/测试版、安装版/便携版
 - 服务端、显示器和主机组件问题：[Foundation Sunshine Issues](https://github.com/AlkaidLab/foundation-sunshine/issues)。
 - 仅 Android V+ 复现：[Moonlight V+ Issues](https://github.com/qiin2333/moonlight-vplus/issues)。
 - 仅 PC V+ 复现：[PC 客户端 Issues](https://github.com/qiin2333/moonlight-qt/issues)。
-- 其他客户端：使用对应项目或商店提供的支持入口；也可从[官网](https://www.alkaidlab.com/#stream-guide)进入社区。
+- 其他客户端：使用对应项目或商店提供的支持入口；也可从<a target="_self" href="/#stream-guide">官网</a>进入社区。
 
 不确定归属时，先完整说明两端信息和对照结果，不必提前猜测根因。
 

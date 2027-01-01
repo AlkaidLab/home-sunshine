@@ -4,9 +4,14 @@ import { translations } from './i18n.js'
 import { showcaseContent } from './showcase.js'
 import sponsorsData from './sponsors.json'
 import { DEFAULT_EGG_CLICKS, getEggEntry, getRandomEggEntry } from './eggs/index.js'
-import HeroMeteorSky from './components/HeroMeteorSky.vue'
+import PlayIntro from './components/PlayIntro.vue'
+import Scenarios from './components/Scenarios.vue'
+import Company from './components/Company.vue'
+import FeatureExplorer from './components/FeatureExplorer.vue'
+import { pages, productInfo, pageMeta, pagePath } from './pages.js'
+import { PRODUCTS, detectDevice } from './products.js'
+import './styles/site.less'
 import StreamingGuide from './components/StreamingGuide.vue'
-import { FRIEND_LINKS, PRODUCTS } from './products.js'
 import {
   getReleaseDownloadUrls,
   resolveReleaseDownloadUrls,
@@ -17,6 +22,7 @@ import { docsUrl } from './docs-links.js'
 const DEFAULT_THEME = 'gura'
 
 const props = defineProps({
+  page: { type: String, default: '' },
   lang: { type: String, default: 'zh' },
 })
 
@@ -52,7 +58,7 @@ const currentTheme = ref(DEFAULT_THEME)
 
 // 语言切换是真实的页面跳转，这样每种语言都有可被收录的独立 URL。
 const otherLang = computed(() => (currentLang.value === 'zh' ? 'en' : 'zh'))
-const otherLangPath = computed(() => LANG_PATHS[otherLang.value])
+const otherLangPath = computed(() => pagePath(otherLang.value, props.page))
 
 const rememberLanguage = () => {
   try {
@@ -66,7 +72,7 @@ const rememberLanguage = () => {
 const toggleTheme = () => {
   const newTheme = currentTheme.value === 'gura' ? 'chocolate' : 'gura'
   currentTheme.value = newTheme
-  localStorage.setItem('theme', newTheme)
+  try { localStorage.setItem('theme', newTheme) } catch { /* storage is optional */ }
   document.documentElement.setAttribute('data-theme', newTheme)
 }
 
@@ -79,7 +85,7 @@ watch(currentTheme, (newTheme) => {
 
 // 更新页面标题
 const updatePageTitle = () => {
-  document.title = siteMeta[currentLang.value].title
+  document.title = pageMeta(props.lang, props.page, siteMeta[props.lang]).title
 }
 
 // 当前语言的翻译内容
@@ -88,37 +94,42 @@ const sponsorMethods = computed(() => currentLang.value === 'zh'
   ? ['wechat', 'ifdian', 'github']
   : ['github', 'wechat', 'ifdian'])
 const showcase = computed(() => showcaseContent[currentLang.value])
-const activeCatalogFilter = ref('all')
-// 基地版 iOS / Apple TV 尚未发布，在矩阵中并入“敬请期待”卡片；Xbox 一并预告。
-const UPCOMING_CLIENT_IDS = ['ios', 'apple-tv']
-const catalogProducts = computed(() => {
-  const filter = activeCatalogFilter.value
-  const items = PRODUCTS
-    .filter(product => filter === 'all' || product.kind === filter)
-    .filter(product => !UPCOMING_CLIENT_IDS.includes(product.id))
-    .map(product => ({ ...product, copy: t.value.catalog.products[product.id] }))
-  if (filter === 'all' || filter === 'client') {
-    items.push({ id: 'upcoming-clients', kind: 'client', upcoming: true, copy: t.value.catalog.products.upcoming })
-  }
-  return items
+const en = props.lang === 'en'
+const home = LANG_PATHS[props.lang]
+const info = productInfo[props.page]
+const releases = Object.entries(productInfo).map(([slug, { id }]) => {
+  const item = PRODUCTS.find(p => p.id === id)
+  return { slug, name: pages[slug][en ? 1 : 0], project: item.project,
+    url: item.store ? item.download : item.project + '/releases' }
 })
-const catalogFriendLinks = computed(() => FRIEND_LINKS.map(link => ({
-  ...link,
-  url: link.urls[currentLang.value],
-  copy: t.value.catalog.friendProducts[link.id],
-  deviceLabel: t.value.guide.platforms[link.devices[0]]?.label || link.devices[0],
-})))
+const product = releases.find(p => p.slug === props.page)
+const installDevice = ref(info?.device)
+const installLink = computed(() => {
+  if (!installDevice.value) return home + '#stream-guide'
+  const target = props.page === 'macos' ? 'macos-enhanced' : 'stream-guide-client'
+  return home + '?device=' + installDevice.value + '#' + target
+})
+const nav = [
+  [home+'#stream-guide', en?'Download':'下载安装'],
+  [home+'features/', en?'Features':'功能探索'],
+  [docsUrl(props.lang), en?'Docs':'使用文档'],
+  [home+'#stories', en?'Dev journal':'开发手记'],
+  [home+'about/', en?'About':'关于我们'],
+  [home+'business/', en?'Partnerships':'商务合作'],
+]
+// Product pages belong to downloads, and project statistics belong to About.
+function currentNav(href) {
+  if (props.page && href === pagePath(props.lang, props.page)) return 'page'
+  if (info && href === home + '#stream-guide') return 'location'
+  if (props.page === 'stats' && href === home + 'about/') return 'location'
+  return undefined
+}
 // QQ 群有两个入口链接：点击时随机选一个跳转，用户不需要感知第二条链接的存在。
 const QQ_GROUP_LINKS = ['https://qm.qq.com/q/AfMQoyKrkc', 'https://qm.qq.com/q/vIVhpjDMic']
 const openQqGroup = event => {
   event.preventDefault()
   window.open(QQ_GROUP_LINKS[Math.floor(Math.random() * QQ_GROUP_LINKS.length)], '_blank', 'noopener,noreferrer')
 }
-const productDeviceLabels = product => product.devices
-  .map(device => t.value.guide.platforms[device]?.label)
-  .filter(Boolean)
-  .join(' · ')
-
 // Star History 图表状态
 const STAR_HISTORY_REPOS = [
   {
@@ -228,7 +239,7 @@ const activeStarRepoUrl = computed(() => activeStarRepo.value ? `https://github.
 const activeStarHistoryUrl = computed(() => activeStarRepo.value ? getStarHistoryUrl(activeStarRepo.value) : STAR_HISTORY_URL)
 
 watch(currentTheme, newTheme => {
-  if (activeStarRepo.value) loadStarHistory(activeStarRepo.value, newTheme)
+  if (props.page === 'stats' && activeStarRepo.value) loadStarHistory(activeStarRepo.value, newTheme)
 })
 
 const downloadLinks = ref({
@@ -244,7 +255,12 @@ const resolveSunshineDownload = async () => {
 }
 
 onMounted(() => {
-  const savedTheme = localStorage.getItem('theme')
+  if (info?.device) {
+    const detected = detectDevice(navigator)
+    if (PRODUCTS.find(p => p.id === info.id).devices.includes(detected)) installDevice.value = detected
+  }
+  let savedTheme
+  try { savedTheme = localStorage.getItem('theme') } catch { /* storage is optional */ }
 
   if (savedTheme === 'gura' || savedTheme === 'chocolate') {
     currentTheme.value = savedTheme
@@ -257,6 +273,7 @@ onMounted(() => {
   window.addEventListener('hashchange', alignHashTarget)
   window.setTimeout(alignHashTarget, 120)
 
+  if (props.page !== 'stats') return
   if ('IntersectionObserver' in window && starSection.value) {
     starSectionObserver = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return
@@ -400,18 +417,12 @@ const closeEggRoom = () => {
     <header class="header">
       <div class="container">
         <nav class="nav">
-          <a :href="LANG_PATHS[currentLang]" class="logo">
+          <a :href="LANG_PATHS[currentLang]" class="logo" :aria-label="en ? 'AlkaidLab home' : '瑶光流梦 · AlkaidLab 首页'">
             <span class="logo-name">{{ t.nav.brand }}</span>
           </a>
 
           <div class="nav-center">
-            <a href="#stream-guide" class="nav-link">{{ t.nav.start }}</a>
-            <a href="#products" class="nav-link">{{ showcase.products }}</a>
-            <a href="#stories" class="nav-link">{{ showcase.stories }}</a>
-            <a href="#features" class="nav-link">{{ t.nav.features }}</a>
-            <a href="#stats" class="nav-link">{{ t.nav.stats }}</a>
-            <a href="#docs" class="nav-link">{{ t.nav.docs }}</a>
-            <a href="#sponsors" class="nav-link">{{ t.nav.sponsors }}</a>
+            <a v-for="item in nav" :key="item[0]" :href="item[0]" :aria-current="currentNav(item[0])" class="nav-link">{{ item[1] }}</a>
           </div>
 
           <div class="nav-controls">
@@ -446,13 +457,7 @@ const closeEggRoom = () => {
           </div>
         </nav>
         <div v-if="mobileNavOpen" class="mobile-nav-panel">
-          <a href="#stream-guide" class="mobile-nav-link" @click="closeMobileNav">{{ t.nav.start }}</a>
-          <a href="#products" class="mobile-nav-link" @click="closeMobileNav">{{ showcase.products }}</a>
-          <a href="#stories" class="mobile-nav-link" @click="closeMobileNav">{{ showcase.stories }}</a>
-          <a href="#features" class="mobile-nav-link" @click="closeMobileNav">{{ t.nav.features }}</a>
-          <a href="#stats" class="mobile-nav-link" @click="closeMobileNav">{{ t.nav.stats }}</a>
-          <a href="#docs" class="mobile-nav-link" @click="closeMobileNav">{{ t.nav.docs }}</a>
-          <a href="#sponsors" class="mobile-nav-link" @click="closeMobileNav">{{ t.nav.sponsors }}</a>
+          <a v-for="item in nav" :key="item[0]" :href="item[0]" :aria-current="currentNav(item[0])" class="mobile-nav-link" @click="closeMobileNav">{{ item[1] }}</a>
           <div class="mobile-nav-external">
             <a :href="GITHUB_REPO_URL" target="_blank" rel="noopener noreferrer" @click="closeMobileNav">{{ t.nav.github }}</a>
             <a :href="BILIBILI_SPACE_URL" target="_blank" rel="noopener noreferrer" @click="closeMobileNav">{{ t.nav.bilibili }}</a>
@@ -461,118 +466,12 @@ const closeEggRoom = () => {
       </div>
     </header>
 
-    <!-- 主横幅 -->
-    <section class="hero">
-      <HeroMeteorSky />
-      <div class="container">
-        <div class="hero-content">
-          <h1 class="hero-title">
-            <!-- 品牌与检索词只对爬虫和读屏软件可见，视觉上仍是纯标语。 -->
-            <span class="sr-only">{{ t.hero.h1Prefix }}</span>
-            {{ t.hero.title }}
-          </h1>
-          <p class="hero-subtitle"><span v-for="line in t.hero.intro" :key="line">{{ line }}</span></p>
-          <p class="hero-tags">
-            <template v-for="(tag, index) in t.hero.tags" :key="tag">
-              <span>{{ tag }}</span>
-              <i v-if="index < t.hero.tags.length - 1" class="tag-dot" aria-hidden="true"></i>
-            </template>
-          </p>
-          <p class="hero-metrics">★ {{ t.hero.metrics }}</p>
-          <div class="hero-actions">
-            <a
-              href="#stream-guide"
-              class="btn btn-primary"
-            >
-              {{ t.hero.start }}
-            </a>
-            <a
-              :href="GITHUB_REPO_URL"
-              class="btn btn-outline hero-secondary-btn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-              {{ t.hero.github }}
-            </a>
-            <a
-              :href="BILIBILI_SPACE_URL"
-              class="btn btn-outline hero-secondary-btn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5 10.2 7"/><path d="M17 3.5 13.8 7"/><rect x="2.5" y="7" width="19" height="13" rx="3.5"/><line x1="8.5" y1="12" x2="8.5" y2="15"/><line x1="15.5" y1="12" x2="15.5" y2="15"/></svg>
-              {{ t.hero.bilibili }}
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <main>
+    <template v-if="!page">
+    <PlayIntro :en="en" />
     <StreamingGuide :lang="currentLang" :host-url="downloadLinks.windows" :mirror-url="downloadLinks.mirror" :project-url="GITHUB_REPO_URL" :resolve-host-download="resolveSunshineDownload" />
 
-    <!-- 产品矩阵：展示完整产品，友情链接独立成行 -->
-    <section id="products" class="section product-catalog">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">{{ t.catalog.title }}</h2>
-          <p class="section-subtitle">{{ t.catalog.subtitle }}</p>
-          <div class="section-line"></div>
-        </div>
-        <div class="catalog-filters" role="group" :aria-label="t.catalog.filterLabel">
-          <button
-            v-for="filter in ['all', 'host', 'client', 'friend']"
-            :key="filter"
-            type="button"
-            :class="{ active: activeCatalogFilter === filter }"
-            @click="activeCatalogFilter = filter"
-          >
-            {{ t.catalog.filters[filter] }}
-          </button>
-        </div>
-        <div v-if="catalogProducts.length" class="features-grid">
-          <div
-            v-for="product in catalogProducts"
-            :key="product.id"
-            class="feature-card showcase-card catalog-card"
-            :class="{ 'catalog-card--disabled': !product.project }"
-          >
-            <template v-if="product.upcoming">
-              <span class="showcase-label">{{ t.catalog.filters.client }}</span>
-              <h3 class="feature-title">{{ product.copy.name }}</h3>
-              <p class="feature-desc">{{ product.copy.description }}</p>
-              <span class="showcase-platform">{{ product.copy.platforms }}</span>
-              <span class="showcase-action">{{ t.guide.comingSoon }}</span>
-            </template>
-            <template v-else>
-              <span class="showcase-label">{{ t.catalog.filters[product.kind] }}</span>
-              <h3 class="feature-title">{{ product.copy.name }}</h3>
-              <p class="feature-desc">{{ product.copy.description }}</p>
-              <span class="showcase-platform">{{ productDeviceLabels(product) }}</span>
-              <div v-if="product.project" class="catalog-card-actions">
-                <a :href="product.project" class="showcase-action" target="_blank" rel="noopener noreferrer">{{ t.guide.project }}</a>
-                <a :href="product.project" class="showcase-action catalog-star-link" target="_blank" rel="noopener noreferrer">{{ t.guide.star }}</a>
-              </div>
-              <span v-else class="showcase-action">{{ t.guide.comingSoon }}</span>
-            </template>
-          </div>
-        </div>
-        <p v-else-if="activeCatalogFilter !== 'friend'" class="catalog-empty">{{ t.catalog.empty }}</p>
-        <div v-if="activeCatalogFilter === 'all' || activeCatalogFilter === 'friend'" class="features-grid catalog-friend-grid">
-          <article v-for="link in catalogFriendLinks" :key="link.id" class="feature-card showcase-card catalog-card catalog-friend-card">
-            <span class="showcase-label">{{ t.catalog.friends }}</span>
-            <h3 class="feature-title">{{ link.copy.name }}</h3>
-            <span class="showcase-platform">{{ link.deviceLabel }}</span>
-            <div class="catalog-card-actions">
-              <a :href="link.url" class="showcase-action" target="_blank" rel="noopener noreferrer">{{ t.catalog.friendAction }}</a>
-            </div>
-          </article>
-        </div>
-        <p class="showcase-note">{{ t.catalog.note }}</p>
-      </div>
-    </section>
-
-    <!-- 探索串流 -->
+    <Scenarios :lang="lang" />
     <section id="stories" class="section section-alt">
       <div class="container">
         <div class="section-header">
@@ -581,61 +480,44 @@ const closeEggRoom = () => {
           <div class="section-line"></div>
         </div>
         <div class="docs-grid">
-          <article
-            v-for="story in showcase.items"
-            :key="story.url"
-            class="doc-card showcase-card"
-            :class="{ 'showcase-featured': story.url === '/audio-haptics-demo.html', 'showcase-community': story.url.startsWith('https://qm.qq.com/') }"
-          >
-            <div v-if="story.url === '/audio-haptics-demo.html'" class="showcase-sound" aria-hidden="true">
-              <span>AUDIO → HAPTICS</span>
-              <div class="showcase-wave"><i v-for="n in 29" :key="n" :style="{ height: `${18 + ((n * 37) % 95)}px` }"></i></div>
-              <span class="showcase-sound-caption">FEEL THE SOUND.</span>
-            </div>
-            <span v-if="story.url.startsWith('https://qm.qq.com/')" class="showcase-community-art" aria-hidden="true">↗</span>
-            <span class="showcase-label">{{ story.category }}</span>
+          <article v-for="story in showcase.items" :key="story.url" class="doc-card">
+            <small>{{ story.category }}</small>
             <h3>{{ story.title }}</h3>
             <p>{{ story.description }}</p>
-            <a
-              :href="story.url"
-              class="showcase-action"
-              :aria-label="`${showcase.read}: ${story.title}`"
-              :target="story.url.startsWith('https:') ? '_blank' : undefined"
-              :rel="story.url.startsWith('https:') ? 'noopener noreferrer' : undefined"
-              @click="story.url.startsWith('https://qm.qq.com/') ? openQqGroup($event) : undefined"
-            >{{ showcase.read }} <svg class="inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a :href="story.url">{{ showcase.read }} →</a>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- 核心特性 -->
-    <section id="features" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">{{ t.features.title }}</h2>
-          <div class="section-line"></div>
-        </div>
-        <div class="features-meta">
-          <small class="hero-note">{{ t.hero.note }}</small>
-          <a class="feature-guide-link" :href="docsUrl(currentLang, '/getting-started/features.html')">{{ t.features.guideLink }}</a>
-        </div>
-        <div class="features-grid">
-          <div
-            v-for="(feature, index) in t.features.items"
-            :key="feature.title"
-            class="feature-card"
-          >
-            <span class="feature-number">{{ String(index + 1).padStart(2, '0') }}</span>
-            <h3 class="feature-title">{{ feature.title }}</h3>
-            <p class="feature-desc">{{ feature.description }}</p>
-          </div>
+        <div class="links">
+          <strong>{{ en?'Releases':'版本动态' }}</strong>
+          <a v-for="item in releases" :key="item.slug" :href="item.url">{{ item.name }} ↗</a>
+          <a :href="QQ_GROUP_LINKS[0]" @click="openQqGroup">{{ t.guide.communityQq }}</a>
         </div>
       </div>
     </section>
+    </template>
+    <section v-else class="wrap page-top">
+      <h1>{{ pages[page][en?1:0] }}</h1>
+      <p>{{ pages[page][en?3:2] }}</p>
+      <FeatureExplorer v-if="page==='features'" :en="en" />
+      <template v-if="info">
+        <small>{{ info.systems }}</small>
+        <div class="links">
+          <a class="action" :href="installLink">{{ en?'Download & install':'下载与安装' }} →</a>
+          <a :href="'/docs/'+info.guide">{{ en?'Setup guide (中文)':'安装指南' }}</a>
+          <a :href="product.project">GitHub ↗</a>
+        </div>
+        <FeatureExplorer :en="en" :ids="info.features" />
+        <div class="links">
+          <a :href="home+'features/'">{{ en?'All features':'全部功能' }} →</a>
+          <a :href="docsUrl(lang,'/getting-started/')">{{ en?'Pairing':'首次配对' }}</a>
+          <a href="/docs/troubleshooting/">{{ en?'Troubleshooting (中文)':'常见问题' }}</a>
+        </div>
+      </template>
+    </section>
+    <Company v-if="!info && page!=='features'" :page="page" :lang="lang" />
 
     <!-- Star History -->
-    <section id="stats" ref="starSection" class="section section-alt">
+    <section v-if="page==='stats'" ref="starSection" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">{{ t.stats.title }}</h2>
@@ -708,72 +590,7 @@ const closeEggRoom = () => {
       </div>
     </section>
 
-    <!-- 文档链接 -->
-    <section id="docs" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">{{ t.docs.title }}</h2>
-          <div class="section-line"></div>
-        </div>
-        <div class="docs-grid">
-          <article class="doc-card">
-            <div class="doc-card-body">
-              <h3>{{ t.docs.docCenter }}</h3>
-              <p>{{ t.docs.docCenterDesc }}</p>
-            </div>
-            <a :href="docsUrl(currentLang)" class="doc-card-action">{{ t.docs.view }} <svg class="inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </article>
-          <article class="doc-card">
-            <div class="doc-card-body">
-              <h3>{{ t.docs.userGuide }}</h3>
-              <p>{{ t.docs.userGuideDesc }}</p>
-            </div>
-            <a
-              :href="docsUrl(currentLang, '/getting-started/')"
-              class="doc-card-action"
-            >{{ t.docs.view }} <svg class="inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </article>
-          <article class="doc-card">
-            <div class="doc-card-body">
-              <h3>{{ t.docs.officialDocs }}</h3>
-              <p>{{ t.docs.officialDocsDesc }}</p>
-            </div>
-            <a
-              href="https://docs.lizardbyte.dev/projects/sunshine/latest/"
-              class="doc-card-action"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ t.docs.view }} <svg class="inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </article>
-          <article class="doc-card">
-            <div class="doc-card-body">
-              <h3>{{ t.docs.bilibili }}</h3>
-              <p>{{ t.docs.bilibiliDesc }}</p>
-            </div>
-            <a
-              :href="BILIBILI_SPACE_URL"
-              class="doc-card-action"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ t.docs.view }} <svg class="inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </article>
-          <article class="doc-card">
-            <div class="doc-card-body">
-              <h3>{{ t.docs.qqGroup }}</h3>
-              <p>{{ t.docs.qqGroupDesc }}</p>
-            </div>
-            <a
-              href="https://qm.qq.com/q/AfMQoyKrkc"
-              @click="openQqGroup"
-              class="doc-card-action"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ t.docs.view }} <svg class="inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
+    <template v-if="!page">
     <!-- 赞助者展示 -->
     <section id="sponsors" class="section section-alt">
       <div class="container">
@@ -985,6 +802,8 @@ const closeEggRoom = () => {
       </div>
     </section>
 
+    </template>
+    </main>
     <!-- 页脚 -->
     <footer class="footer">
       <div class="container">
@@ -1005,6 +824,10 @@ const closeEggRoom = () => {
                 </a>
               </li>
             </ul>
+          </div>
+          <div class="footer-section">
+            <h4>{{ en?'Products':'产品介绍' }}</h4>
+            <ul><li v-for="item in releases" :key="item.slug"><a :href="home+item.slug+'/'">{{ item.name }}</a></li></ul>
           </div>
           <div v-if="sponsorsData.infrastructure.length" class="footer-section">
             <h4>{{ t.footer.infrastructure }}</h4>

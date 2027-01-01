@@ -8,7 +8,7 @@ Foundation Sunshine（基地版）安装在运行游戏和应用的 Windows 电�
 
 ## 下载与安装
 
-1. 打开[官网](https://www.alkaidlab.com/#stream-guide)或[正式发行页](https://github.com/AlkaidLab/foundation-sunshine/releases/latest)。
+1. 打开<a target="_self" href="/#stream-guide">官网</a>或[正式发行页](https://github.com/AlkaidLab/foundation-sunshine/releases/latest)。
 2. 在目标发行版下展开 **Assets**，选择名称以 `WindowsInstaller.exe` 结尾的文件。
 3. 结束现有串流后运行安装程序，阅读安装器对已有配置和组件的处理提示。首次使用优先采用默认路径。
 4. 按需要选择组件：虚拟屏用于无物理屏、独立分辨率等场景；麦克风和特殊手柄组件可按需求安装。
