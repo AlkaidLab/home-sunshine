@@ -427,7 +427,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
           </div>
-          <small v-if="partner">{{ en?'AlkaidLab’s own iOS and tvOS clients are not yet released.':'基地版 iOS 和 Apple TV 客户端尚未发布。' }}</small>
+          <small v-if="partner">{{ en?'AlkaidLab’s own iOS and tvOS clients are not yet released.':'基地串流社区自研的 iOS 和 Apple TV 客户端尚未发布。' }}</small>
           <div v-for="option in clientOtherOptions" :key="option.id" :id="option.id" class="guide-alternate-result">
             <div>
               <strong>Moonlight macOS Enhanced</strong>
@@ -554,7 +554,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary-color);
   .guide-host-product { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.65rem; padding: 0.75rem; }
   .guide-host-product > div:nth-of-type(1) { min-width: 0; }
   .guide-host-actions { grid-column: 1 / -1; width: 100%; margin-left: 0; flex-wrap: wrap; justify-content: stretch; gap: 0.5rem; }
-  .guide-host-download { flex: 1 1 auto; min-width: 0; }
+  .guide-host-download, .guide-result-actions .btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding-inline: 10px; text-wrap: balance; }
   .guide-requirements-toggle { min-height: 44px; padding-inline: 0.75rem; }
   .guide-more-trigger { width: 44px; height: 44px; min-height: 44px; padding: 0; }
   .guide-more-label,
@@ -566,7 +566,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary-color);
   .guide-platforms svg { width: 18px; height: 18px; flex: 0 0 auto; }
   .guide-result, .guide-alternate-result { align-items: flex-start; flex-direction: column; padding: 1rem; gap: 0.7rem; }
   .guide-result-actions { width: 100%; flex-wrap: wrap; gap: 0.5rem; }
-  .guide-result-actions .btn { flex: 1 1 auto; min-height: 42px; }
   .guide-result-actions .guide-more { flex: 0 0 44px; }
   .guide-result-actions .guide-more-trigger { flex: 0 0 44px; }
   .guide-client-note { font-size: 0.8125rem; }

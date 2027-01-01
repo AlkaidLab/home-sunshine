@@ -6,7 +6,9 @@ import sponsorsData from './sponsors.json'
 import { DEFAULT_EGG_CLICKS, getEggEntry, getRandomEggEntry } from './eggs/index.js'
 import PlayIntro from './components/PlayIntro.vue'
 import Scenarios from './components/Scenarios.vue'
+import TechnologyAdoption from './components/TechnologyAdoption.vue'
 import Company from './components/Company.vue'
+import Timeline from './components/Timeline.vue'
 import FeatureExplorer from './components/FeatureExplorer.vue'
 import { pages, productInfo, pageMeta, pagePath } from './pages.js'
 import { PRODUCTS, detectDevice } from './products.js'
@@ -114,6 +116,7 @@ const nav = [
   [home+'features/', en?'Features':'功能探索'],
   [docsUrl(props.lang), en?'Docs':'使用文档'],
   [home+'#stories', en?'Dev journal':'开发手记'],
+  [home+'timeline/', en?'Timeline':'时间线'],
   [home+'about/', en?'About':'关于我们'],
   [home+'business/', en?'Partnerships':'商务合作'],
 ]
@@ -477,6 +480,7 @@ const closeEggRoom = () => {
         <div class="section-header">
           <h2 class="section-title">{{ showcase.stories }}</h2>
           <p class="section-subtitle">{{ showcase.storiesSubtitle }}</p>
+          <a :href="home+'timeline/'">{{ en?'Explore the engineering timeline':'查看技术演进时间线' }} →</a>
           <div class="section-line"></div>
         </div>
         <div class="docs-grid">
@@ -494,11 +498,22 @@ const closeEggRoom = () => {
         </div>
       </div>
     </section>
+    <section id="adoption" class="section" aria-labelledby="adoption-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="adoption-title" class="section-title">{{ en ? 'Projects using our technology' : '使用我们技术的项目' }}</h2>
+          <p class="section-subtitle">{{ en ? 'We’re glad to see other projects build on the work of the Foundation Streaming Community. We’re still refining the details to make streaming better for everyone.' : '很高兴看到基地串流社区的功能与方案被更多项目采用。我们也在继续打磨每一处细节，让串流体验越来越好。' }}</p>
+          <div class="section-line"></div>
+        </div>
+        <TechnologyAdoption :en="en" />
+      </div>
+    </section>
     </template>
     <section v-else class="wrap page-top">
       <h1>{{ pages[page][en?1:0] }}</h1>
       <p>{{ pages[page][en?3:2] }}</p>
       <FeatureExplorer v-if="page==='features'" :en="en" />
+      <Timeline v-if="page==='timeline'" :en="en" />
       <template v-if="info">
         <small>{{ info.systems }}</small>
         <div class="links">
@@ -514,7 +529,7 @@ const closeEggRoom = () => {
         </div>
       </template>
     </section>
-    <Company v-if="!info && page!=='features'" :page="page" :lang="lang" />
+    <Company v-if="!info && page!=='features' && page!=='timeline'" :page="page" :lang="lang" />
 
     <!-- Star History -->
     <section v-if="page==='stats'" ref="starSection" class="section section-alt">
@@ -815,6 +830,8 @@ const closeEggRoom = () => {
           <div class="footer-section">
             <h4>{{ t.footer.links }}</h4>
             <ul>
+              <li><a :href="home+'timeline/'">{{ en?'Engineering timeline':'技术演进时间线' }}</a></li>
+              <li><a :href="home+'#adoption'">{{ en ? 'Projects using our technology' : '使用我们技术的项目' }}</a></li>
               <li>
                 <a :href="GITHUB_REPO_URL" target="_blank" rel="noopener noreferrer">GitHub</a>
               </li>

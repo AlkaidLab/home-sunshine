@@ -1,5 +1,11 @@
 // Each entry supplies the visible heading, search description and static route.
 export const pages = {
+  timeline: [
+    '技术演进时间线',
+    'Engineering timeline',
+    '从手机上点不中的边角，到 HDR 画面里的高光，看看基地串流社区的开发者怎样一步步打磨串流体验。',
+    'From hard-to-tap corners to HDR highlights, follow the people and changes behind the Foundation streaming community’s work.',
+  ],
   features: [
     '一台电脑，能有多少种用法？',
     'Explore streaming features',

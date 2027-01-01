@@ -1,0 +1,1012 @@
+{
+  "foundation-sunshine-1118": {
+    "author": "qiin2333",
+    "created_at": "2026-10-03T13:10:40Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/1118",
+    "merge_commit_sha": "6470fbed24cce90eecd6ddbd10b3037b8babcb96",
+    "merged_at": "2026-10-09T13:49:22Z",
+    "title": "feat(fec): add dynamic RS protection and client overrides",
+    "implementation": {
+      "sha": "829fe8130d59b5d059331bd3e55bfddc38ab07d9",
+      "authored_at": "2026-10-08T16:53:59Z",
+      "title": "refactor(fec): keep dynamic RS protection and restore the original send path"
+    }
+  },
+  "foundation-sunshine-1129": {
+    "author": "qiin2333",
+    "created_at": "2026-10-11T07:14:03Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/1129",
+    "merge_commit_sha": "46525886181bae9bab1dc9711093d1997f578b7d",
+    "merged_at": "2026-10-11T11:37:52Z",
+    "title": "fix(fec): expire loss history for healthy-stream recovery",
+    "implementation": {
+      "sha": "3e79ae3a2358133d85efc87840986eed74ed323c",
+      "authored_at": "2026-10-11T09:50:51Z",
+      "title": "refactor(fec): separate finite loss history from protection policy"
+    }
+  },
+  "foundation-sunshine-1155": {
+    "author": "qiin2333",
+    "created_at": "2026-10-15T11:20:01Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/1155",
+    "merge_commit_sha": "04d9188a5da6985e6d2423040e8ded903d7f0365",
+    "merged_at": "2026-10-15T14:40:55Z",
+    "title": "feat(nvidia): 为虚拟屏串流临时强开全局垂直同步",
+    "implementation": {
+      "sha": "faf21c3bcd2b150ca80e020161b02a63d83399df",
+      "authored_at": "2026-10-15T11:19:58Z",
+      "title": "feat(nvidia): force global VSync for opted-in virtual-display sessions"
+    }
+  },
+  "foundation-sunshine-1385": {
+    "author": "Ainierheokami",
+    "created_at": "2026-11-20T03:11:41Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/1385",
+    "merge_commit_sha": "083b444d940b0caf60111700cfee2ae694e76dba",
+    "merged_at": "2026-11-29T05:41:56Z",
+    "title": "feat(file-transfer): 通过剪贴板在主机和客户端之间复制文件，兼容单文件 offer",
+    "implementation": {
+      "sha": "c2ee86312afaac975dd78284d95e798b9bbf31f0",
+      "authored_at": "2026-11-20T02:13:11Z",
+      "title": "feat(file-transfer): 通过剪贴板在主机和客户端之间复制文件，兼容单文件 offer"
+    }
+  },
+  "foundation-sunshine-1387": {
+    "author": "qiin2333",
+    "created_at": "2026-11-20T03:48:50Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/1387",
+    "merge_commit_sha": "9d761ba2077118cf3642bd30486bb3ab4a0cf2f5",
+    "merged_at": "2026-11-20T04:19:56Z",
+    "title": "fix(video): 按 BT.2446 方法 B 转换 HDR 桌面并修正 HEVC 母版亮度单位",
+    "implementation": {
+      "sha": "0baea6124807327d267c2d5ba15be0e09967c26b",
+      "authored_at": "2026-11-20T03:48:19Z",
+      "title": "fix(video): 按 BT.2446 方法 B 转换 HDR 桌面并修正 HEVC 母版亮度单位"
+    }
+  },
+  "foundation-sunshine-144": {
+    "author": "qiin2333",
+    "created_at": "2025-07-18T15:40:48Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/144",
+    "merge_commit_sha": "49951581fa9edd10e461935abc7c7fb26b451cdd",
+    "merged_at": "2025-07-20T01:49:05Z",
+    "title": "feat: 实现 mic stream 接受处理",
+    "implementation": {
+      "sha": "27481d8ec4c8362922d4f736d4a67b8f589e58e2",
+      "authored_at": "2025-07-19T16:08:35Z",
+      "title": "feat: 实现 mic stream 接受处理"
+    }
+  },
+  "foundation-sunshine-1467": {
+    "author": "qiin2333",
+    "created_at": "2026-11-24T09:15:03Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/1467",
+    "merge_commit_sha": "ce38fd549b53ab781c326d85bf4813e027ca036f",
+    "merged_at": "2026-11-25T02:12:35Z",
+    "title": "fix(fec): 释放冗余前要求加倍退避，保护期间保持周期最高损失估计",
+    "implementation": {
+      "sha": "a2e414c803c2b9c1d47c66b699614c47dd0a5e55",
+      "authored_at": "2026-11-24T09:13:36Z",
+      "title": "fix(fec): 释放冗余前要求加倍退避，保护期间保持周期最高损失估计"
+    }
+  },
+  "foundation-sunshine-1755": {
+    "author": "qiin2333",
+    "created_at": "2026-12-20T17:46:41Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/1755",
+    "merge_commit_sha": "7fff41f57f49f5f4c1a13878ff893dab91448051",
+    "merged_at": "2026-12-21T03:44:41Z",
+    "title": "fix(hdr): 校验 HLG 采集峰值并检测首次轮询前的亮度恢复",
+    "implementation": {
+      "sha": "45f4b93455c267089ea6113fe7e88b509c656cef",
+      "authored_at": "2026-12-20T17:46:40Z",
+      "title": "fix(hdr): 校验 HLG 采集峰值并检测首次轮询前的亮度恢复"
+    }
+  },
+  "foundation-sunshine-1772": {
+    "author": "qiin2333",
+    "created_at": "2026-12-24T16:41:12Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/1772",
+    "merge_commit_sha": "a4ac74066b0b9e0db2f1c90da0b1555149c419e5",
+    "merged_at": "2026-12-25T05:28:56Z",
+    "title": "feat(remote-usb): 为协商支持的 DualSense 客户端增加 HID 预读和触觉流水线",
+    "implementation": {
+      "sha": "b165446e362498a390c0b664aee94b507dc3f531",
+      "authored_at": "2026-12-24T16:40:53Z",
+      "title": "feat(remote-usb): negotiate a bounded DualSense HID and haptics pipeline"
+    }
+  },
+  "foundation-sunshine-193": {
+    "author": "qiin2333",
+    "created_at": "2025-08-14T03:25:52Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/193",
+    "merge_commit_sha": "8cd19d30ce3e6362fab28dad69b352f47b5855da",
+    "merged_at": "2025-08-15T13:42:09Z",
+    "title": "feat: dynamic bitrate implement",
+    "implementation": {
+      "sha": "a24220916f44ad43ef86c068005ba59bbb5849a1",
+      "authored_at": "2025-08-15T13:24:06Z",
+      "title": "feat: dynamic bitrate implement"
+    }
+  },
+  "foundation-sunshine-237": {
+    "author": "qiin2333",
+    "created_at": "2025-09-14T08:07:42Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/237",
+    "merge_commit_sha": "1e872591da10a8ce7e743266302fd1c7c44a637d",
+    "merged_at": "2025-09-14T09:48:26Z",
+    "title": "feat: Add DSU server support for motion data streaming",
+    "implementation": {
+      "sha": "b9f455ad471318160a5ff2cc7dca3db44a1bce4b",
+      "authored_at": "2025-09-14T08:07:09Z",
+      "title": "feat: Add DSU server support for motion data streaming"
+    }
+  },
+  "foundation-sunshine-248": {
+    "author": "qiin2333",
+    "created_at": "2025-09-30T09:59:54Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/248",
+    "merge_commit_sha": "484730be7efad719a91cb5dedefe1da737d80405",
+    "merged_at": "2025-09-30T10:00:28Z",
+    "title": "feat: 托盘增加配置导入/导出/还原功能",
+    "implementation": {
+      "sha": "ebe18f9399e0990da5fe78de988cf6abfe5e0205",
+      "authored_at": "2025-09-30T09:59:41Z",
+      "title": "feat: 托盘增加配置导入/导出/还原功能"
+    }
+  },
+  "foundation-sunshine-471": {
+    "author": "qiin2333",
+    "created_at": "2026-02-01T06:00:00Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/471",
+    "merge_commit_sha": "de16940e744ccd62172d1caf23bceed70a2c9dcd",
+    "merged_at": "2026-02-01T08:22:43Z",
+    "title": "feat(video): add HLG (Hybrid Log-Gamma) HDR support",
+    "implementation": {
+      "sha": "6c17107ec64848ea9f61c1e12640ab3ef8ceb096",
+      "authored_at": "2026-02-01T05:56:25Z",
+      "title": "feat(video): add HLG (Hybrid Log-Gamma) HDR support"
+    }
+  },
+  "foundation-sunshine-633": {
+    "author": "qiin2333",
+    "created_at": "2026-05-08T12:31:31Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/633",
+    "merge_commit_sha": "15434509c787fd8e23b158d051e1d91f4601ad92",
+    "merged_at": "2026-05-09T02:27:06Z",
+    "title": "feat(clipboard): out-of-band blob endpoints for large payloads",
+    "implementation": {
+      "sha": "f59a6e8e591414cb53bd25d68fcadbdea1318f99",
+      "authored_at": "2026-05-08T12:29:06Z",
+      "title": "feat(clipboard): out-of-band blob endpoints for large payloads"
+    }
+  },
+  "foundation-sunshine-78": {
+    "author": "Yundi339",
+    "created_at": "2025-04-21T15:48:14Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/78",
+    "merge_commit_sha": "555c5e617cf64f9aa738ba49a1accadd15c3e532",
+    "merged_at": "2025-04-22T03:24:46Z",
+    "title": "快速切换APP显示器组合状态设定",
+    "implementation": {
+      "sha": "6ab1fccdb0075f27877ad03da6624d80dc11f7fc",
+      "authored_at": "2025-04-21T15:47:02Z",
+      "title": "快速切换APP显示器组合状态设定"
+    }
+  },
+  "foundation-sunshine-875": {
+    "author": "qiin2333",
+    "created_at": "2026-07-29T11:40:30Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/875",
+    "merge_commit_sha": "4bc0a9bb49ee98aec509cf537e235e7bb70ccbe1",
+    "merged_at": "2026-07-29T12:19:43Z",
+    "title": "fix(hdr): align HLG encoding with display luminance",
+    "implementation": {
+      "sha": "aa574cadb7a58fbff3782c6d2ecfbf9f9d3ef976",
+      "authored_at": "2026-07-29T11:40:02Z",
+      "title": "fix(hdr): align HLG encoding with display luminance"
+    }
+  },
+  "moonlight-qt-1": {
+    "author": "Yundi339",
+    "created_at": "2025-04-21T16:07:52Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/1",
+    "merge_commit_sha": "b9bcb2b1638ea354e3da209985d727a312120946",
+    "merged_at": "2025-04-22T03:05:51Z",
+    "title": "快速切换APP显示器组合状态设定",
+    "implementation": {
+      "sha": "3836075bd362af9692d65bf119c8ac187e2dd8f0",
+      "authored_at": "2025-04-21T16:06:09Z",
+      "title": "自定义屏幕组合"
+    }
+  },
+  "moonlight-qt-15": {
+    "author": "yuukisaber",
+    "created_at": "2025-08-22T17:43:53Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/15",
+    "merge_commit_sha": "ec298db164157824378659d8e12ae94748048b6c",
+    "merged_at": "2025-08-26T15:51:23Z",
+    "title": "迁移麦克风功能",
+    "implementation": {
+      "sha": "88f8c16326552f12940104e1c78305ba365c3681",
+      "authored_at": "2025-08-22T16:07:15Z",
+      "title": "迁移麦克风"
+    }
+  },
+  "moonlight-qt-209": {
+    "author": "qiin2333",
+    "created_at": "2026-09-04T15:13:25Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/209",
+    "merge_commit_sha": "7dfbb4ee42a62f96c6d5d9cd8cfeb045a01457af",
+    "merged_at": "2026-09-06T07:47:36Z",
+    "title": "feat(remote-usb): replace RUSB bridge with reverse USB/IP tunnel",
+    "implementation": {
+      "sha": "486345a24bdceb1def574e3f62c722ac0472d804",
+      "authored_at": "2026-09-04T15:12:34Z",
+      "title": "feat(remote-usb): replace RUSB bridge with reverse USB/IP tunnel"
+    }
+  },
+  "moonlight-qt-242": {
+    "author": "qiin2333",
+    "created_at": "2026-09-22T02:05:13Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/242",
+    "merge_commit_sha": "63af48dff4b94595e53dabc7407b6fec1046ac99",
+    "merged_at": "2026-09-24T02:24:53Z",
+    "title": "feat(linux): USB 设备转发接入标准 usbip-host 栈",
+    "implementation": {
+      "sha": "4e27936a725c1eb52fcc5586d3dab9e3b981c3a8",
+      "authored_at": "2026-09-22T02:12:08Z",
+      "title": "feat(linux): USB 设备转发接入标准 usbip-host 栈"
+    }
+  },
+  "moonlight-qt-25": {
+    "author": "ShadowLemoon",
+    "created_at": "2025-11-15T12:04:44Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/25",
+    "merge_commit_sha": "b5e21165d36a41e7bcdb79c4f37ad7069df931b0",
+    "merged_at": "2025-12-01T01:54:03Z",
+    "title": "feat: 支持远程分辨率缩放",
+    "implementation": {
+      "sha": "f3ab63a3fd5eb0113b57e59d07227c5586e59328",
+      "authored_at": "2025-11-15T14:13:14Z",
+      "title": "chore: 改为流分辨率缩放"
+    }
+  },
+  "moonlight-qt-256": {
+    "author": "qiin2333",
+    "created_at": "2026-10-03T13:10:59Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/256",
+    "merge_commit_sha": "99e99e1f973d6aae17859e04adda01aee758da32",
+    "merged_at": "2026-10-10T03:52:12Z",
+    "title": "feat(fec): add client FEC mode and percentage settings",
+    "implementation": {
+      "sha": "deb4a9f6d2e7755c86915f997fdbe5c41ee630e1",
+      "authored_at": "2026-10-08T16:54:00Z",
+      "title": "refactor(fec): replace transport controls with a client FEC preference"
+    }
+  },
+  "moonlight-qt-306": {
+    "author": "Ainierheokami",
+    "created_at": "2026-11-20T03:12:16Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/306",
+    "merge_commit_sha": "f4cfd8f70d5aef10b084973e21a12838962893cb",
+    "merged_at": "2026-11-29T05:42:23Z",
+    "title": "feat(clipboard): copy files between the host and Windows clients through clipboard sync",
+    "implementation": {
+      "sha": "a537c4ddace8c56032d0f1d8f18751a8a018c584",
+      "authored_at": "2026-11-20T02:13:46Z",
+      "title": "feat(clipboard): copy files between the host and Windows clients through clipboard sync"
+    }
+  },
+  "moonlight-qt-351": {
+    "author": "sirius128",
+    "created_at": "2026-12-06T14:03:39Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/351",
+    "merge_commit_sha": "5e602f6eedbeb966044d7979b465fc617159043d",
+    "merged_at": "2026-12-25T10:30:04Z",
+    "title": "feat(audio): add CoreAudio renderer with spatial audio on macOS",
+    "implementation": {
+      "sha": "ee345113684b22e440dfa93635f5a007fcf0702d",
+      "authored_at": "2026-12-05T20:06:15Z",
+      "title": "feat(audio): add CoreAudio renderer with spatial audio on macOS"
+    }
+  },
+  "moonlight-qt-4": {
+    "author": "Yundi339",
+    "created_at": "2025-05-19T17:35:29Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/4",
+    "merge_commit_sha": "76c44229562daf796e7c0737c93a65e8dde1d624",
+    "merged_at": "2025-05-27T13:12:04Z",
+    "title": "feat: 新增自定义远程分辨率和远程帧率,实现流和显示器分开",
+    "implementation": {
+      "sha": "dbe5f86fc57df4a2e383dcee2e3a4f243169295b",
+      "authored_at": "2025-05-19T17:33:59Z",
+      "title": "feat: 新增自定义远程分辨率和远程帧率,实现流和显示器分开"
+    }
+  },
+  "moonlight-qt-75": {
+    "author": "qiin2333",
+    "created_at": "2026-05-08T12:56:17Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/75",
+    "merge_commit_sha": "f80b8a929435128b351a0873e15b2c7308376192",
+    "merged_at": "2026-05-09T01:33:52Z",
+    "title": "feat(clipboard): out-of-band blob transfer via KIND_REF (>60 KB)",
+    "implementation": {
+      "sha": "cc5a11e8f1b19e11d95e6903c0247e376a3875ec",
+      "authored_at": "2026-05-08T12:55:13Z",
+      "title": "feat(clipboard): out-of-band blob transfer via KIND_REF (>60KB)"
+    }
+  },
+  "moonlight-vplus-1069": {
+    "author": "Yundi339",
+    "created_at": "2026-12-19T03:58:13Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/1069",
+    "merge_commit_sha": "e907e307984eeb2ee60a882c84b129a1f301887c",
+    "merged_at": "2026-12-19T07:10:05Z",
+    "title": "fix(input): 扩大串流画面边缘触控命中范围",
+    "implementation": {
+      "sha": "d3ff4d2eef013ce9f54cf82d9a62af58f6f9e41f",
+      "authored_at": "2026-12-19T03:56:08Z",
+      "title": "fix(input): 扩大串流画面边缘触控命中范围"
+    }
+  },
+  "moonlight-vplus-1108": {
+    "author": "ruffsl",
+    "created_at": "2026-12-28T06:14:12Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/1108",
+    "merge_commit_sha": "b7c5a01adfc1ea5a10001161663d063b3625964e",
+    "merged_at": "2026-12-28T15:50:11Z",
+    "title": "fix(controller): 通过输入设备描述符区分系统蓝牙 DualSense，两个手柄同时保留自适应扳机和触觉",
+    "implementation": {
+      "sha": "726c1ccc56a918948399d9dc3b7b95ff4a0dcc11",
+      "authored_at": "2026-12-28T05:34:42Z",
+      "title": "fix(controller): tell DualSenses on system Bluetooth apart by their descriptor, so two keep triggers and haptics"
+    }
+  },
+  "moonlight-vplus-119": {
+    "author": "qiin2333",
+    "created_at": "2025-12-17T12:32:29Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/119",
+    "merge_commit_sha": "3afe624d2003895cc58eedf6cf2592c7369500a6",
+    "merged_at": "2025-12-18T12:02:27Z",
+    "title": "feat: 实现多屏幕选择串流",
+    "implementation": {
+      "sha": "ff09022334b16d18f0090233fa7b3d8395a18de3",
+      "authored_at": "2025-12-17T12:34:53Z",
+      "title": "feat: 实现多屏幕选择串流"
+    }
+  },
+  "moonlight-vplus-128": {
+    "author": "qiin2333",
+    "created_at": "2025-12-21T04:29:00Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/128",
+    "merge_commit_sha": "a32bedf85ced8066391d4ee259f7f6273e4178f1",
+    "merged_at": "2025-12-21T04:53:27Z",
+    "title": "feat: 添加 DS4/DS5 和增强 Switch Pro 控制器 USB 驱动支持",
+    "implementation": {
+      "sha": "b26087f2e6fa623533fb806848310f09a349eceb",
+      "authored_at": "2025-12-21T04:28:23Z",
+      "title": "feat: 添加 DS4/DS5 和增强 Switch Pro 控制器 USB 驱动支持"
+    }
+  },
+  "moonlight-vplus-20": {
+    "author": "qiin2333",
+    "created_at": "2025-07-29T03:25:45Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/20",
+    "merge_commit_sha": "7e755993392ba3ae9be833c83a9535af0acba1c0",
+    "merged_at": "2025-07-29T03:27:38Z",
+    "title": "feat: Implementi mic redirection",
+    "implementation": {
+      "sha": "5c1bbb88daacb2e2ed511dc72a6612948aba8f43",
+      "authored_at": "2025-07-20T10:00:11Z",
+      "title": "feat: Implementi mic redirection"
+    }
+  },
+  "moonlight-vplus-22": {
+    "author": "qiin2333",
+    "created_at": "2025-08-20T04:30:11Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/22",
+    "merge_commit_sha": "c00fb2622034fdb5bebbd6e070a9e78cda6570a6",
+    "merged_at": "2025-08-20T04:30:29Z",
+    "title": "feat: 增加实时码率调整功能",
+    "implementation": {
+      "sha": "ca316adba83235f8899cc8e81a0ea877c311162d",
+      "authored_at": "2025-08-20T04:29:35Z",
+      "title": "feat: 增加实时码率调整功能"
+    }
+  },
+  "moonlight-vplus-32": {
+    "author": "qiin2333",
+    "created_at": "2025-08-28T02:39:52Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/32",
+    "merge_commit_sha": "b518f89025e0e38786d8625ba49eebc15b2a0a17",
+    "merged_at": "2025-08-28T02:40:05Z",
+    "title": "feat (gamemenu): 支持控制器调整码率",
+    "implementation": {
+      "sha": "2617dc340635bdb8faf34bcf64085374caff75ee",
+      "authored_at": "2025-08-28T02:36:07Z",
+      "title": "feat (gamemenu): 支持控制器调整码率"
+    }
+  },
+  "moonlight-vplus-36": {
+    "author": "cjcxj",
+    "created_at": "2025-09-01T02:20:54Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/36",
+    "merge_commit_sha": "8b2eb5d18501b92cbe54141d263124e2f288ded0",
+    "merged_at": "2025-09-01T05:34:20Z",
+    "title": "feat(WheelPad): 新增轮盘按键功能",
+    "implementation": {
+      "sha": "48d24e6cedd29ded07bbe3d32ccb8073c6a928f6",
+      "authored_at": "2025-08-31T02:27:44Z",
+      "title": "feat(WheelPad): 新增轮盘按键功能"
+    }
+  },
+  "moonlight-vplus-39": {
+    "author": "cjcxj",
+    "created_at": "2025-09-02T03:32:09Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/39",
+    "merge_commit_sha": "f99b35295f9c111e6067a4f771e3ec5554472061",
+    "merged_at": "2025-09-02T06:22:45Z",
+    "title": "优化王冠功能配置逻辑，轮盘按钮添加组合按键",
+    "implementation": {
+      "sha": "4459e17e81eb2edc8431fa777282842f90bdaede",
+      "authored_at": "2025-09-01T13:27:40Z",
+      "title": "feat(input): 支持轮盘按键组合设置并优化配置界面- 新增按键组合功能：允许用户在轮盘上设置多个按键组合"
+    }
+  },
+  "moonlight-vplus-507": {
+    "author": "qiin2333",
+    "created_at": "2026-08-17T12:02:55Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/507",
+    "merge_commit_sha": "83e7c81ea04be1b43132e3621bc4617233e7dc65",
+    "merged_at": "2026-08-17T12:25:58Z",
+    "title": "fix(hdr): preserve HDR10+ metadata on Qualcomm decoders",
+    "implementation": {
+      "sha": "c39c453e2e5b1cc9eb6c01825fdf2f774f22272f",
+      "authored_at": "2026-08-17T10:26:30Z",
+      "title": "fix(hdr): preserve HDR10+ metadata on Qualcomm decoders"
+    }
+  },
+  "moonlight-vplus-617": {
+    "author": "ghjkllasdf-fake",
+    "created_at": "2026-09-12T05:40:32Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/617",
+    "merge_commit_sha": "0ff7da588c0114bd6d89c02cfab2ff4ccd0e769a",
+    "merged_at": "2026-09-13T15:08:18Z",
+    "title": "fix(audio): 增加可选 AC3 IEC61937 直通兼容模式",
+    "implementation": {
+      "sha": "4f0f9b9c7c396e06305853d166e83ac4786f3922",
+      "authored_at": "2026-09-12T05:39:44Z",
+      "title": "fix(audio): add opt-in AC3 IEC61937 passthrough compatibility"
+    }
+  },
+  "moonlight-vplus-64": {
+    "author": "qiin2333",
+    "created_at": "2025-10-11T13:44:02Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/64",
+    "merge_commit_sha": "98ad0a47e86c76aaaa9a9180a8bcac259d595783",
+    "merged_at": "2025-10-12T13:22:45Z",
+    "title": "feat: 麦克风支持回音消除",
+    "implementation": {
+      "sha": "3757a81426994f41c7bc4fa93d5a5f862cb804c0",
+      "authored_at": "2025-10-11T13:43:28Z",
+      "title": "feat: 麦克风支持回音消除"
+    }
+  },
+  "moonlight-vplus-9": {
+    "author": "qiin2333",
+    "created_at": "2025-02-23T10:41:57Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/9",
+    "merge_commit_sha": "9518e6b4535f7afc27c6c9a825c44bbaa1fdf84b",
+    "merged_at": "2025-02-23T10:42:10Z",
+    "title": "feat: 实现多场景预设切换能力",
+    "implementation": {
+      "sha": "2dbdea940f2b9282d605a78f45047c863ff0bbaf",
+      "authored_at": "2025-02-23T10:35:02Z",
+      "title": "feat: 实现多场景预设切换能力"
+    }
+  },
+  "zako-vdd-55": {
+    "author": "Yundi339",
+    "created_at": "2026-12-30T11:15:09Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/55",
+    "merge_commit_sha": "aed4b3788448b6b0e3183404225614348907f28c",
+    "merged_at": "2026-12-31T08:44:06Z",
+    "title": "fix(win11): 避免旧交换链回调访问已移除或重建的虚拟显示器",
+    "implementation": {
+      "sha": "06ff1512013c6ec5b9e20d1bff680b4f16a9ef76",
+      "authored_at": "2026-12-30T11:14:17Z",
+      "title": "fix(win11): reject stale monitor callbacks and preserve IddCx ownership"
+    }
+  },
+  "zako-vdd-v0.18.0": {
+    "author": "qiin2333",
+    "body": "## What's Changed\n* feat(edid): add configurable Dolby Vision declaration by @qiin2333 in https://github.com/qiin2333/zako-vdd/pull/41\n\n\n**Full Changelog**: https://github.com/qiin2333/zako-vdd/compare/v0.17.5...v0.18.0",
+    "html_url": "https://github.com/qiin2333/zako-vdd/releases/tag/v0.18.0",
+    "name": "v0.18.0",
+    "published_at": "2026-10-17T07:57:00Z",
+    "tag_name": "v0.18.0"
+  },
+  "zako-vdd-v0.18.1": {
+    "author": "qiin2333",
+    "body": "## What's Changed\n* fix(edid): 同步客户端 HDR 与 Dolby Vision 亮度 by @qiin2333 in https://github.com/qiin2333/zako-vdd/pull/42\n\n\n**Full Changelog**: https://github.com/qiin2333/zako-vdd/compare/v0.18.0...v0.18.1",
+    "html_url": "https://github.com/qiin2333/zako-vdd/releases/tag/v0.18.1",
+    "name": "v0.18.1",
+    "published_at": "2026-10-19T05:33:06Z",
+    "tag_name": "v0.18.1"
+  },
+  "zako-vdd-v0.18.5": {
+    "author": "github-actions[bot]",
+    "body": "## What's Changed\n* fix(win11): 避免旧交换链回调访问已移除或重建的虚拟显示器 by @Yundi339 in https://github.com/qiin2333/zako-vdd/pull/55\n* fix(win11): 隔离交换链生命周期，修复共享通道并支持空闲资源回收 by @Yundi339 in https://github.com/qiin2333/zako-vdd/pull/57\n\n\n**Full Changelog**: https://github.com/qiin2333/zako-vdd/compare/v0.18.4...v0.18.5",
+    "html_url": "https://github.com/qiin2333/zako-vdd/releases/tag/v0.18.5",
+    "name": "v0.18.5",
+    "published_at": "2026-12-31T09:42:58Z",
+    "tag_name": "v0.18.5"
+  },
+  "foundation-sunshine-347": {
+    "author": "qiin2333",
+    "created_at": "2025-12-05T13:24:22Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/347",
+    "merge_commit_sha": "22f802cb91d1f2d5f881bca1ec8d041e1565892c",
+    "merged_at": "2025-12-05T13:54:35Z",
+    "title": "feat: Add dynamic bitrate adjustment support for AMF encoders",
+    "implementation": {
+      "sha": "3309417f6593a071a072bed58f2fa0be21c32a40",
+      "authored_at": "2025-12-05T13:22:05Z",
+      "title": "feat: Add dynamic bitrate adjustment support for AMF encoders"
+    }
+  },
+  "foundation-sunshine-494": {
+    "author": "qiin2333",
+    "created_at": "2026-02-13T10:30:47Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/494",
+    "merge_commit_sha": "6f893f3fa86c9dbc3afd53509c0de0d6b56057d2",
+    "merged_at": "2026-02-13T12:59:00Z",
+    "title": "feat(video): attach HDR Vivid and static metadata for HLG streams",
+    "implementation": {
+      "sha": "96af71243d5716f1d9747f4d323a0604bbd57674",
+      "authored_at": "2026-02-13T10:29:13Z",
+      "title": "feat(video): attach HDR Vivid and static metadata for HLG streams"
+    }
+  },
+  "foundation-sunshine-541": {
+    "author": "qiin2333",
+    "created_at": "2026-03-19T03:33:56Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/541",
+    "merge_commit_sha": "245fa7024670bc8fa558b8f5b4a11d3090fbffa5",
+    "merged_at": "2026-03-19T06:14:51Z",
+    "title": "feat(nvenc): inject HDR10+ and HDR Vivid dynamic metadata via NVENC SEI",
+    "implementation": {
+      "sha": "977111354464dc6613e2c849c87d4441da3e0387",
+      "authored_at": "2026-03-19T03:33:07Z",
+      "title": "feat(nvenc): inject HDR10+ and HDR Vivid dynamic metadata via NVENC SEI"
+    }
+  },
+  "foundation-sunshine-620": {
+    "author": "qiin2333",
+    "created_at": "2026-04-28T07:33:23Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/620",
+    "merge_commit_sha": "b5915ef3178cd054c914792095c2e3ff9a8dfd71",
+    "merged_at": "2026-04-28T09:56:20Z",
+    "title": "feat(clipboard): add Moonlight clipboard sync bridge",
+    "implementation": {
+      "sha": "01f486972385094d075e1d034f042f66d4ad97c8",
+      "authored_at": "2026-04-24T09:14:52Z",
+      "title": "feat(clipboard): wire bridge into stream protocol + capability advert (PR #2)"
+    }
+  },
+  "moonlight-qt-67": {
+    "author": "qiin2333",
+    "created_at": "2026-04-28T07:31:14Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/67",
+    "merge_commit_sha": "a1b1bae2745ff8d3cd44a6eb9194e8c5a2f815c8",
+    "merged_at": "2026-04-29T09:53:40Z",
+    "title": "feat(streaming): add bidirectional clipboard sync over 0x5508",
+    "implementation": {
+      "sha": "7b42ad94d615c1dae7e99893cfc26c2de8bda1ee",
+      "authored_at": "2026-04-28T07:08:23Z",
+      "title": "feat(streaming): add bidirectional clipboard sync over 0x5508"
+    }
+  },
+  "moonlight-vplus-296": {
+    "author": "qiin2333",
+    "created_at": "2026-05-03T08:20:49Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/296",
+    "merge_commit_sha": "4e6f9b8e33b3eddc66d92253becb414b9eb52b6a",
+    "merged_at": "2026-05-03T08:27:11Z",
+    "title": "feat(clipboard): Sunshine clipboard sync (text + PNG, opaque 0x5508)",
+    "implementation": {
+      "sha": "6fc02b3fd215253db6d247fcb105d657ac44bbf9",
+      "authored_at": "2026-05-03T08:13:22Z",
+      "title": "feat(clipboard): Sunshine clipboard sync (text + PNG)"
+    }
+  },
+  "moonlight-qt-74": {
+    "author": "qiin2333",
+    "created_at": "2026-05-08T11:08:21Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/74",
+    "merge_commit_sha": "9fadede5619d70c424c09d6a8b6d04d40e0d1fd0",
+    "merged_at": "2026-05-08T12:57:16Z",
+    "title": "feat(clipboard): 双向 PNG 图片同步 (KIND_PNG=2)",
+    "implementation": {
+      "sha": "913c83047b56424e5a041a9ccbb3b10095f17734",
+      "authored_at": "2026-05-08T11:07:30Z",
+      "title": "feat(clipboard): bidirectional PNG image sync (KIND_PNG=2)"
+    }
+  },
+  "foundation-sunshine-643": {
+    "author": "qiin2333",
+    "created_at": "2026-05-11T13:36:50Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/643",
+    "merge_commit_sha": "78c069c6ce9d1a2cf71de8f1b24b238bce20cfe7",
+    "merged_at": "2026-05-12T01:32:24Z",
+    "title": "fix: expose clipboard blob routes on nvhttp",
+    "implementation": {
+      "sha": "5d7d4c7b6031b673a0ec64efd6c7c80377feb07e",
+      "authored_at": "2026-05-11T13:34:18Z",
+      "title": "fix: expose clipboard blob routes on nvhttp"
+    }
+  },
+  "foundation-sunshine-950": {
+    "author": "qiin2333",
+    "created_at": "2026-08-13T19:32:07Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/950",
+    "merge_commit_sha": "635e31ab2f6b2e222e0aa1fee58558fd09caf197",
+    "merged_at": "2026-08-14T12:56:48Z",
+    "title": "feat(windows): add optional DualSense emulation and haptics",
+    "implementation": {
+      "sha": "19eec2727b20d738d38b0b2b9e2f86bc41576b60",
+      "authored_at": "2026-08-13T19:30:09Z",
+      "title": "Add optional DualSense emulation and haptics"
+    }
+  },
+  "moonlight-vplus-501": {
+    "author": "qiin2333",
+    "created_at": "2026-08-16T05:13:07Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/501",
+    "merge_commit_sha": "8df1e5bbdb2fee422c1b3c4d3688644dcc34c195",
+    "merged_at": "2026-08-16T13:19:31Z",
+    "title": "feat(controller): route DualSense adaptive triggers",
+    "implementation": {
+      "sha": "30231ed02423759e320b7339210984cd8bbba474",
+      "authored_at": "2026-08-16T05:08:23Z",
+      "title": "feat(controller): route DualSense adaptive triggers"
+    }
+  },
+  "moonlight-vplus-515": {
+    "author": "qiin2333",
+    "created_at": "2026-08-19T09:05:25Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/515",
+    "merge_commit_sha": "aec7bfbc62f8e1b384f3cf28f5e85ed2c6653663",
+    "merged_at": "2026-08-20T10:49:39Z",
+    "title": "feat(controller): DualSense haptics PCM passthrough over USB audio",
+    "implementation": {
+      "sha": "e3581c12dec2debfa3ca58e022346743274f8106",
+      "authored_at": "2026-08-19T09:04:25Z",
+      "title": "feat(controller): DualSense haptics PCM passthrough over USB audio"
+    }
+  },
+  "moonlight-vplus-524": {
+    "author": "qiin2333",
+    "created_at": "2026-08-21T12:27:00Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/524",
+    "merge_commit_sha": "42e89f41fbbac1f8040c7ac37c5cd9bf4e328ff6",
+    "merged_at": "2026-08-24T09:05:11Z",
+    "title": "feat(controller): add experimental DualSense Bluetooth support",
+    "implementation": {
+      "sha": "84052d03a77c4f6c721c9062162d6b183125a35a",
+      "authored_at": "2026-08-21T17:24:02Z",
+      "title": "feat(controller): add direct DualSense Bluetooth output"
+    }
+  },
+  "foundation-sunshine-1017": {
+    "author": "qiin2333",
+    "created_at": "2026-08-31T06:47:23Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/1017",
+    "merge_commit_sha": "83cdcbb0e0ecd4d8d14e29412847f52a06bace1b",
+    "merged_at": "2026-09-01T08:27:07Z",
+    "title": "feat(remote-usb): add authenticated USB/IP host bridge",
+    "implementation": {
+      "sha": "ab737bf791396f6f24c5b572a24f81412900d9b1",
+      "authored_at": "2026-08-31T06:45:04Z",
+      "title": "feat(remote-usb): add authenticated USB/IP host bridge"
+    }
+  },
+  "moonlight-qt-204": {
+    "author": "qiin2333",
+    "created_at": "2026-08-31T06:47:22Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/204",
+    "merge_commit_sha": "664369b0406b03e51987e9c232bb7a2f4c083ccb",
+    "merged_at": "2026-09-01T10:22:27Z",
+    "title": "feat(remote-usb): add cross-platform USB bridge agent",
+    "implementation": {
+      "sha": "561e29e7d1a8370a7b7062b6772c0f510465f531",
+      "authored_at": "2026-08-31T06:45:04Z",
+      "title": "feat(remote-usb): add cross-platform USB bridge agent"
+    }
+  },
+  "foundation-sunshine-1034": {
+    "author": "qiin2333",
+    "created_at": "2026-09-05T01:35:45Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/1034",
+    "merge_commit_sha": "8deb58c7f017baeda48c3b6199a38b5156da70fa",
+    "merged_at": "2026-09-06T07:44:34Z",
+    "title": "feat(remote-usb): replace RUSB broker with reverse tunnel endpoint",
+    "implementation": {
+      "sha": "98a823d9d2fdf943572488ebce33563189596328",
+      "authored_at": "2026-09-05T01:35:20Z",
+      "title": "feat(remote-usb): replace RUSB broker with reverse tunnel endpoint"
+    }
+  },
+  "moonlight-qt-219": {
+    "author": "qiin2333",
+    "created_at": "2026-09-11T07:04:36Z",
+    "html_url": "https://github.com/qiin2333/moonlight-qt/pull/219",
+    "merge_commit_sha": "93e68f08cfa625445826260bdbf1fff3a85d83ea",
+    "merged_at": "2026-09-11T10:04:59Z",
+    "title": "feat(usb): macOS USB/IP 后端接入 usbipdcpp（moonlight-usbd helper）",
+    "implementation": {
+      "sha": "9023a841d6f11cda307fa0fdedeb8f3f12c95460",
+      "authored_at": "2026-09-11T07:03:39Z",
+      "title": "feat(usb): macOS USB/IP 后端接入 usbipdcpp（moonlight-usbd helper）"
+    }
+  },
+  "moonlight-vplus-483": {
+    "author": "qiin2333",
+    "created_at": "2026-08-12T09:17:04Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/483",
+    "merge_commit_sha": "1e4149c5f1c2a79e5112e5f940bf423714900b46",
+    "merged_at": "2026-08-13T05:48:56Z",
+    "title": "feat(hdr): add end-to-end HDR10+ support",
+    "implementation": {
+      "sha": "221ede44bccb9d674691d1d96ba1b33d92d33e22",
+      "authored_at": "2026-08-12T09:16:10Z",
+      "title": "feat(hdr): add end-to-end HDR10+ support"
+    }
+  },
+  "zako-vdd-41": {
+    "author": "qiin2333",
+    "created_at": "2026-10-17T06:57:44Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/41",
+    "merge_commit_sha": "22b15167bec5b9ec9ae76e75cbc697704965ab08",
+    "merged_at": "2026-10-17T07:56:19Z",
+    "title": "feat(edid): add configurable Dolby Vision declaration",
+    "implementation": {
+      "sha": "9d3fb1c043bfc33290b818092bda4aedd9b514b0",
+      "authored_at": "2026-10-17T06:57:35Z",
+      "title": "feat(edid): add configurable Dolby Vision declaration"
+    }
+  },
+  "zako-vdd-42": {
+    "author": "qiin2333",
+    "created_at": "2026-10-19T02:19:32Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/42",
+    "merge_commit_sha": "7d40954f14cf0b466e823dced234071516cc21e0",
+    "merged_at": "2026-10-19T05:32:38Z",
+    "title": "fix(edid): 同步客户端 HDR 与 Dolby Vision 亮度",
+    "implementation": {
+      "sha": "c7761332136efe501e7b4e4f5efa096f599ce305",
+      "authored_at": "2026-10-19T02:19:09Z",
+      "title": "fix(edid): sync client luminance across HDR and Dolby Vision"
+    }
+  },
+  "zako-vdd-57": {
+    "author": "Yundi339",
+    "created_at": "2026-12-31T08:51:31Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/57",
+    "merge_commit_sha": "22ebe598959f5fd65e1271ff6610c3e603ada945",
+    "merged_at": "2026-12-31T09:38:11Z",
+    "title": "fix(win11): 隔离交换链生命周期，修复共享通道并支持空闲资源回收",
+    "implementation": {
+      "sha": "ed572dabd159b21791c0f57707d9f86c60e0d158",
+      "authored_at": "2026-12-31T08:50:30Z",
+      "title": "fix(win11): isolate swap-chain sessions and guard frame exports and idle maintenance"
+    }
+  },
+  "moonlight-vplus-295": {
+    "author": "qiin2333",
+    "created_at": "2026-04-30T02:50:35Z",
+    "html_url": "https://github.com/qiin2333/moonlight-vplus/pull/295",
+    "merge_commit_sha": "973092293bd133f2e22c7498a71d29b7fbc112bd",
+    "merged_at": "2026-05-03T07:26:08Z",
+    "title": "Add AC3/E-AC3 passthrough and low-latency audio features",
+    "implementation": {
+      "sha": "6839bfcc6dedcb2b66c630ed27960148ba38ae14",
+      "authored_at": "2026-04-30T02:26:14Z",
+      "title": "feat(audio): AC3 / E-AC3 passthrough renderer"
+    }
+  },
+  "foundation-sunshine-621": {
+    "author": "qiin2333",
+    "created_at": "2026-04-30T02:46:40Z",
+    "html_url": "https://github.com/AlkaidLab/foundation-sunshine/pull/621",
+    "merge_commit_sha": "de435d4e84d136e8bcb7b3df99c67a7498fc22fa",
+    "merged_at": "2026-05-05T05:27:00Z",
+    "title": "feat(audio): AC3 / E-AC3 / PCM_S16 passthrough end-to-end",
+    "implementation": {
+      "sha": "5cc2b41aea8fcf3e6768288387aea3fc266014e8",
+      "authored_at": "2026-04-30T02:40:10Z",
+      "title": "feat(audio): AC3 / E-AC3 / PCM_S16 passthrough end-to-end"
+    }
+  },
+  "zako-vdd-6702db8c01e8": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/6702db8c01e842538519a03353519b91bd00246b",
+    "implementation": {
+      "sha": "6702db8c01e842538519a03353519b91bd00246b",
+      "authored_at": "2025-04-07T04:07:01Z",
+      "title": "feat: add method for sunshine"
+    }
+  },
+  "zako-vdd-6": {
+    "author": "qiin2333",
+    "created_at": "2026-05-04T11:23:17Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/6",
+    "merge_commit_sha": "965f2326a7020cb790f12ebbba18f4cdbd128770",
+    "merged_at": "2026-05-04T11:26:41Z",
+    "title": "feat(ioctl): add WDF device interface + IOCTL channel as primary control transport",
+    "implementation": {
+      "sha": "420295dd162c45cf9fd5d15af1fde0e03cea3826",
+      "authored_at": "2026-05-04T11:17:02Z",
+      "title": "feat(ioctl): add WDF device interface + IOCTL channel as primary control transport"
+    }
+  },
+  "zako-vdd-22": {
+    "author": "qiin2333",
+    "created_at": "2026-07-23T14:43:30Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/22",
+    "merge_commit_sha": "863b182c7118a1f62060af92facc65d5ea1090bf",
+    "merged_at": "2026-07-24T03:00:42Z",
+    "title": "fix(vdd): remove hanging named pipe transport",
+    "implementation": {
+      "sha": "15470954c7402d896ef00bdecea87f0803105252",
+      "authored_at": "2026-07-23T14:39:44Z",
+      "title": "fix(vdd): remove hanging named pipe transport"
+    }
+  },
+  "zako-vdd-4a2719d5c1ed": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/4a2719d5c1ed74ac86cb67971060f56493536819",
+    "implementation": {
+      "sha": "4a2719d5c1ed74ac86cb67971060f56493536819",
+      "authored_at": "2025-12-18T05:35:25Z",
+      "title": "feat: add monitor params"
+    }
+  },
+  "zako-vdd-c027bd83a218": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/c027bd83a218d4fd8f1b4ad6ad4296eca281e497",
+    "implementation": {
+      "sha": "c027bd83a218d4fd8f1b4ad6ad4296eca281e497",
+      "authored_at": "2025-12-27T12:33:56Z",
+      "title": "feat: 支持NTSC刷新率"
+    }
+  },
+  "zako-vdd-35ef4ff02f56": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/35ef4ff02f56cd8a7c5df0966c2abd1ce0d4907c",
+    "implementation": {
+      "sha": "35ef4ff02f56cd8a7c5df0966c2abd1ce0d4907c",
+      "authored_at": "2026-03-07T16:46:36Z",
+      "title": "fix: IddCx驱动崩溃隐患修复 - 多显示器架构重构"
+    }
+  },
+  "zako-vdd-26c891bb46e1": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/26c891bb46e15ba0d3f2e43c5b7ecdf08d3d2e82",
+    "implementation": {
+      "sha": "26c891bb46e15ba0d3f2e43c5b7ecdf08d3d2e82",
+      "authored_at": "2026-04-15T02:15:18Z",
+      "title": "fix: EDID HDR10 compatibility for games like Indiana Jones"
+    }
+  },
+  "zako-vdd-7": {
+    "author": "qiin2333",
+    "created_at": "2026-05-06T15:02:31Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/7",
+    "merge_commit_sha": "698c5628da4865119170a6e95db0897ff52b9736",
+    "merged_at": "2026-05-06T15:25:44Z",
+    "title": "feat(vdd): IddCx-bounded improvements - P0a/P1/P2/P7",
+    "implementation": {
+      "sha": "3ba3c53fc9e751b2568b8d3e2c6dc30ea259f9f7",
+      "authored_at": "2026-05-06T14:03:48Z",
+      "title": "feat(vdd): EDID profile dual-track (Legacy 1.3 / Modern 1.4)"
+    }
+  },
+  "zako-vdd-baf48705d76e": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/baf48705d76e175d7392e8acb28049793f006b31",
+    "implementation": {
+      "sha": "baf48705d76e175d7392e8acb28049793f006b31",
+      "authored_at": "2026-04-24T06:37:55Z",
+      "title": "feat(vdd): export shared frames and monitor metadata"
+    }
+  },
+  "zako-vdd-11": {
+    "author": "qiin2333",
+    "created_at": "2026-06-04T17:20:54Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/11",
+    "merge_commit_sha": "54f5eb89b03d579e01b3cce0e94def015bd3d36c",
+    "merged_at": "2026-06-08T09:28:59Z",
+    "title": "perf(vdd): smooth direct capture pacing",
+    "implementation": {
+      "sha": "6ce2a6cb7a96a8d751223742d33217e4cd91db1c",
+      "authored_at": "2026-06-04T17:19:12Z",
+      "title": "perf(vdd): smooth direct capture pacing"
+    }
+  },
+  "zako-vdd-224251b4818c": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/224251b4818c24818c1ad580beaa82f6a1795643",
+    "implementation": {
+      "sha": "224251b4818c24818c1ad580beaa82f6a1795643",
+      "authored_at": "2026-06-29T11:28:21Z",
+      "title": "feat(vdd): export multi-slot shared frame ring"
+    }
+  },
+  "zako-vdd-9": {
+    "author": "qiin2333",
+    "created_at": "2026-05-18T04:01:10Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/9",
+    "merge_commit_sha": "e8b28724360425019168ae02261976cc221ca973",
+    "merged_at": "2026-07-24T03:12:00Z",
+    "title": "feat(vdd): export hardware cursor via shared memory",
+    "implementation": {
+      "sha": "c1ed5ec73756d77df435b65f9dc601305c587a7b",
+      "authored_at": "2026-05-18T03:25:11Z",
+      "title": "feat(vdd): export hardware cursor via shared memory"
+    }
+  },
+  "zako-vdd-17": {
+    "author": "qiin2333",
+    "created_at": "2026-07-12T06:25:16Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/17",
+    "merge_commit_sha": "4d54044d90b2269392789aa87be19177049ba76c",
+    "merged_at": "2026-07-12T11:07:32Z",
+    "title": "feat(vulkan): add verified HDR compatibility bridge",
+    "implementation": {
+      "sha": "671393687ad1817a60f58f0840c2739df8110d07",
+      "authored_at": "2026-07-12T06:23:34Z",
+      "title": "feat(vulkan): add verified HDR compatibility bridge"
+    }
+  },
+  "zako-vdd-45": {
+    "author": "skyhua0224",
+    "created_at": "2026-10-27T05:41:23Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/45",
+    "merge_commit_sha": "abadb3ae0a802694f6095893df4c8826a5b9d0e0",
+    "merged_at": "2026-10-27T09:19:29Z",
+    "title": "perf(modes): 原地更新已有模式并在发布失败后支持重试",
+    "implementation": {
+      "sha": "8be5fe3ee66c32813cf1533dc3073b2e5d812aa4",
+      "authored_at": "2026-10-27T05:39:59Z",
+      "title": "perf(modes): update live monitors in place when SETMODES adds no new mode"
+    }
+  },
+  "zako-vdd-52": {
+    "author": "Yundi339",
+    "created_at": "2026-12-15T08:53:08Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/52",
+    "merge_commit_sha": "dbd4baca6617e740ab51e8556b99593be2e526f7",
+    "merged_at": "2026-12-15T13:00:33Z",
+    "title": "fix(vdd): export ACM linear scRGB frames as SDR",
+    "implementation": {
+      "sha": "f265faaa419a8aaa48b2c807da122da0b50fa5a2",
+      "authored_at": "2026-12-15T08:52:25Z",
+      "title": "fix(vdd): export ACM linear scRGB frames as SDR"
+    }
+  },
+  "zako-vdd-53": {
+    "author": "Yundi339",
+    "created_at": "2026-12-16T15:02:44Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/53",
+    "merge_commit_sha": "be074defe416a8b9f11dc302207fbda099eb81c0",
+    "merged_at": "2026-12-16T15:13:07Z",
+    "title": "fix(vdd): preserve HDR scRGB producer readiness",
+    "implementation": {
+      "sha": "bf73319b62ef6d7c0638057366d95d353de77c35",
+      "authored_at": "2026-12-16T14:49:37Z",
+      "title": "fix(vdd): preserve HDR scRGB producer readiness"
+    }
+  }
+}
