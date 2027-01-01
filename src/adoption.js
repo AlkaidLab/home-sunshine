@@ -31,16 +31,22 @@ export const projects = [
     name: 'Rubylight',
     repo: 'RamazanKara/Rubylight',
     logo: '/adoption/rubylight.png',
+    credits: references[1],
+    overview: [
+      '从画面采集后的色彩处理、硬件编码和网络纠错，到虚拟输入和主机管理，Rubylight 在多个环节采用了 Foundation Sunshine 的代码或设计。以下选取部分实例。',
+      'Rubylight draws on Foundation Sunshine across color processing, hardware encoding, network recovery, virtual input and host management. These are selected examples.',
+    ],
     rows: [
       {
-        topic: [ '动态 HDR', 'Dynamic HDR' ],
+        topic: [ '色彩处理', 'Color processing' ],
         finding: [
-          'HDR10+ 和 HDR Vivid 的部分元数据处理代码移植自 Foundation Sunshine。',
-          'Parts of the HDR10+ and HDR Vivid metadata pipeline were ported from Foundation Sunshine.',
+          '部分移植 HDR10+、HDR Vivid 元数据处理代码，参考 HLG 编码曲线，并移植 HDR 转 SDR 的色彩转换。',
+          'Ports parts of HDR10+ and HDR Vivid metadata handling and the HDR-to-SDR conversion. The HLG curve follows Foundation Sunshine.',
         ],
         links: [
           { label: [ '移植提交', 'Commit' ], ref: 50, lines: '' },
           { label: [ '源码注释', 'Source' ], ref: 2, lines: '#L1-L12' },
+          { label: [ '色彩转换', 'Conversion' ], ref: 1, lines: '#L505-L530' },
         ],
       },
       {
@@ -67,6 +73,27 @@ export const projects = [
         ],
       },
       {
+        topic: [ '图像增强', 'Image enhancement' ],
+        finding: [
+          '按应用启用画质增强、RTX HDR 处理顺序和 RTX Video 缩放方案均参考了社区实现。',
+          'Per-app enhancements, RTX HDR processing order and RTX Video scaling follow Foundation Sunshine.',
+        ],
+        links: [
+          { label: [ '项目说明', 'Credits' ], ref: 1, lines: '#L592-L609' },
+        ],
+      },
+      {
+        topic: [ '硬件编码', 'Hardware encoding' ],
+        finding: [
+          '参考 AMD 低延迟与队列设置，以及 NVENC 的帧预算、码率控制和高刷新率模式。',
+          'Follows AMD latency and queue settings, plus NVENC frame budgeting, rate control and high refresh mode.',
+        ],
+        links: [
+          { label: [ 'AMD', 'AMD' ], ref: 1, lines: '#L493-L499' },
+          { label: [ 'NVENC', 'NVENC' ], ref: 1, lines: '#L532-L546' },
+        ],
+      },
+      {
         topic: [ '视频纠错', 'Video recovery' ],
         finding: [
           '移植了基于丢包反馈的统计纠错算法，参考了编码与纠错的码率分配方法。',
@@ -77,18 +104,85 @@ export const projects = [
           { label: [ '原始实现', 'Original' ], ref: 40, lines: '' },
         ],
       },
+      {
+        topic: [ '输入与同步', 'Input and sync' ],
+        finding: [
+          '沿用触控板数据包格式，参考虚拟鼠标模式，以及社区服务端和客户端的图片、文件剪贴板同步方案。',
+          'Uses the touchpad packet format and follows virtual mouse modes and image and file clipboard sync across host and client.',
+        ],
+        links: [
+          { label: [ '虚拟输入', 'Input' ], ref: 1, lines: '#L570-L578' },
+          { label: [ '剪贴板', 'Clipboard' ], ref: 1, lines: '#L579-L590' },
+        ],
+      },
+      {
+        topic: [ '主机管理', 'Host management' ],
+        finding: [
+          '应用菜单命令和设置备份参考了社区方案。隐私遮罩与 USB/IP 一键修复受其启发，由 Rubylight 独立实现。',
+          'App commands and settings backup follow Foundation Sunshine. Rubylight independently implemented the privacy curtain and USB/IP repair tool based on those ideas.',
+        ],
+        links: [
+          { label: [ '项目说明', 'Credits' ], ref: 1, lines: '#L548-L563' },
+        ],
+      },
     ],
   },
   {
     name: 'Nightjar',
     repo: 'RamazanKara/nightjar',
     logo: '/adoption/nightjar.png',
+    credits: references[1],
+    overview: [
+      '从解码和画质增强，到玩家直接使用的快捷轮盘、性能面板和手柄操作，Nightjar 在移动端与桌面端都借鉴了 Moonlight V+ 的实现和交互设计。以下选取部分实例。',
+      'Nightjar draws on Moonlight V+ across mobile and desktop, from decoding and image enhancement to the quick wheel, performance overlay and controller interactions. These are selected examples.',
+    ],
     rows: [
+      {
+        topic: [ '交互设计', 'Interface design' ],
+        finding: [
+          '长按 Start 呼出快捷轮盘、拖动自定义性能面板、校准摇杆等交互参考了 Moonlight V+。',
+          'The long-press Start wheel, draggable performance overlay and stick calibration draw on Moonlight V+.',
+        ],
+        links: [
+          { label: [ '设计来源', 'Design' ], ref: 1, lines: '#L1216-L1226' },
+        ],
+      },
+      {
+        topic: [ '输入与手柄', 'Input and controllers' ],
+        finding: [
+          '参考软键盘弹出和画面避让逻辑，移植了随手柄型号切换按键图标的功能。',
+          'Follows soft keyboard activation and viewport movement, and ports controller-specific button prompts.',
+        ],
+        links: [
+          { label: [ '键盘', 'Keyboard' ], ref: 1, lines: '#L917-L933' },
+          { label: [ '按键图标', 'Prompts' ], ref: 1, lines: '#L1253-L1259' },
+        ],
+      },
+      {
+        topic: [ '视频解码', 'Video decoding' ],
+        finding: [
+          '参考多款 Android 芯片的低延迟解码策略，移植了画面抖动监测、码率滑块和 HDR 亮度处理。',
+          'Follows chipset-specific Android decoder settings and ports jitter monitoring, the bitrate slider and HDR brightness handling.',
+        ],
+        links: [
+          { label: [ '项目说明', 'Credits' ], ref: 1, lines: '#L1216-L1233' },
+        ],
+      },
+      {
+        topic: [ '桌面画质', 'Desktop graphics' ],
+        finding: [
+          'Windows 端的 RTX Video HDR、AMF 高清缩放和解码纹理显示参考了 Moonlight V+ PC。',
+          'Windows RTX Video HDR, AMF HQ scaling and display of decoded textures follow Moonlight V+ PC.',
+        ],
+        links: [
+          { label: [ '项目说明', 'Credits' ], ref: 1, lines: '#L1244-L1252' },
+        ],
+      },
       {
         topic: [ '自适应码率', 'Adaptive bitrate' ],
         finding: [
-          '向主机反馈网络与解码情况，配合 Foundation Sunshine 自动调节码率。',
-          'Reports network and decoding metrics to Foundation Sunshine for automatic bitrate control.',
+          'Android 和桌面端适配了 Foundation Sunshine 的带宽测试与自适应码率。',
+          'Android and desktop support Foundation Sunshine bandwidth tests and adaptive bitrate.',
         ],
         links: [
           { label: [ 'Android', 'Android' ], ref: 4, lines: '' },
@@ -118,11 +212,23 @@ export const projects = [
       {
         topic: [ '音频直通', 'Audio passthrough' ],
         finding: [
-          'Android 数字音频直通代码改编自 Moonlight V+。',
-          'Adapts Moonlight V+ digital audio passthrough for Android.',
+          'Android 数字音频直通改编自 Moonlight V+，macOS 端的 7.1.4 空间音频参考了 Moonlight V+ PC。',
+          'Adapts digital audio passthrough on Android and follows Moonlight V+ PC for 7.1.4 spatial audio on macOS.',
         ],
         links: [
           { label: [ '代码来源', 'Source' ], ref: 7, lines: '#L1-L12' },
+          { label: [ '空间音频', 'Spatial audio' ], ref: 1, lines: '#L1-L6' },
+        ],
+      },
+      {
+        topic: [ '日常使用', 'Everyday tools' ],
+        finding: [
+          '参考或改编了加密备份、桌面小组件和主机控制台入口，并移植了桌面端更新检查。',
+          'Adapts ideas for encrypted backups, home screen widgets and the host console, and ports desktop update checks.',
+        ],
+        links: [
+          { label: [ '移动端', 'Mobile' ], ref: 1, lines: '#L923-L933' },
+          { label: [ '桌面端', 'Desktop' ], ref: 1, lines: '#L1260-L1265' },
         ],
       },
     ],

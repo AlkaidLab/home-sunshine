@@ -14,10 +14,16 @@ const lang = computed(() => props.en ? 1 : 0)
         <strong>{{ project.name }}</strong>
       </summary>
       <div class="sources">
+        <div v-if="project.overview" class="overview">
+          <p>{{ project.overview[lang] }}</p>
+          <a :href="project.credits" target="_blank" rel="noopener noreferrer">
+            {{ en ? 'Full Rubylight and Nightjar credits' : '查看 Rubylight 与 Nightjar 的完整署名说明' }} ↗
+          </a>
+        </div>
         <table :aria-label="project.name + (en ? ' technical references' : ' 技术出处')">
           <thead>
             <tr>
-              <th scope="col">{{ en ? 'Feature' : '技术项' }}</th>
+              <th scope="col">{{ en ? 'Area' : '技术领域' }}</th>
               <th scope="col">{{ en ? 'How it’s used' : '使用情况' }}</th>
               <th scope="col">{{ en ? 'Sources' : '查看出处' }}</th>
             </tr>
@@ -84,6 +90,8 @@ details[open] summary::after { transform: rotate(225deg); }
   padding: 0 16px 12px;
   line-height: 1.6;
   color: var(--text-primary);
+  .overview { margin: 0 6px 14px; }
+  .overview p { margin: 0 0 6px; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; overflow-wrap: anywhere; }
   th, td { padding: 12px 6px; border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: top; }
   thead { background: var(--background-secondary); }
