@@ -244,7 +244,7 @@ test('document sitemap uses /docs/ and is advertised by robots.txt', async () =>
   const locs = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => match[1]).sort()
   const cn = await readFile(resolve(rootDir, 'dist/sitemap-cn.xml'), 'utf8')
   const rootMap = await readFile(resolve(rootDir, 'dist/sitemap.xml'), 'utf8')
-  const routes = ['', 'about/', 'business/', 'features/', 'stats/', 'sunshine/',
+  const routes = ['', 'about/', 'business/', 'features/', 'stats/', 'sunshine/', 'timeline/',
     'moonlight-vplus/', 'moonlight-pc/', 'macos/', 'harmonyos/']
   const siteUrls = prefix => routes.map(route => SITE_URL + prefix + route)
   const common = [...siteUrls('/'), SITE_URL + '/audio-haptics-demo']

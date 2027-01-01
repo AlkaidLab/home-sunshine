@@ -8,6 +8,7 @@ import PlayIntro from './components/PlayIntro.vue'
 import Scenarios from './components/Scenarios.vue'
 import TechnologyAdoption from './components/TechnologyAdoption.vue'
 import Company from './components/Company.vue'
+import Timeline from './components/Timeline.vue'
 import FeatureExplorer from './components/FeatureExplorer.vue'
 import { pages, productInfo, pageMeta, pagePath } from './pages.js'
 import { PRODUCTS, detectDevice } from './products.js'
@@ -115,6 +116,7 @@ const nav = [
   [home+'features/', en?'Features':'功能探索'],
   [docsUrl(props.lang), en?'Docs':'使用文档'],
   [home+'#stories', en?'Dev journal':'开发手记'],
+  [home+'timeline/', en?'Timeline':'时间线'],
   [home+'about/', en?'About':'关于我们'],
   [home+'business/', en?'Partnerships':'商务合作'],
 ]
@@ -478,6 +480,7 @@ const closeEggRoom = () => {
         <div class="section-header">
           <h2 class="section-title">{{ showcase.stories }}</h2>
           <p class="section-subtitle">{{ showcase.storiesSubtitle }}</p>
+          <a :href="home+'timeline/'">{{ en?'Explore the engineering timeline':'查看技术演进时间线' }} →</a>
           <div class="section-line"></div>
         </div>
         <div class="docs-grid">
@@ -510,6 +513,7 @@ const closeEggRoom = () => {
       <h1>{{ pages[page][en?1:0] }}</h1>
       <p>{{ pages[page][en?3:2] }}</p>
       <FeatureExplorer v-if="page==='features'" :en="en" />
+      <Timeline v-if="page==='timeline'" :en="en" />
       <template v-if="info">
         <small>{{ info.systems }}</small>
         <div class="links">
@@ -525,7 +529,7 @@ const closeEggRoom = () => {
         </div>
       </template>
     </section>
-    <Company v-if="!info && page!=='features'" :page="page" :lang="lang" />
+    <Company v-if="!info && page!=='features' && page!=='timeline'" :page="page" :lang="lang" />
 
     <!-- Star History -->
     <section v-if="page==='stats'" ref="starSection" class="section section-alt">
@@ -826,6 +830,7 @@ const closeEggRoom = () => {
           <div class="footer-section">
             <h4>{{ t.footer.links }}</h4>
             <ul>
+              <li><a :href="home+'timeline/'">{{ en?'Engineering timeline':'技术演进时间线' }}</a></li>
               <li><a :href="home+'#adoption'">{{ en ? 'Open-source projects using our technology' : '使用我们技术的开源项目' }}</a></li>
               <li>
                 <a :href="GITHUB_REPO_URL" target="_blank" rel="noopener noreferrer">GitHub</a>
