@@ -4,11 +4,21 @@ import { projects, references } from '../adoption.js'
 
 const props = defineProps({ en: Boolean })
 const lang = computed(() => props.en ? 1 : 0)
+
+// Closing a tall sibling can move the newly opened project above the viewport.
+function revealProject(event) {
+  const panel = event.currentTarget
+  if (!panel.open) return
+  const summary = panel.querySelector('summary')
+  const { top, bottom } = summary.getBoundingClientRect()
+  const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+  if (top < inset || bottom > window.innerHeight - 120) summary.scrollIntoView()
+}
 </script>
 
 <template>
   <div class="projects">
-    <details v-for="project in projects" :key="project.repo">
+    <details v-for="project in projects" :key="project.repo" name="adoption" @toggle="revealProject">
       <summary>
         <img :src="project.logo" alt="" width="48" height="48" loading="lazy" />
         <strong>{{ project.name }}</strong>
@@ -50,8 +60,7 @@ const lang = computed(() => props.en ? 1 : 0)
 <style scoped lang="less">
 .projects {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  @media (max-width: 760px) { grid-template-columns: 1fr; }
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 16px;
 }
@@ -67,7 +76,7 @@ summary {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 22px 18px;
+  padding: 16px 18px;
   border-radius: inherit;
   cursor: pointer;
   list-style: none;
@@ -95,17 +104,45 @@ details[open] summary::after { transform: rotate(225deg); }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; overflow-wrap: anywhere; }
   th, td { padding: 12px 6px; border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: top; }
   thead { background: var(--background-secondary); }
-  th:first-child { width: 23%; }
-  th:last-child { width: 24%; }
+  th:first-child { width: 20%; }
+  th:last-child { width: 27%; }
   a { display: block; color: var(--primary-strong); padding-block: 3px; }
   a:hover { text-decoration: underline; }
   .project-footer { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; margin-top: 10px; }
   .project-footer span { font-size: 12px; color: var(--text-secondary); }
-  @media (max-width: 500px) {
-    padding-inline: 8px;
-    font-size: 13px;
-    th, td { padding: 10px 4px; }
-    th:last-child { width: 26%; }
+  td a { display: inline-block; margin-right: 12px; }
+  @media (max-width: 640px) {
+    padding-inline: 14px;
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody, tr, td, th { display: block; }
+    tr { padding: 14px 0; border-top: 1px solid var(--border-color); }
+    th:first-child { width: auto; font-size: 15px; margin-bottom: 4px; }
+    th, td { padding: 0; border: 0; }
+    td:last-child { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
+    td a { padding-block: 7px; margin: 0; }
+  }
+}
+// Keep native disclosures as a single column in browsers without this pseudo-element.
+@supports selector(details::details-content) {
+  @media (min-width: 761px) {
+    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    details { display: contents; }
+    summary, details::details-content {
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      background: var(--card-background);
+    }
+    summary:hover, details[open] summary { border-color: var(--primary-strong); }
+    details:not([open])::details-content { display: none; }
+    details[open]::details-content {
+      grid-column: 1 / -1;
+      order: 1;
+      padding: 20px 8px 4px;
+    }
+    .sources th, .sources td { padding: 14px 12px; }
+  }
+  @media (min-width: 1080px) {
+    .projects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 }
 </style>

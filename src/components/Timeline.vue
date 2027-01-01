@@ -55,7 +55,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
           <time :datetime="item.time.slice(0,7)">{{ month.format(new Date(item.time)) }}</time>
         </div>
         <article>
-          <small>{{ item.projects.map(key => projects[key]).join(' · ') }}</small>
+          <small><span v-for="key in item.projects" :key="key">{{ projects[key] }}</span></small>
           <h2><a :href="'#'+item.id">{{ item.copy[i] }}<span aria-hidden="true">&nbsp;#</span></a></h2>
           <p>{{ item.copy[i+2] }}</p>
           <div class="credits">{{ en?'Contributors':'贡献者' }} {{ item.authors.map(name => '@'+name).join(' · ') }}</div>
@@ -63,9 +63,9 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
             <summary>{{ en?'Technical history':'查看技术记录' }} ({{ item.entries.length }})</summary>
             <section v-for="entry in item.entries" :key="entry.id" :id="entry.id">
               <div class="meta">
-                <time :datetime="entry.time">{{ entry.time.slice(0,10) }}</time>
-                {{ entry.tag ? (en?'Released':'公开发布') : (en?'Code change':'代码提交') }}
-                · {{ projects[entry.project] }} · @{{ entry.author }}
+                <span>{{ entry.tag ? (en?'Released':'公开发布') : (en?'Code change':'代码提交') }} <time :datetime="entry.time">{{ entry.time.slice(0,10) }}</time></span>
+                <span>{{ projects[entry.project] }}</span>
+                <span>@{{ entry.author }}</span>
               </div>
               <h3><a :href="'#'+entry.id">{{ entry.copy[i] }}</a></h3>
               <p>{{ entry.copy[i+2] }}</p>
@@ -105,7 +105,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
   .year-links, .year-links nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .year-links { margin-top: 18px; font-size: 14px; }
   .year-links a { padding-block: 8px; color: var(--primary-strong); font-weight: 650; }
-  .legend { margin: 4px 0 28px; font-size: 14px; }
+  .legend { margin: 4px 0 18px; font-size: 14px; }
   strong { color: var(--text-primary); margin-right: 12px; }
   ol { list-style: none; padding: 0; }
   li {
@@ -119,7 +119,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
   article {
     position: relative;
     border-left: 2px solid var(--border-color);
-    padding: 16px 28px 36px;
+    padding: 16px 24px 24px;
     &::before {
       content: '';
       position: absolute;
@@ -132,7 +132,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
       box-shadow: 0 0 0 5px var(--background-primary);
     }
   }
-  small { font-size: 14px; }
+  small { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; }
   h2 {
     font-size: clamp(20px, 2.1vw, 26px);
     line-height: 1.35;
@@ -142,7 +142,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
     span, a:hover { color: var(--primary-strong); }
   }
   .credits, .sources, .meta { font-size: 14px; }
-  .credits { margin-top: 12px; }
+  .credits { margin-top: 10px; color: var(--text-secondary); }
   summary, .sources a, h3 a { color: var(--primary-strong); font-weight: 650; }
   summary { cursor: pointer; padding-block: 12px; font-size: 15px; }
   section {
@@ -155,14 +155,22 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
     p { font-size: 15px; }
   }
   h3 { font-size: 17px; margin: 8px 0; line-height: 1.45; }
-  .sources { margin-top: 10px; column-gap: 16px; }
-  .sources a { padding-block: 4px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 3px 14px; color: var(--text-secondary); }
+  .meta time, .sources code { margin-left: 4px; }
+  .sources { margin-top: 12px; gap: 4px 18px; }
+  .sources a { padding-block: 4px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-color); }
+  .sources a:hover { text-decoration-color: currentColor; }
   @media (max-width: 700px) {
     button { padding: 8px 11px; font-size: 13px; }
     li { display: block; border-left: 2px solid var(--border-color); margin-left: 5px; }
     .stamp { flex-direction: row; align-items: center; gap: 12px; padding: 8px 0 0 18px; }
     article { border: 0; padding: 6px 4px 30px 18px; }
     article::before { top: -18px; }
+    section { padding: 14px 12px; }
+    .meta span:first-child { flex-basis: 100%; }
+    .sources { column-gap: 12px; }
+    .sources span { flex-basis: 100%; }
+    .sources code { display: inline-block; }
   }
 }
 </style>
