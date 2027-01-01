@@ -23,3 +23,15 @@ gh api repos/qiin2333/zako-vdd/releases/tags/v0.18.5 --jq '{author:.author.login
 ```sh
 node -e "const fs=require('node:fs');fs.writeFileSync('archive/timeline.sha256',require('node:crypto').createHash('sha256').update(fs.readFileSync('archive/timeline.json')).digest('hex')+'  timeline.json\n')"
 ```
+
+## 项目技术出处快照
+
+公开清单位于 `public/evidence/2027-01-01/manifest.json`。每个核对条目使用独立编号，编号与数组次序无关。网站构建时从该批次清单生成中英文静态快照，公开核对结论、原始链接、行号、采集时间和摘要值。未在首页引用的材料仅公布编号、大小、采集时间和摘要。后续补充另建日期目录，保留已经公布的清单和地址。
+
+完整 ZIP 只存放在社区的私有归档仓库。维护者取得 ZIP 后先比对公开的 archiveSha256，解压到空目录，再从官网仓库根目录运行以下命令。禁止将原件复制到 public 目录或纳入官网提交。
+
+```sh
+node scripts/verify-evidence.mjs /path/to/adoption-2027-01-01.zip /path/to/extracted
+```
+
+校验覆盖 ZIP、63 份原件、公开引用的 Git 对象标识和所选行。整文件按原始字节计算 SHA-256，提交记录取保存时 GitHub API 返回的 JSON 原始字节。行摘要按 UTF-8 解码，以 LF 或 CRLF 拆行，行号从 1 开始且包含首尾行，用 LF 连接，不另加末尾换行。校验不能独立证明采集时间、署名或技术来源。

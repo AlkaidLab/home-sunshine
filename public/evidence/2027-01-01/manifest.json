@@ -1,0 +1,1075 @@
+{
+  "date": "2027-01-01",
+  "archiveSha256": "ef5a5f14f670340656a6d568d54a1e9a81ebc5264aca6bf314d3687e2233b0ef",
+  "sources": {
+    "1": {
+      "sha256": "93457a94baa7b9226b7098a78ff5e2b2ec333c342cb53604eb1cfb1ba213fbad",
+      "size": 114418,
+      "retrieved": "2027-01-01T05:57:29.363Z",
+      "url": "https://github.com/RamazanKara/Rubylight/blob/f9ad7cdc994561a3c267de1cd0a235ea8e7646d1/NOTICE",
+      "commit": "f9ad7cdc994561a3c267de1cd0a235ea8e7646d1",
+      "blob": "3ed5bb8a137fb9c9d9fdd3c38a8271508d5a4510"
+    },
+    "2": {
+      "sha256": "be7ae2c08c038ed2421f603e5baa4557a5506d8edc999cf99b2b88a84a8a652c",
+      "size": 34261,
+      "retrieved": "2027-01-01T05:57:29.083Z",
+      "url": "https://github.com/RamazanKara/Rubylight/blob/f9ad7cdc994561a3c267de1cd0a235ea8e7646d1/rust/core/media-policy/src/hdr_dynamic.rs",
+      "commit": "f9ad7cdc994561a3c267de1cd0a235ea8e7646d1",
+      "blob": "a845c1b5b4cf49c61b7e1e41af0e253861b5026c"
+    },
+    "3": {
+      "sha256": "fc8723280a5ee8d4a1d0ac359d2421344ee31718be5bf6306e6be6fee7ff991e",
+      "size": 25623,
+      "retrieved": "2027-01-01T05:57:29.110Z",
+      "url": "https://github.com/RamazanKara/Rubylight/blob/f9ad7cdc994561a3c267de1cd0a235ea8e7646d1/rust/core/media-policy/src/dovi.rs",
+      "commit": "f9ad7cdc994561a3c267de1cd0a235ea8e7646d1",
+      "blob": "78badb649947da985f81dc55aab9f69697a7d3b0"
+    },
+    "4": {
+      "sha256": "678b77d4de12db8a7ee1cac8b4b6b2c1e7ace67cade81916146f16fdbe4770f9",
+      "size": 35755,
+      "retrieved": "2027-01-01T05:57:30.149Z",
+      "url": "https://github.com/RamazanKara/nightjar/commit/cf55c12b32a7949ade5068e1c898b5b719c23938",
+      "commit": "cf55c12b32a7949ade5068e1c898b5b719c23938",
+      "blob": null,
+      "title": "feat(android): Foundation Sunshine's adaptive bitrate and bandwidth test"
+    },
+    "5": {
+      "sha256": "9c4f7905985ea626bd0e77358922114a0786065f10466a994ab4fa264f77ed7a",
+      "size": 15338,
+      "retrieved": "2027-01-01T05:57:30.307Z",
+      "url": "https://github.com/RamazanKara/nightjar/blob/ecc0f954c01a83e3e3a4bed6a077534764399e5f/protocol/core/src/clipboard_sync.rs",
+      "commit": "ecc0f954c01a83e3e3a4bed6a077534764399e5f",
+      "blob": "ed13e9c52ca6c43e613ed61b7ab627ac20624a9f"
+    },
+    "6": {
+      "sha256": "48164a5528cb6373c41b14b94aeba4a0960fd15aace458f051573b01245746f4",
+      "size": 21936,
+      "retrieved": "2027-01-01T05:57:30.455Z",
+      "url": "https://github.com/RamazanKara/nightjar/blob/ecc0f954c01a83e3e3a4bed6a077534764399e5f/protocol/desktop-media/src/usb_linux.rs",
+      "commit": "ecc0f954c01a83e3e3a4bed6a077534764399e5f",
+      "blob": "ab2796625d009d766f39f3a927784f823de1f938"
+    },
+    "7": {
+      "sha256": "a2fb515de347c7e3b7d4fd20880b7b2ad5520bed08b4a191bffc5741e1da5459",
+      "size": 1718,
+      "retrieved": "2027-01-01T05:57:31.105Z",
+      "url": "https://github.com/RamazanKara/nightjar/blob/ecc0f954c01a83e3e3a4bed6a077534764399e5f/app/src/main/java/com/limelight/binding/audio/Spdif.java",
+      "commit": "ecc0f954c01a83e3e3a4bed6a077534764399e5f",
+      "blob": "47a6429d4b5a6f2f8fc880aa018af5e83201cb01"
+    },
+    "8": {
+      "sha256": "b16c1e5d46dab5ee05e4cd4a7a42e25a41fd125599828310b5c5c5cf8324a825",
+      "size": 3241,
+      "retrieved": "2027-01-01T05:57:31.354Z",
+      "url": "https://github.com/ATIpiu/PiuLink-Community/blob/cc5e50b7a5ff1a07e8312019c15011708acabc0b/engines/rust/host/native/usb-devices/NOTICE.md",
+      "commit": "cc5e50b7a5ff1a07e8312019c15011708acabc0b",
+      "blob": "fb987ca48816f8f9f0a141033affdaab8cfdd57b"
+    },
+    "9": {
+      "sha256": "380381c947ac26ff49c3d9a7f12506f52df88875b0c299f8f6f6796c77272ac9",
+      "size": 6389,
+      "retrieved": "2027-01-01T05:57:31.493Z"
+    },
+    "10": {
+      "sha256": "26870989970227e40159bed5280e817c225b349f19ad063b45bd8f5d5ed4b00c",
+      "size": 1607,
+      "retrieved": "2027-01-01T05:57:32.158Z"
+    },
+    "11": {
+      "sha256": "bf69e1ee1ce62da55721172c7bdb3fd659fabc6aabee5cee5d88cd515484752a",
+      "size": 1109,
+      "retrieved": "2027-01-01T05:57:32.320Z"
+    },
+    "12": {
+      "sha256": "c11b6e52655be75ddb1b019421414886a33ce5ac3b5a29909d7da24f185d9847",
+      "size": 5467,
+      "retrieved": "2027-01-01T05:57:32.586Z"
+    },
+    "13": {
+      "sha256": "ca6bcd01642194d978ac3184f8d671aac3219aae52f839e2b1af8cceb6d10521",
+      "size": 71523,
+      "retrieved": "2027-01-01T05:57:33.624Z",
+      "url": "https://github.com/ruxnlabs/guesthouse/blob/a44dc960186f7044e55e44d5f32406b3a0ed9c7c/THIRD-PARTY.md",
+      "commit": "a44dc960186f7044e55e44d5f32406b3a0ed9c7c",
+      "blob": "c0cd71489e4281b9cdf888a3405af0c5f014cd76"
+    },
+    "14": {
+      "sha256": "38b78cf639ca26935e128f039166fff8aa242c08b09243195d64aef4efe9dd91",
+      "size": 4546,
+      "retrieved": "2027-01-01T05:57:33.381Z",
+      "url": "https://github.com/ruxnlabs/guesthouse/blob/a44dc960186f7044e55e44d5f32406b3a0ed9c7c/guest/drivers/windows-display/Common/Include/vdd_control_ioctl.h",
+      "commit": "a44dc960186f7044e55e44d5f32406b3a0ed9c7c",
+      "blob": "65d951409c234b58a061ade152641b33b7f7737d"
+    },
+    "15": {
+      "sha256": "c394e17ab610dae86ea508020ceb10b526c88a175835de8369004bd8fd6d9fa6",
+      "size": 46840,
+      "retrieved": "2027-01-01T05:57:33.934Z"
+    },
+    "16": {
+      "sha256": "061f1f9771344a4288e72e42feecf5fa6183bf91002c9a5f9f02bbdaee71fd72",
+      "size": 9787,
+      "retrieved": "2027-01-01T05:57:34.671Z"
+    },
+    "17": {
+      "sha256": "d90fdcc0b459374899368fc2f8f634c243d843a137beb6a412baf3d8fcbd95ee",
+      "size": 8345,
+      "retrieved": "2027-01-01T05:57:34.732Z"
+    },
+    "18": {
+      "sha256": "2fdbe8198c83a9359a25dcd1c36379f2601ac0ed8f47114713dfc3212908c8e8",
+      "size": 36789,
+      "retrieved": "2027-01-01T05:57:35.443Z"
+    },
+    "19": {
+      "sha256": "f28ec3c5a22e45a578d1d3f0f74c61cf0126504b78701d464c57d1171a1f5353",
+      "size": 2935,
+      "retrieved": "2027-01-01T05:57:35.656Z"
+    },
+    "20": {
+      "sha256": "d4e07e5816b7890390f0f939beb7e5e60e19ef35792e4e7317786fe654707567",
+      "size": 7215,
+      "retrieved": "2027-01-01T05:57:35.695Z"
+    },
+    "21": {
+      "sha256": "abdb5b11ea0c1966c98daf2bd8930a64f54c10430e113bda9ee0db893e55a26f",
+      "size": 12630,
+      "retrieved": "2027-01-01T05:57:36.691Z"
+    },
+    "22": {
+      "sha256": "3babdfd28c94f21339173926a31752afa5623146ae7d303281232dfef4e571de",
+      "size": 3139,
+      "retrieved": "2027-01-01T05:57:36.872Z"
+    },
+    "23": {
+      "sha256": "044167f18ea9512345980f1a269eff5b819b165ee8ffcdc36b8e670ad844d156",
+      "size": 4893,
+      "retrieved": "2027-01-01T05:57:36.907Z"
+    },
+    "24": {
+      "sha256": "88885c043566527137fc5d50eaaa0321d6db3125dd63eecbcee5a84d3e8104b2",
+      "size": 1227821,
+      "retrieved": "2027-01-01T05:57:39.250Z"
+    },
+    "25": {
+      "sha256": "82edd6f055cf5ce5cc6f68590bc182ef2d313b99fdd3f83d9f1ad6593c6fe1fa",
+      "size": 31559,
+      "retrieved": "2027-01-01T05:57:38.053Z"
+    },
+    "26": {
+      "sha256": "d4fbb60b0c609ebb35ba31b23917973b61aae040c4f7525e61fa1ae1063ad851",
+      "size": 8483,
+      "retrieved": "2027-01-01T05:57:38.116Z"
+    },
+    "27": {
+      "sha256": "e6ff8dd7cc8b35723bc243dd20fbd732fde724cf6d47dd19e45cb49b5df1fad8",
+      "size": 7368,
+      "retrieved": "2027-01-01T05:57:39.831Z"
+    },
+    "28": {
+      "sha256": "8a4298cdaaeecc941ef11030a768bfbe2942d7eebbb11033609f8020f6130f70",
+      "size": 15366,
+      "retrieved": "2027-01-01T05:57:39.673Z"
+    },
+    "29": {
+      "sha256": "427959ea2f7ad89cd99cced1722eb140c39e803001048307beecd4f2874c4fe4",
+      "size": 32294,
+      "retrieved": "2027-01-01T05:57:40.835Z"
+    },
+    "30": {
+      "sha256": "8e609599b4cea10497d3336b940050074afd73791ec07afbfae55d9ab9a528b3",
+      "size": 98183,
+      "retrieved": "2027-01-01T05:57:41.703Z"
+    },
+    "31": {
+      "sha256": "c1c0dd4e6f08e0cbc394c812080d9fa0fb385a88bbdcd47d5b7c0692600f9adf",
+      "size": 5385,
+      "retrieved": "2027-01-01T05:57:41.646Z"
+    },
+    "32": {
+      "sha256": "66c2cc47f39941dee4bc9e8bed03f3f539d852282e6602097fd7b1c75efeb33d",
+      "size": 14620,
+      "retrieved": "2027-01-01T05:57:42.803Z"
+    },
+    "33": {
+      "sha256": "dbd7fcf377f421916edb7dc7590d2718b991a6b42b9b2d102d6d8cbdb7ce5452",
+      "size": 8639,
+      "retrieved": "2027-01-01T05:57:43.419Z"
+    },
+    "34": {
+      "sha256": "e5404bafbd95f6b0b6489d2ec4611625f25ba88a04ad736991456c0f39c9d727",
+      "size": 149188,
+      "retrieved": "2027-01-01T05:57:43.812Z"
+    },
+    "35": {
+      "sha256": "7cb7d41138b00e49e941b6ee2acba2e7c90f289835821b4b407905758826a46f",
+      "size": 13256,
+      "retrieved": "2027-01-01T05:57:44.347Z"
+    },
+    "36": {
+      "sha256": "1d1ce165a10fa062570a00af736db8ffb5a7b79c7a5ba8b9fcbc755320d0f332",
+      "size": 4972,
+      "retrieved": "2027-01-01T05:57:45.103Z"
+    },
+    "37": {
+      "sha256": "d095e4bdd78aba31854c7e391ec4de77c3f8b584fc255e6a4a170dbce571eeff",
+      "size": 49311,
+      "retrieved": "2027-01-01T05:57:45.414Z",
+      "url": "https://github.com/AlkaidLab/foundation-sunshine/blob/880f1efed6bd0c18871a78d0f61185a7381cda5f/src/video_hdr_metadata.h",
+      "commit": "880f1efed6bd0c18871a78d0f61185a7381cda5f",
+      "blob": "21fff5ee6b312b316ac7bad1943c54d749170074"
+    },
+    "38": {
+      "sha256": "e5718a45bbbadf1fa11280ee3e1282a4cdea3338c2ed9eaafcffc68b1fffa519",
+      "size": 6800,
+      "retrieved": "2027-01-01T05:57:45.797Z"
+    },
+    "39": {
+      "sha256": "098612f2efa7b812c516594fad6ed595f76ac1dbe21fc697476b8f8f5bba03cb",
+      "size": 12437,
+      "retrieved": "2027-01-01T05:57:46.713Z"
+    },
+    "40": {
+      "sha256": "05dcd60d9b7ec73ac8ca29903e561186c292711c7f10aa07a3490d44a49ec2a8",
+      "size": 7768,
+      "retrieved": "2027-01-01T05:57:47.060Z",
+      "url": "https://github.com/AlkaidLab/foundation-sunshine/blob/880f1efed6bd0c18871a78d0f61185a7381cda5f/src/streaming/fec.cpp",
+      "commit": "880f1efed6bd0c18871a78d0f61185a7381cda5f",
+      "blob": "8c860cb8d3bdd869f3af305b921bcde346a718b4"
+    },
+    "41": {
+      "sha256": "4b67f381ae9fba2c32c01d0b84cda4d916194f25947990d7541b0e769214a8ce",
+      "size": 8278,
+      "retrieved": "2027-01-01T05:57:47.386Z"
+    },
+    "42": {
+      "sha256": "afe1d7eccd7c2312d6a5481715abfb2d1968f9534818a13203be631c05f77606",
+      "size": 20782,
+      "retrieved": "2027-01-01T05:57:48.171Z"
+    },
+    "43": {
+      "sha256": "0bfeca9e624e99d895180be487a535953519f57221aa32e0cac463a99ac822e4",
+      "size": 45530,
+      "retrieved": "2027-01-01T05:57:48.459Z",
+      "url": "https://github.com/RamazanKara/nightjar/commit/d56e22b8f3cbe3c41e2462bc42e5f4c6379fccd2",
+      "commit": "d56e22b8f3cbe3c41e2462bc42e5f4c6379fccd2",
+      "blob": null,
+      "title": "feat(desktop): Foundation Sunshine's adaptive bitrate and bandwidth test"
+    },
+    "44": {
+      "sha256": "96f0dc1abec05b49b0be0f5dd669b3f02e301757447b87e47de38ba608afb9a5",
+      "size": 28890,
+      "retrieved": "2027-01-01T05:57:48.996Z"
+    },
+    "45": {
+      "sha256": "ffc49799e24b394a49d45e91f7ab0a5df30be33da217c77939070b0dc586e126",
+      "size": 43996,
+      "retrieved": "2027-01-01T05:57:49.770Z"
+    },
+    "46": {
+      "sha256": "44aebb6844c91a706b97774c6adc90441e0f587503b46245a8ebdd885a0f5977",
+      "size": 20561,
+      "retrieved": "2027-01-01T05:57:50.111Z"
+    },
+    "47": {
+      "sha256": "fd26d70c4b94097a430b1bdf3c3c44f3d7e53fe76f3eed23843e19e336678fed",
+      "size": 26537,
+      "retrieved": "2027-01-01T05:57:51.152Z"
+    },
+    "48": {
+      "sha256": "efcd876bf8d3a5971cacc4757b415530f42d906fe329ddb130b73d2841eb48f7",
+      "size": 11069,
+      "retrieved": "2027-01-01T05:57:51.921Z"
+    },
+    "49": {
+      "sha256": "32e77980ca0eda6570e2a2541b87df29d6cb2c720555146f5fe330bc10ee59c5",
+      "size": 4932,
+      "retrieved": "2027-01-01T05:57:52.329Z"
+    },
+    "50": {
+      "sha256": "d529daa3d7e2b82dab7061d22444f8d179a8d1adb8f8a91d0c1919d24f60af5a",
+      "size": 64923,
+      "retrieved": "2027-01-01T05:58:50.871Z",
+      "url": "https://github.com/RamazanKara/Rubylight/commit/1f5536d83eaa9352b2b1a82fd5a0a41a68557874",
+      "commit": "1f5536d83eaa9352b2b1a82fd5a0a41a68557874",
+      "blob": null,
+      "title": "feat(hdr): HDR10+ and HDR Vivid metadata writers and splice"
+    },
+    "51": {
+      "sha256": "03f99995cdb1c744a98ac352cc5eb5fe2c8e4c8e461a3b498da7535edbae121f",
+      "size": 8609,
+      "retrieved": "2027-01-01T05:58:50.830Z"
+    },
+    "52": {
+      "sha256": "239e74f53d07bcb0b705244ea24024ec39f2e5426232bb86c4bbbd6c75dd1158",
+      "size": 27404,
+      "retrieved": "2027-01-01T05:58:50.996Z",
+      "url": "https://github.com/RamazanKara/Rubylight/blob/f9ad7cdc994561a3c267de1cd0a235ea8e7646d1/rust/windows/graphics/src/amf/dynamic.rs",
+      "commit": "f9ad7cdc994561a3c267de1cd0a235ea8e7646d1",
+      "blob": "c95515e700cfafee40be429b6dc3c94fba4d5cda"
+    },
+    "53": {
+      "sha256": "38b78cf639ca26935e128f039166fff8aa242c08b09243195d64aef4efe9dd91",
+      "size": 4546,
+      "retrieved": "2027-01-01T05:58:52.101Z",
+      "url": "https://github.com/qiin2333/zako-vdd/blob/863b182c7118a1f62060af92facc65d5ea1090bf/Common/Include/vdd_control_ioctl.h",
+      "commit": "863b182c7118a1f62060af92facc65d5ea1090bf",
+      "blob": "65d951409c234b58a061ade152641b33b7f7737d"
+    },
+    "54": {
+      "sha256": "b986e34b06a4d0704be8ff99de2c979ce015fd47e51df2a1ec320b3a34d4abd3",
+      "size": 5318,
+      "retrieved": "2027-01-01T05:58:52.167Z",
+      "url": "https://github.com/AlkaidLab/foundation-sunshine/blob/cb00cd6d3357ce795830c995e097643ded60ee39/src/ds5/button_map.h",
+      "commit": "cb00cd6d3357ce795830c995e097643ded60ee39",
+      "blob": "a3531aa37a271d3af7f30ff6b9109f52bd3cfb56"
+    },
+    "55": {
+      "sha256": "b986e34b06a4d0704be8ff99de2c979ce015fd47e51df2a1ec320b3a34d4abd3",
+      "size": 5318,
+      "retrieved": "2027-01-01T05:58:52.204Z",
+      "url": "https://github.com/ATIpiu/PiuLink-Community/blob/cc5e50b7a5ff1a07e8312019c15011708acabc0b/engines/rust/host/native/usb-devices/foundation/src/ds5/button_map.h",
+      "commit": "cc5e50b7a5ff1a07e8312019c15011708acabc0b",
+      "blob": "a3531aa37a271d3af7f30ff6b9109f52bd3cfb56"
+    },
+    "56": {
+      "sha256": "dc8cc522513412e297046613221492d0942a0f2573b31b114714f1860af32666",
+      "size": 49157,
+      "retrieved": "2027-01-01T05:58:53.593Z",
+      "url": "https://github.com/AlkaidLab/foundation-sunshine/blob/cb00cd6d3357ce795830c995e097643ded60ee39/src/remote_usb/loopback_usbip_bridge.cpp",
+      "commit": "cb00cd6d3357ce795830c995e097643ded60ee39",
+      "blob": "55586de0f2ad370d54a097cd287266f03d57360a"
+    },
+    "57": {
+      "sha256": "8c1f08c300addbc77d904509d77755f4370cacf25981243d8965e1433711d729",
+      "size": 47246,
+      "retrieved": "2027-01-01T05:58:53.911Z",
+      "url": "https://github.com/ATIpiu/PiuLink-Community/blob/cc5e50b7a5ff1a07e8312019c15011708acabc0b/engines/rust/host/native/usb-devices/foundation/src/remote_usb/loopback_usbip_bridge.cpp",
+      "commit": "cc5e50b7a5ff1a07e8312019c15011708acabc0b",
+      "blob": "b6ac35129e85853bc0034e8256f2a3c8b135dfa1"
+    },
+    "58": {
+      "sha256": "00e546f2ff38ad4e2e392a74513ca2cd45807fdee2ff5b44b6a0d9d2fe345638",
+      "size": 23712,
+      "retrieved": "2027-01-01T05:58:53.852Z",
+      "url": "https://github.com/AlkaidLab/foundation-sunshine/blob/cb00cd6d3357ce795830c995e097643ded60ee39/src/virtual_usb/uac1_microphone.cpp",
+      "commit": "cb00cd6d3357ce795830c995e097643ded60ee39",
+      "blob": "d627d51d8870147fc02b41275833695314ca8d71"
+    },
+    "59": {
+      "sha256": "00e546f2ff38ad4e2e392a74513ca2cd45807fdee2ff5b44b6a0d9d2fe345638",
+      "size": 23712,
+      "retrieved": "2027-01-01T05:58:55.248Z",
+      "url": "https://github.com/ATIpiu/PiuLink-Community/blob/cc5e50b7a5ff1a07e8312019c15011708acabc0b/engines/rust/host/native/usb-devices/foundation/src/virtual_usb/uac1_microphone.cpp",
+      "commit": "cc5e50b7a5ff1a07e8312019c15011708acabc0b",
+      "blob": "d627d51d8870147fc02b41275833695314ca8d71"
+    },
+    "60": {
+      "sha256": "c01ccbd9added2d33d35b62ac0d07d88247bbbd8e46f2711195a4304a55461c2",
+      "size": 19963,
+      "retrieved": "2027-01-01T05:58:55.720Z",
+      "url": "https://github.com/AlkaidLab/foundation-sunshine/blob/cb00cd6d3357ce795830c995e097643ded60ee39/src/platform/windows/audio_default_guard.cpp",
+      "commit": "cb00cd6d3357ce795830c995e097643ded60ee39",
+      "blob": "fe068dd31fc142e0a3cc44cd2113bbf9114b7b12"
+    },
+    "61": {
+      "sha256": "c01ccbd9added2d33d35b62ac0d07d88247bbbd8e46f2711195a4304a55461c2",
+      "size": 19963,
+      "retrieved": "2027-01-01T05:58:55.603Z",
+      "url": "https://github.com/ATIpiu/PiuLink-Community/blob/cc5e50b7a5ff1a07e8312019c15011708acabc0b/engines/rust/host/native/usb-devices/foundation/src/platform/windows/audio_default_guard.cpp",
+      "commit": "cc5e50b7a5ff1a07e8312019c15011708acabc0b",
+      "blob": "fe068dd31fc142e0a3cc44cd2113bbf9114b7b12"
+    },
+    "62": {
+      "sha256": "2472b2cc1db10718e6132e2225b07a20e87ff8895ef4a59a5a75fde2779be4d4",
+      "size": 12701,
+      "retrieved": "2027-01-01T05:58:56.622Z"
+    },
+    "63": {
+      "sha256": "2472b2cc1db10718e6132e2225b07a20e87ff8895ef4a59a5a75fde2779be4d4",
+      "size": 12701,
+      "retrieved": "2027-01-01T05:58:57.154Z"
+    }
+  },
+  "cases": [
+    {
+      "id": "A20270101-R01",
+      "project": "Rubylight",
+      "topic": [
+        "色彩处理",
+        "Color processing"
+      ],
+      "finding": [
+        "部分移植 HDR10+、HDR Vivid 元数据处理代码，参考 HLG 编码曲线，并移植 HDR 转 SDR 的色彩转换。",
+        "Ports parts of HDR10+ and HDR Vivid metadata handling and the HDR-to-SDR conversion. The HLG curve follows Foundation Sunshine."
+      ],
+      "links": [
+        {
+          "label": [
+            "移植提交",
+            "Commit"
+          ],
+          "ref": 50,
+          "lines": ""
+        },
+        {
+          "label": [
+            "源码注释",
+            "Source"
+          ],
+          "ref": 2,
+          "lines": "#L1-L12",
+          "linesSha256": "d4b6b4f0f5d227dc98f2bb9504b47aa1c4da44a44430dfa7a13776caadbc2800"
+        },
+        {
+          "label": [
+            "色彩转换",
+            "Conversion"
+          ],
+          "ref": 1,
+          "lines": "#L505-L530",
+          "linesSha256": "21fcaa8347f52338136ecd284e334ac95aa5142cef10fa21833ba25c89e4444f"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-R02",
+      "project": "Rubylight",
+      "topic": [
+        "场景检测",
+        "Scene detection"
+      ],
+      "finding": [
+        "沿用亮度变化阈值，并增加了过滤误判的条件。",
+        "Uses the original brightness thresholds with an extra check to avoid false cuts."
+      ],
+      "links": [
+        {
+          "label": [
+            "原始实现",
+            "Original"
+          ],
+          "ref": 37,
+          "lines": "#L447-L478",
+          "linesSha256": "837ab8a80607714c0a4e6b0e61575466149349a2c708575698af83a1ea9be9c5"
+        },
+        {
+          "label": [
+            "项目实现",
+            "Port"
+          ],
+          "ref": 2,
+          "lines": "#L809-L825",
+          "linesSha256": "65111be8e57a6d443d60027643b30e7e52a1465b1a415259b03eca7c83a2c79f"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-R03",
+      "project": "Rubylight",
+      "topic": [
+        "杜比视界",
+        "Dolby Vision"
+      ],
+      "finding": [
+        "用上述画面分析生成 L1 元数据，切场时刷新。RPU 格式参考 dovi_tool。",
+        "Uses the analysis for L1 metadata and scene refreshes. The RPU format follows dovi_tool."
+      ],
+      "links": [
+        {
+          "label": [
+            "分析调用",
+            "Analysis"
+          ],
+          "ref": 52,
+          "lines": "#L562-L569",
+          "linesSha256": "e9b4a58f30714cee61ac7772b5e0f0e37776da0142396879dd61593501451ebc"
+        },
+        {
+          "label": [
+            "L1 生成",
+            "L1 data"
+          ],
+          "ref": 3,
+          "lines": "#L621-L627",
+          "linesSha256": "b7efc483fb41c26e24f9884712e44ac52ef1d9e45f0e53ff2f2a7520510dd8d1"
+        },
+        {
+          "label": [
+            "格式来源",
+            "Format"
+          ],
+          "ref": 3,
+          "lines": "#L19-L27",
+          "linesSha256": "b86361e5834edb909bb87e1a427577a5201b6ac571928b82b1d6010f272208a0"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-R04",
+      "project": "Rubylight",
+      "topic": [
+        "图像增强",
+        "Image enhancement"
+      ],
+      "finding": [
+        "按应用启用画质增强、RTX HDR 处理顺序和 RTX Video 缩放方案均参考了社区实现。",
+        "Per-app enhancements, RTX HDR processing order and RTX Video scaling follow Foundation Sunshine."
+      ],
+      "links": [
+        {
+          "label": [
+            "项目说明",
+            "Credits"
+          ],
+          "ref": 1,
+          "lines": "#L592-L609",
+          "linesSha256": "96ee4ed0a10405ea872be328e3dcac7953a32e9b408264e61632e18a55fc0e07"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-R05",
+      "project": "Rubylight",
+      "topic": [
+        "硬件编码",
+        "Hardware encoding"
+      ],
+      "finding": [
+        "参考 AMD 低延迟与队列设置，以及 NVENC 的帧预算、码率控制和高刷新率模式。",
+        "Follows AMD latency and queue settings, plus NVENC frame budgeting, rate control and high refresh mode."
+      ],
+      "links": [
+        {
+          "label": [
+            "AMD",
+            "AMD"
+          ],
+          "ref": 1,
+          "lines": "#L493-L499",
+          "linesSha256": "455af6ada45a1c79e39ed2371839e8f27ff6886a6485df92a136e05ff08df6e1"
+        },
+        {
+          "label": [
+            "NVENC",
+            "NVENC"
+          ],
+          "ref": 1,
+          "lines": "#L532-L546",
+          "linesSha256": "3081814bfd9cda14ee42caa1458e3cd56a6f4d4f22b54e7b29e5dc77bcac584a"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-R06",
+      "project": "Rubylight",
+      "topic": [
+        "视频纠错",
+        "Video recovery"
+      ],
+      "finding": [
+        "移植了基于丢包反馈的统计纠错算法，参考了编码与纠错的码率分配方法。",
+        "Ports statistical FEC based on loss reports and follows the encoder and recovery bitrate split."
+      ],
+      "links": [
+        {
+          "label": [
+            "技术致谢",
+            "Credits"
+          ],
+          "ref": 1,
+          "lines": "#L493-L503",
+          "linesSha256": "ddefa6ebdf72bcc636aa2d38ec32f4f996b342ee01869cf0225374aa133cbeeb"
+        },
+        {
+          "label": [
+            "原始实现",
+            "Original"
+          ],
+          "ref": 40,
+          "lines": ""
+        }
+      ]
+    },
+    {
+      "id": "A20270101-R07",
+      "project": "Rubylight",
+      "topic": [
+        "输入与同步",
+        "Input and sync"
+      ],
+      "finding": [
+        "沿用触控板数据包格式，参考虚拟鼠标模式，以及社区服务端和客户端的图片、文件剪贴板同步方案。",
+        "Uses the touchpad packet format and follows virtual mouse modes and image and file clipboard sync across host and client."
+      ],
+      "links": [
+        {
+          "label": [
+            "虚拟输入",
+            "Input"
+          ],
+          "ref": 1,
+          "lines": "#L570-L578",
+          "linesSha256": "13ed796c2b18acf119c86d422c1a7a532e59ab71cb2848204b34cd590e2ab000"
+        },
+        {
+          "label": [
+            "剪贴板",
+            "Clipboard"
+          ],
+          "ref": 1,
+          "lines": "#L579-L590",
+          "linesSha256": "4158ae4de9662d596b39db726607a04d80ee74060d308d054b5c009080b7714e"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-R08",
+      "project": "Rubylight",
+      "topic": [
+        "主机管理",
+        "Host management"
+      ],
+      "finding": [
+        "应用菜单命令和设置备份参考了社区方案。隐私遮罩与 USB/IP 一键修复受其启发，由 Rubylight 独立实现。",
+        "App commands and settings backup follow Foundation Sunshine. Rubylight independently implemented the privacy curtain and USB/IP repair tool based on those ideas."
+      ],
+      "links": [
+        {
+          "label": [
+            "项目说明",
+            "Credits"
+          ],
+          "ref": 1,
+          "lines": "#L548-L563",
+          "linesSha256": "9e07f1e0970d030aa9d8677ab18fe319eee0480681d146b59a73fd7978104cce"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-N01",
+      "project": "Nightjar",
+      "topic": [
+        "交互设计",
+        "Interface design"
+      ],
+      "finding": [
+        "长按 Start 呼出快捷轮盘、拖动自定义性能面板、校准摇杆等交互参考了 Moonlight V+。",
+        "The long-press Start wheel, draggable performance overlay and stick calibration draw on Moonlight V+."
+      ],
+      "links": [
+        {
+          "label": [
+            "设计来源",
+            "Design"
+          ],
+          "ref": 1,
+          "lines": "#L1216-L1226",
+          "linesSha256": "176d363dc813fbd480f14e359e598957716e28dc992dcddfde35da30c33a7787"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-N02",
+      "project": "Nightjar",
+      "topic": [
+        "输入与手柄",
+        "Input and controllers"
+      ],
+      "finding": [
+        "参考软键盘弹出和画面避让逻辑，移植了随手柄型号切换按键图标的功能。",
+        "Follows soft keyboard activation and viewport movement, and ports controller-specific button prompts."
+      ],
+      "links": [
+        {
+          "label": [
+            "键盘",
+            "Keyboard"
+          ],
+          "ref": 1,
+          "lines": "#L917-L933",
+          "linesSha256": "b6b611238b69d754b605249c162022df7742ef04ad3879885314de44b3ac1ab8"
+        },
+        {
+          "label": [
+            "按键图标",
+            "Prompts"
+          ],
+          "ref": 1,
+          "lines": "#L1253-L1259",
+          "linesSha256": "f3477b0f4a04942afb69e01a31a80e14b70ab37d3547e42eac5757b2925bb55d"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-N03",
+      "project": "Nightjar",
+      "topic": [
+        "视频解码",
+        "Video decoding"
+      ],
+      "finding": [
+        "参考多款 Android 芯片的低延迟解码策略，移植了画面抖动监测、码率滑块和 HDR 亮度处理。",
+        "Follows chipset-specific Android decoder settings and ports jitter monitoring, the bitrate slider and HDR brightness handling."
+      ],
+      "links": [
+        {
+          "label": [
+            "项目说明",
+            "Credits"
+          ],
+          "ref": 1,
+          "lines": "#L1216-L1233",
+          "linesSha256": "2537f310a5b204f4b2148f1bed75242edd343927ac7a135dfebd63b48555ef84"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-N04",
+      "project": "Nightjar",
+      "topic": [
+        "桌面画质",
+        "Desktop graphics"
+      ],
+      "finding": [
+        "Windows 端的 RTX Video HDR、AMF 高清缩放和解码纹理显示参考了 Moonlight V+ PC。",
+        "Windows RTX Video HDR, AMF HQ scaling and display of decoded textures follow Moonlight V+ PC."
+      ],
+      "links": [
+        {
+          "label": [
+            "项目说明",
+            "Credits"
+          ],
+          "ref": 1,
+          "lines": "#L1244-L1252",
+          "linesSha256": "87a013198beec2bb659e7cd457714e581919254c1fb73358f1a9374456c105fd"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-N05",
+      "project": "Nightjar",
+      "topic": [
+        "自适应码率",
+        "Adaptive bitrate"
+      ],
+      "finding": [
+        "Android 和桌面端适配了 Foundation Sunshine 的带宽测试与自适应码率。",
+        "Android and desktop support Foundation Sunshine bandwidth tests and adaptive bitrate."
+      ],
+      "links": [
+        {
+          "label": [
+            "Android",
+            "Android"
+          ],
+          "ref": 4,
+          "lines": ""
+        },
+        {
+          "label": [
+            "桌面端",
+            "Desktop"
+          ],
+          "ref": 43,
+          "lines": ""
+        }
+      ]
+    },
+    {
+      "id": "A20270101-N06",
+      "project": "Nightjar",
+      "topic": [
+        "剪贴板",
+        "Clipboard"
+      ],
+      "finding": [
+        "采用 Foundation Sunshine 与 Moonlight V+ 的剪贴板消息格式。",
+        "Uses the Foundation Sunshine and Moonlight V+ clipboard message format."
+      ],
+      "links": [
+        {
+          "label": [
+            "协议注释",
+            "Protocol"
+          ],
+          "ref": 5,
+          "lines": "#L1-L12",
+          "linesSha256": "6ceead5f1f0b847cad01c2f497a58aedcdadeb687c510a9c12bbb1e361329529"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-N07",
+      "project": "Nightjar",
+      "topic": [
+        "USB 转发",
+        "USB forwarding"
+      ],
+      "finding": [
+        "从 Moonlight V+ PC 移植了 Linux USB 转发功能。",
+        "Ports Linux USB forwarding from Moonlight V+ PC."
+      ],
+      "links": [
+        {
+          "label": [
+            "移植说明",
+            "Source"
+          ],
+          "ref": 6,
+          "lines": "#L15-L23",
+          "linesSha256": "52bb8b58e2d2c20ed5766ca4fda7bc2ac7bff91e7984b1f5152509a902ad8a89"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-N08",
+      "project": "Nightjar",
+      "topic": [
+        "音频直通",
+        "Audio passthrough"
+      ],
+      "finding": [
+        "Android 数字音频直通改编自 Moonlight V+，macOS 端的 7.1.4 空间音频参考了 Moonlight V+ PC。",
+        "Adapts digital audio passthrough on Android and follows Moonlight V+ PC for 7.1.4 spatial audio on macOS."
+      ],
+      "links": [
+        {
+          "label": [
+            "代码来源",
+            "Source"
+          ],
+          "ref": 7,
+          "lines": "#L1-L12",
+          "linesSha256": "24f82429f0445a7dcf5c55e8cf84a692d3312b78b7abb91c1f166756659be8a2"
+        },
+        {
+          "label": [
+            "空间音频",
+            "Spatial audio"
+          ],
+          "ref": 1,
+          "lines": "#L1-L6",
+          "linesSha256": "b1a1788330e6a4022cce7a9614205ad460f922a598d6c16c1e9dd0729a523cdb"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-N09",
+      "project": "Nightjar",
+      "topic": [
+        "日常使用",
+        "Everyday tools"
+      ],
+      "finding": [
+        "参考或改编了加密备份、桌面小组件和主机控制台入口，并移植了桌面端更新检查。",
+        "Adapts ideas for encrypted backups, home screen widgets and the host console, and ports desktop update checks."
+      ],
+      "links": [
+        {
+          "label": [
+            "移动端",
+            "Mobile"
+          ],
+          "ref": 1,
+          "lines": "#L923-L933",
+          "linesSha256": "27a8ffae35f900e4afb6670063f6578bcf10955b175b884beb1ee273361622a4"
+        },
+        {
+          "label": [
+            "桌面端",
+            "Desktop"
+          ],
+          "ref": 1,
+          "lines": "#L1260-L1265",
+          "linesSha256": "c386253d1e05e36561830584e1b034cb48f6c89d0c3c10cac81b9da03b1d1911"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-P01",
+      "project": "PiuLink",
+      "topic": [
+        "USB/IP",
+        "USB/IP"
+      ],
+      "finding": [
+        "Windows USB 组件包含 Foundation Sunshine 源码，PiuLink 调整了设备连接方式。",
+        "The Windows USB component includes Foundation Sunshine code with changes to device connections."
+      ],
+      "links": [
+        {
+          "label": [
+            "组件说明",
+            "Credits"
+          ],
+          "ref": 8,
+          "lines": "#L3-L7",
+          "linesSha256": "6358da23e99d636c0bc32f52938895e8a4d11e2663b8d32551f3a95cb3cdab2e"
+        },
+        {
+          "label": [
+            "原始实现",
+            "Original"
+          ],
+          "ref": 56,
+          "lines": ""
+        },
+        {
+          "label": [
+            "项目实现",
+            "Adaptation"
+          ],
+          "ref": 57,
+          "lines": ""
+        }
+      ]
+    },
+    {
+      "id": "A20270101-P02",
+      "project": "PiuLink",
+      "topic": [
+        "手柄映射",
+        "Gamepad input"
+      ],
+      "finding": [
+        "DualSense 按键映射文件与上游逐字节一致。",
+        "The DualSense button mapping file matches upstream byte for byte."
+      ],
+      "links": [
+        {
+          "label": [
+            "上游文件",
+            "Upstream"
+          ],
+          "ref": 54,
+          "lines": ""
+        },
+        {
+          "label": [
+            "项目文件",
+            "PiuLink"
+          ],
+          "ref": 55,
+          "lines": ""
+        }
+      ]
+    },
+    {
+      "id": "A20270101-P03",
+      "project": "PiuLink",
+      "topic": [
+        "麦克风",
+        "Microphone"
+      ],
+      "finding": [
+        "USB 麦克风实现文件与上游逐字节一致。",
+        "The USB microphone implementation file matches upstream byte for byte."
+      ],
+      "links": [
+        {
+          "label": [
+            "上游文件",
+            "Upstream"
+          ],
+          "ref": 58,
+          "lines": ""
+        },
+        {
+          "label": [
+            "项目文件",
+            "PiuLink"
+          ],
+          "ref": 59,
+          "lines": ""
+        }
+      ]
+    },
+    {
+      "id": "A20270101-P04",
+      "project": "PiuLink",
+      "topic": [
+        "音频设备",
+        "Audio devices"
+      ],
+      "finding": [
+        "Windows 默认音频设备保护代码文件与上游逐字节一致。",
+        "The Windows audio default guard file matches upstream byte for byte."
+      ],
+      "links": [
+        {
+          "label": [
+            "上游文件",
+            "Upstream"
+          ],
+          "ref": 60,
+          "lines": ""
+        },
+        {
+          "label": [
+            "项目文件",
+            "PiuLink"
+          ],
+          "ref": 61,
+          "lines": ""
+        }
+      ]
+    },
+    {
+      "id": "A20270101-G01",
+      "project": "Guesthouse",
+      "topic": [
+        "虚拟显示",
+        "Virtual display"
+      ],
+      "finding": [
+        "Windows 虚拟显示驱动基于 ZakoVDD 开发，随安装包分发。",
+        "The Windows installer bundles a display driver derived from ZakoVDD."
+      ],
+      "links": [
+        {
+          "label": [
+            "驱动说明",
+            "Credits"
+          ],
+          "ref": 13,
+          "lines": "#L7",
+          "linesSha256": "b7d5ef352b90b5249d361380fab6e3d9eb93e4b03ae5dfac732ed64516cea591"
+        }
+      ]
+    },
+    {
+      "id": "A20270101-G02",
+      "project": "Guesthouse",
+      "topic": [
+        "驱动接口",
+        "Driver interface"
+      ],
+      "finding": [
+        "驱动控制接口头文件与 ZakoVDD 对应版本逐字节一致。",
+        "The driver control header matches the linked ZakoVDD revision byte for byte."
+      ],
+      "links": [
+        {
+          "label": [
+            "上游文件",
+            "Upstream"
+          ],
+          "ref": 53,
+          "lines": ""
+        },
+        {
+          "label": [
+            "项目文件",
+            "Guesthouse"
+          ],
+          "ref": 14,
+          "lines": ""
+        }
+      ]
+    }
+  ]
+}

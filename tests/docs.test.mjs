@@ -396,3 +396,36 @@ test('both feature explorers and the manual share the complete feature index', a
     }
   }
 })
+
+test('published evidence stays pinned to the reviewed archive and bilingual snapshots', async () => {
+  const dir = 'evidence/2027-01-01'
+  const raw = await readFile(resolve(rootDir, 'public', dir, 'manifest.json'))
+  assert.equal(createHash('sha256').update(raw).digest('hex'), 'b5749ba887017cd001f8e409c04d40f8c18b1ef18ce2d0402b7be2a3ea5384cf')
+  assert.deepEqual(await readFile(resolve(rootDir, 'dist', dir, 'manifest.json')), raw)
+  const batch = JSON.parse(raw)
+  assert.equal(Object.keys(batch.sources).length, 63)
+  assert.equal(batch.cases.length, 23)
+  assert.equal(new Set(batch.cases.map(item => item.id)).size, batch.cases.length)
+  for (const [lang, prefix, index] of [['zh', '', 0], ['en', 'en/', 1]]) {
+    const home = await readFile(resolve(rootDir, 'dist', prefix, 'index.html'), 'utf8')
+    for (const project of projects) for (const row of project.rows) {
+      const item = batch.cases.find(item => item.id === row.archiveId)
+      assert.equal(item.project, project.name)
+      assert.deepEqual(item.topic, row.topic)
+      const path = dir + '/' + lang + '/' + item.id + '/'
+      assert.ok(home.includes('href="/' + path + '"'))
+      const html = await readFile(resolve(rootDir, 'dist', path, 'index.html'), 'utf8')
+      assert.ok(html.includes(item.finding[index]))
+      assert.ok(html.includes(batch.archiveSha256))
+      assert.ok(html.includes('href="../../manifest.json"'))
+      assert.equal(item.links.length, row.links.length)
+      for (const [i, link] of item.links.entries()) {
+        const source = batch.sources[link.ref]
+        assert.equal(source.url + link.lines, references[row.links[i].ref] + row.links[i].lines)
+        assert.ok(html.includes(source.url + link.lines))
+        assert.ok(html.includes(source.sha256))
+        if (link.lines) assert.ok(html.includes(link.linesSha256))
+      }
+    }
+  }
+})
