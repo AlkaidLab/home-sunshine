@@ -22,15 +22,15 @@ function steer(direction) {
     <div class="wrap">
       <div class="product">Foundation Sunshine <span>×</span> Moonlight V+</div>
       <h1>
-        {{ en ? 'Your PC games,' : '电脑游戏，' }}<span>{{ en ? ' on any screen.' : '换个屏幕玩。' }}</span>
+        {{ en ? 'Your PC games,' : '电脑游戏，' }}<span>{{ en ? ' on more screens.' : '换个屏幕玩。' }}</span>
       </h1>
       <p class="lead">
-        {{ en ? 'Your game runs on your PC.' : '游戏在电脑上跑。' }}
-        <span>{{ en ? 'Take it to the couch.' : '拿起平板，去沙发上接着玩。' }}</span>
+        {{ en ? 'Your Windows PC runs the game.' : '游戏在 Windows 电脑上运行。' }}
+        <span>{{ en ? 'Play on your phone, tablet, or TV.' : '用手机、平板或电视就能玩。' }}</span>
       </p>
       <div class="links">
-        <a class="action" href="#stream-guide">{{ en ? 'Download & install' : '下载与安装' }}</a>
-        <a href="#features">{{ en ? 'Explore features' : '看看怎么玩' }} <span aria-hidden="true">›</span></a>
+        <a class="action" href="#stream-guide">{{ en ? 'Get started' : '开始使用' }}</a>
+        <a href="#features">{{ en ? 'Explore features' : '查看功能' }} <span aria-hidden="true">›</span></a>
       </div>
       <div class="stage">
         <div
@@ -96,14 +96,14 @@ function steer(direction) {
       </div>
       <p class="hint">
         {{
-          en ? 'Try the arrows to change lanes. Switch screens to keep driving.' : '点按箭头变道，再换块屏幕试试。'
+          en ? 'Use the arrows to change lanes. Try switching screens as you drive.' : '点按箭头变道，再换个屏幕接着开。'
         }}
       </p>
       <p class="requirements">
         {{
           en
-            ? 'Keep your Windows PC on. Pair both devices on the same local network first.'
-            : '串流时请让 Windows 电脑保持开机，首次配对需连接同一局域网。'
+            ? 'Pair your devices on the same local network. Keep your PC on while you play.'
+            : '首次配对时，两台设备需连接同一局域网。串流时，电脑需保持开机。'
         }}
       </p>
     </div>

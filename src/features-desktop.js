@@ -8,7 +8,7 @@ export const desktopFeatures = (feature, pc) => [
     'Enhanced 全屏控制中心',
     'Enhanced fullscreen controls',
     '在 macOS Enhanced 全屏串流中调出控制中心，也可释放鼠标回到本机。',
-    'Open the control center in fullscreen or release the pointer to use your Mac.',
+    'Open the control center in full screen or release the pointer to return to your Mac.',
   ),
   feature(
     'mac-keymap',
@@ -62,8 +62,8 @@ export const desktopFeatures = (feature, pc) => [
     'clients/controllers#pad-disconnect',
     '手柄断开串流组合键',
     'Gamepad disconnect shortcut',
-    '在 PC V+ 选择与游戏操作不冲突的组合键，无需键盘即可断开串流。',
-    'Choose a PC V+ disconnect combo that avoids conflicts with in-game controls.',
+    '在 PC V+ 里选一组游戏用不到的手柄按键，就能直接用手柄断开串流。',
+    'In PC V+, choose a controller button combination that ends the stream without interfering with your game.',
   ),
   feature(
     'pad-layout',

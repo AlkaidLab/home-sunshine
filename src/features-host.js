@@ -50,8 +50,8 @@ export const hostFeatures = (feature) => [
   feature(
     'keepGame', 4, 0, 'Host', 'server/apps#keep-game',
     '断开后保留游戏', 'Keep games running',
-    '启用自动结束串流，关闭同时结束应用。换设备连接同一应用，接着玩。',
-    'Enable automatic stream termination but keep the app running. Resume it from another device.',
+    '打开「自动结束串流」，让「断开后同时结束应用」保持关闭。换台设备连接同一款游戏，就能接着玩。',
+    'Set Sunshine to end the stream automatically and leave the game running. Reconnect to the same game from another device to keep playing.',
   ),
   feature(
     'menuCommands', 7, 0, 'Android', 'server/automation#super-commands',
