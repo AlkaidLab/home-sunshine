@@ -69,7 +69,7 @@ export const translations = {
         android: { label: 'Android', name: 'Android 客户端', detail: 'Moonlight V+ · 手机 · 平板' },
         windows: { label: 'Windows', name: 'Windows 客户端', detail: 'Moonlight V+ for PC · 电脑' },
         harmony: { label: '鸿蒙 NEXT', name: '鸿蒙客户端', detail: '月光薇薇 · 应用市场下载' },
-        ios: { label: 'iPhone / iPad', name: '基地版 iOS 客户端', detail: '适用于 iPhone 与 iPad' },
+        ios: { label: 'iPhone / iPad', name: '基地串流社区 iOS 客户端', detail: '适用于 iPhone 与 iPad' },
         macos: { label: 'macOS', name: 'macOS 客户端', detail: 'Moonlight V+ for PC', alternateName: 'macOS 增强客户端', alternateDetail: 'Moonlight macOS Enhanced · 基地成员维护' },
         linux: { label: 'Linux', name: 'Linux 客户端', detail: 'Moonlight V+ for PC · 桌面端' },
         steam: { label: 'Steam Link', name: 'Steam Link 客户端', detail: 'Moonlight V+ for PC · Steam Link 设备' },

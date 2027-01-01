@@ -427,7 +427,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
           </div>
-          <small v-if="partner">{{ en?'AlkaidLab’s own iOS and tvOS clients are not yet released.':'基地版 iOS 和 Apple TV 客户端尚未发布。' }}</small>
+          <small v-if="partner">{{ en?'AlkaidLab’s own iOS and tvOS clients are not yet released.':'基地串流社区自研的 iOS 和 Apple TV 客户端尚未发布。' }}</small>
           <div v-for="option in clientOtherOptions" :key="option.id" :id="option.id" class="guide-alternate-result">
             <div>
               <strong>Moonlight macOS Enhanced</strong>

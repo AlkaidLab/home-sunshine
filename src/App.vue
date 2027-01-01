@@ -6,6 +6,7 @@ import sponsorsData from './sponsors.json'
 import { DEFAULT_EGG_CLICKS, getEggEntry, getRandomEggEntry } from './eggs/index.js'
 import PlayIntro from './components/PlayIntro.vue'
 import Scenarios from './components/Scenarios.vue'
+import TechnologyAdoption from './components/TechnologyAdoption.vue'
 import Company from './components/Company.vue'
 import FeatureExplorer from './components/FeatureExplorer.vue'
 import { pages, productInfo, pageMeta, pagePath } from './pages.js'
@@ -494,6 +495,16 @@ const closeEggRoom = () => {
         </div>
       </div>
     </section>
+    <section id="adoption" class="section" aria-labelledby="adoption-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="adoption-title" class="section-title">{{ en ? 'Open-source projects using our technology' : '使用我们技术的开源项目' }}</h2>
+          <p class="section-subtitle">{{ en ? 'We’re glad to see other open-source projects build on the work of the Foundation Streaming Community. We’re still refining the details to make streaming better for everyone.' : '很高兴看到基地串流社区的功能与方案被更多开源项目采用。我们也在继续打磨每一处细节，让串流体验越来越好。' }}</p>
+          <div class="section-line"></div>
+        </div>
+        <TechnologyAdoption :en="en" />
+      </div>
+    </section>
     </template>
     <section v-else class="wrap page-top">
       <h1>{{ pages[page][en?1:0] }}</h1>
@@ -815,6 +826,7 @@ const closeEggRoom = () => {
           <div class="footer-section">
             <h4>{{ t.footer.links }}</h4>
             <ul>
+              <li><a :href="home+'#adoption'">{{ en ? 'Open-source projects using our technology' : '使用我们技术的开源项目' }}</a></li>
               <li>
                 <a :href="GITHUB_REPO_URL" target="_blank" rel="noopener noreferrer">GitHub</a>
               </li>

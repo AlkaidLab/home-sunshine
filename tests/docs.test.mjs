@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url'
 import { runInNewContext } from 'node:vm'
 import test from 'node:test'
 import config from '../docs/.vitepress/config.js'
+import { projects, references } from '../src/adoption.js'
 import { SITE_URL } from '../src/site-meta.js'
 import { docsUrl, englishDocsPaths, localizedDocPath } from '../src/docs-links.js'
 import { tokenizeSearch } from '../docs/.vitepress/search.js'
@@ -321,6 +322,31 @@ test('building docs preserves both prerendered homepages', async () => {
     assert.ok(html.includes(`href="${docsUrl(lang, '/getting-started/')}"`), page)
     assert.ok(html.includes('href="/docs/getting-started/features.html"'), page)
     assert.ok(!html.includes('docs.qq.com'), page)
+  }
+})
+
+test('both homepages keep project details collapsed and link to pinned sources', async () => {
+  for (const [lang, page] of ['index.html', 'en/index.html'].entries()) {
+    const html = await readFile(resolve(rootDir, 'dist', page), 'utf8')
+    const section = html.match(/<section id="adoption"[\s\S]*?<\/section>/)?.[0]
+    assert.ok(section, page)
+    assert.doesNotMatch(section, /<details[^>]*\bopen\b/)
+    const summaries = [...section.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)]
+    assert.equal(summaries.length, projects.length)
+    for (const [i, project] of projects.entries()) {
+      assert.equal(summaries[i][1].replace(/<[^>]+>/g, '').trim(), project.name)
+      assert.ok(summaries[i][1].includes(project.logo))
+      await readFile(resolve(rootDir, 'dist', project.logo.slice(1)))
+      for (const row of project.rows) {
+        assert.ok(section.includes(row.topic[lang]))
+        assert.ok(row.links.length)
+        for (const link of row.links) {
+          const url = references[link.ref] + link.lines
+          assert.match(url, /^https:\/\/github\.com\/[^/]+\/[^/]+\/(?:blob|commit)\/[a-f0-9]{40}(?:\/|$)/)
+          assert.ok(section.includes(`href="${url}"`), url)
+        }
+      }
+    }
   }
 })
 
