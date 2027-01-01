@@ -9,6 +9,86 @@ export const projects = {
 
 // Stable GitHub identifiers double as fragment IDs. Release credits follow the changelog.
 const stories = {
+  'zako-vdd-6702db8c01e8': [
+    '加入虚拟屏控制命令', 'Display control commands',
+    '驱动在命名管道中接入 CREATEMONITOR 和 DESTROYMONITOR 命令。',
+    'The driver handles CREATEMONITOR and DESTROYMONITOR over a named pipe.',
+  ],
+  'zako-vdd-6': [
+    '增加 IOCTL 控制通道', 'An IOCTL control channel',
+    '驱动通过 WDF 设备接口接收控制请求，减少对常驻管道的依赖。',
+    'A WDF device interface accepts control requests without relying on a persistent pipe.',
+  ],
+  'zako-vdd-22': [
+    '移除旧管道服务', 'Retiring the pipe service',
+    '移除可能阻塞卸载的命名管道线程，控制工具改用 IOCTL。',
+    'The driver removes the pipe thread that could stall unloading. Control tools now use IOCTL.',
+  ],
+  'zako-vdd-4a2719d5c1ed': [
+    '解析每块屏幕的参数', 'Reading per-display settings',
+    '创建命令按屏幕标识读取最大亮度、最低亮度、最大帧平均亮度以及宽高。',
+    'The creation command reads minimum, peak and maximum frame-average luminance along with width and height for each display ID.',
+  ],
+  'zako-vdd-c027bd83a218': [
+    '保留刷新率的小数部分', 'Preserving fractional rates',
+    '驱动以浮点数读取全局刷新率，再将其转换为垂直同步频率的分子和分母。',
+    'The driver reads global rates as floating-point values and converts them to a numerator and denominator for vertical sync.',
+  ],
+  'zako-vdd-35ef4ff02f56': [
+    '按屏幕管理交换链和线程', 'Per-display swap chains and threads',
+    '驱动按索引保存各屏幕的句柄、处理线程和鼠标事件。',
+    'The driver stores monitor handles, worker threads and mouse events by display index.',
+  ],
+  'zako-vdd-26c891bb46e1': [
+    '补充 BT.2020 RGB 标志', 'Declaring BT.2020 RGB',
+    '在内置 EDID 的色彩信息中声明 BT.2020 RGB，改善部分游戏的 HDR10 识别。',
+    'The built-in EDID advertises BT.2020 RGB to improve HDR10 detection in some games.',
+  ],
+  'zako-vdd-7': [
+    '按系统版本选择 EDID', 'Choosing an EDID by OS version',
+    '自动模式按 Windows 版本选择传统的 EDID 1.3 或较新的 1.4 描述。',
+    'Automatic mode selects legacy EDID 1.3 or modern EDID 1.4 based on the Windows build.',
+  ],
+  'zako-vdd-baf48705d76e': [
+    '导出共享画面', 'Sharing captured frames',
+    '驱动为各虚拟屏导出共享纹理，并发布显示模式信息。',
+    'The driver exports a shared texture for each virtual display and publishes its display mode.',
+  ],
+  'zako-vdd-11': [
+    '优先提供最新帧', 'Prioritizing the latest frame',
+    '旧帧尚未读取且采集端未占用纹理时，驱动可以用新帧覆盖它。',
+    'A new frame can replace an unread frame when the capture client is not holding the texture.',
+  ],
+  'zako-vdd-224251b4818c': [
+    '轮换使用多块共享纹理', 'Rotating shared textures',
+    '驱动为每块屏幕提供多个纹理槽位，并标明最新画面所在的位置。',
+    'The driver rotates through multiple texture slots per display and publishes the index of the latest frame.',
+  ],
+  'zako-vdd-9': [
+    '通过共享内存导出光标', 'Sharing cursor data through memory',
+    '为每块虚拟屏分别导出 IddCx 硬件光标数据，并在更新时通知读取端。',
+    'Each display exports IddCx hardware cursor data through shared memory and signals updates to readers.',
+  ],
+  'zako-vdd-17': [
+    '验证显示状态后补充格式', 'Checking display state before advertising formats',
+    'Vulkan 兼容层读取探测结果，按需补充 HDR10 或 scRGB 表面格式和色彩空间。',
+    'The Vulkan layer uses probe results to fill in missing HDR10 or scRGB surface formats and color spaces.',
+  ],
+  'zako-vdd-45': [
+    '原地更新显示模式', 'Updating modes in place',
+    'SETMODES 满足条件时调用 IddCxMonitorUpdateModes2，接口不可用或更新失败时回退到重建。',
+    'Eligible SETMODES requests use IddCxMonitorUpdateModes2 and fall back to recreation if the call fails or is unavailable.',
+  ],
+  'zako-vdd-52': [
+    '修正 SDR 画面的 HDR 标记', 'Correcting HDR flags for SDR frames',
+    '针对自动色彩管理产生的线性 scRGB 画面，驱动调整了共享帧的 HDR 标记。',
+    'The driver adjusts the shared HDR flag for linear scRGB frames produced by automatic color management.',
+  ],
+  'zako-vdd-53': [
+    '同时检查显示信号', 'Checking the display signal too',
+    'HDR 桌面也能提供同样格式的画面。后续修正要求显示信号确认为 SDR 才应用上述处理。',
+    'HDR desktops can supply the same surface format. The follow-up applies the SDR rule only when the committed display signal confirms SDR.',
+  ],
   'foundation-sunshine-347': [
     '把实时码率调整扩展到 AMD', 'Live bitrate changes on AMD',
     '主机为 AMF 编码器增加串流中的码率调整。',
@@ -366,6 +446,56 @@ function milestone(id, ids, copy) {
 }
 
 export const milestones = [
+  milestone('virtual-control', ['zako-vdd-6702db8c01e8', 'zako-vdd-6', 'zako-vdd-22'], [
+    '按需创建与移除虚拟屏', 'Virtual displays on demand',
+    'Sunshine 可以在需要时请求创建虚拟屏，用完后再移除。驱动后来改用设备接口接收控制命令。',
+    'Sunshine can request a virtual display and remove it when finished. The driver later moved these commands to a device interface.',
+  ]),
+  milestone('virtual-parameters', ['zako-vdd-4a2719d5c1ed'], [
+    '为每块虚拟屏设置亮度和尺寸', 'Brightness and dimensions per display',
+    '创建多块虚拟屏时，可以分别指定每块屏幕的 HDR 亮度参数和物理尺寸。',
+    'Each virtual display can have its own HDR luminance values and physical dimensions at creation.',
+  ]),
+  milestone('virtual-rates', ['zako-vdd-c027bd83a218'], [
+    '全局刷新率支持小数', 'Fractional refresh rates in global settings',
+    '全局刷新率列表可以填写 59.94 Hz 等非整数值，适配采用这类刷新率的设备。',
+    'The global refresh rate list accepts fractional values such as 59.94 Hz for devices using these timings.',
+  ]),
+  milestone('virtual-multi', ['zako-vdd-35ef4ff02f56'], [
+    '多块虚拟屏独立管理画面', 'Separate frame handling for each display',
+    '多屏同时工作时，驱动可以单独接入或释放某一块屏幕的交换链。',
+    'With multiple displays active, the driver can attach or release the swap chain for one screen at a time.',
+  ]),
+  milestone('virtual-edid', ['zako-vdd-26c891bb46e1', 'zako-vdd-7'], [
+    '改进游戏对虚拟屏 HDR10 的识别', 'HDR10 detection in games',
+    '驱动补齐游戏识别 HDR10 所需的色彩信息，随后为不同 Windows 版本提供两套显示器描述。',
+    'The driver adds missing color information for games detecting HDR10 and later offers two display profiles for different Windows versions.',
+  ]),
+  milestone('virtual-capture', ['zako-vdd-baf48705d76e', 'zako-vdd-11', 'zako-vdd-224251b4818c'], [
+    '从虚拟屏直接读取画面', 'Direct capture from virtual displays',
+    '驱动通过共享纹理提供画面和对应的屏幕信息。后续改进让采集端更容易读到最新一帧。',
+    'The driver shares frames and display metadata through a texture and a metadata channel. Later updates help capture clients read the latest frame.',
+  ]),
+  milestone('virtual-cursor', ['zako-vdd-9'], [
+    '让采集端也能看到硬件光标', 'Hardware cursors in captured video',
+    '硬件光标可能独立于桌面画面。驱动把光标数据单独交给采集端，供它合成到画面中。',
+    'A hardware cursor can be separate from the desktop image. The driver shares cursor data so the capture client can composite it into the frame.',
+  ]),
+  milestone('virtual-vulkan', ['zako-vdd-17'], [
+    '让 Vulkan 应用识别虚拟屏 HDR', 'HDR detection for Vulkan apps',
+    '确认虚拟屏已启用 HDR 后，兼容层才会向 Vulkan 应用补充缺失的 HDR 显示格式。',
+    'The compatibility layer offers missing HDR formats to Vulkan apps only after checking that HDR is active on the virtual display.',
+  ]),
+  milestone('virtual-modes', ['zako-vdd-45'], [
+    '调整已有显示模式时减少重新插拔', 'Fewer reconnects when changing display modes',
+    '精简或重排已有模式时，如果首选模式不变且系统支持，驱动可以保留当前虚拟屏。',
+    'When pruning or reordering existing modes, the driver can keep the display connected if the preferred mode stays the same and the system supports live updates.',
+  ]),
+  milestone('virtual-scrgb', ['zako-vdd-52', 'zako-vdd-53'], [
+    '区分自动色彩管理和 HDR 桌面', 'Distinguishing automatic color management from HDR',
+    'Windows 自动色彩管理下的 SDR 桌面也可能输出线性 scRGB 画面。驱动结合显示信号判断该如何标记画面。',
+    'Windows automatic color management can produce linear scRGB frames for an SDR desktop. The driver uses the display signal to label them correctly.',
+  ]),
   milestone('scene-presets', ['moonlight-vplus-9'], [
     '按场景切换串流设置', 'Streaming presets for different setups',
     '在家用 Wi-Fi 和外出用移动网络时，可以分别保存一套串流参数，切换时不用逐项重设。',

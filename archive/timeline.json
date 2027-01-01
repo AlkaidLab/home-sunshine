@@ -828,5 +828,185 @@
       "authored_at": "2026-04-30T02:40:10Z",
       "title": "feat(audio): AC3 / E-AC3 / PCM_S16 passthrough end-to-end"
     }
+  },
+  "zako-vdd-6702db8c01e8": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/6702db8c01e842538519a03353519b91bd00246b",
+    "implementation": {
+      "sha": "6702db8c01e842538519a03353519b91bd00246b",
+      "authored_at": "2025-04-07T04:07:01Z",
+      "title": "feat: add method for sunshine"
+    }
+  },
+  "zako-vdd-6": {
+    "author": "qiin2333",
+    "created_at": "2026-05-04T11:23:17Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/6",
+    "merge_commit_sha": "965f2326a7020cb790f12ebbba18f4cdbd128770",
+    "merged_at": "2026-05-04T11:26:41Z",
+    "title": "feat(ioctl): add WDF device interface + IOCTL channel as primary control transport",
+    "implementation": {
+      "sha": "420295dd162c45cf9fd5d15af1fde0e03cea3826",
+      "authored_at": "2026-05-04T11:17:02Z",
+      "title": "feat(ioctl): add WDF device interface + IOCTL channel as primary control transport"
+    }
+  },
+  "zako-vdd-22": {
+    "author": "qiin2333",
+    "created_at": "2026-07-23T14:43:30Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/22",
+    "merge_commit_sha": "863b182c7118a1f62060af92facc65d5ea1090bf",
+    "merged_at": "2026-07-24T03:00:42Z",
+    "title": "fix(vdd): remove hanging named pipe transport",
+    "implementation": {
+      "sha": "15470954c7402d896ef00bdecea87f0803105252",
+      "authored_at": "2026-07-23T14:39:44Z",
+      "title": "fix(vdd): remove hanging named pipe transport"
+    }
+  },
+  "zako-vdd-4a2719d5c1ed": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/4a2719d5c1ed74ac86cb67971060f56493536819",
+    "implementation": {
+      "sha": "4a2719d5c1ed74ac86cb67971060f56493536819",
+      "authored_at": "2025-12-18T05:35:25Z",
+      "title": "feat: add monitor params"
+    }
+  },
+  "zako-vdd-c027bd83a218": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/c027bd83a218d4fd8f1b4ad6ad4296eca281e497",
+    "implementation": {
+      "sha": "c027bd83a218d4fd8f1b4ad6ad4296eca281e497",
+      "authored_at": "2025-12-27T12:33:56Z",
+      "title": "feat: 支持NTSC刷新率"
+    }
+  },
+  "zako-vdd-35ef4ff02f56": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/35ef4ff02f56cd8a7c5df0966c2abd1ce0d4907c",
+    "implementation": {
+      "sha": "35ef4ff02f56cd8a7c5df0966c2abd1ce0d4907c",
+      "authored_at": "2026-03-07T16:46:36Z",
+      "title": "fix: IddCx驱动崩溃隐患修复 - 多显示器架构重构"
+    }
+  },
+  "zako-vdd-26c891bb46e1": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/26c891bb46e15ba0d3f2e43c5b7ecdf08d3d2e82",
+    "implementation": {
+      "sha": "26c891bb46e15ba0d3f2e43c5b7ecdf08d3d2e82",
+      "authored_at": "2026-04-15T02:15:18Z",
+      "title": "fix: EDID HDR10 compatibility for games like Indiana Jones"
+    }
+  },
+  "zako-vdd-7": {
+    "author": "qiin2333",
+    "created_at": "2026-05-06T15:02:31Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/7",
+    "merge_commit_sha": "698c5628da4865119170a6e95db0897ff52b9736",
+    "merged_at": "2026-05-06T15:25:44Z",
+    "title": "feat(vdd): IddCx-bounded improvements - P0a/P1/P2/P7",
+    "implementation": {
+      "sha": "3ba3c53fc9e751b2568b8d3e2c6dc30ea259f9f7",
+      "authored_at": "2026-05-06T14:03:48Z",
+      "title": "feat(vdd): EDID profile dual-track (Legacy 1.3 / Modern 1.4)"
+    }
+  },
+  "zako-vdd-baf48705d76e": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/baf48705d76e175d7392e8acb28049793f006b31",
+    "implementation": {
+      "sha": "baf48705d76e175d7392e8acb28049793f006b31",
+      "authored_at": "2026-04-24T06:37:55Z",
+      "title": "feat(vdd): export shared frames and monitor metadata"
+    }
+  },
+  "zako-vdd-11": {
+    "author": "qiin2333",
+    "created_at": "2026-06-04T17:20:54Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/11",
+    "merge_commit_sha": "54f5eb89b03d579e01b3cce0e94def015bd3d36c",
+    "merged_at": "2026-06-08T09:28:59Z",
+    "title": "perf(vdd): smooth direct capture pacing",
+    "implementation": {
+      "sha": "6ce2a6cb7a96a8d751223742d33217e4cd91db1c",
+      "authored_at": "2026-06-04T17:19:12Z",
+      "title": "perf(vdd): smooth direct capture pacing"
+    }
+  },
+  "zako-vdd-224251b4818c": {
+    "author": "qiin2333",
+    "html_url": "https://github.com/qiin2333/zako-vdd/commit/224251b4818c24818c1ad580beaa82f6a1795643",
+    "implementation": {
+      "sha": "224251b4818c24818c1ad580beaa82f6a1795643",
+      "authored_at": "2026-06-29T11:28:21Z",
+      "title": "feat(vdd): export multi-slot shared frame ring"
+    }
+  },
+  "zako-vdd-9": {
+    "author": "qiin2333",
+    "created_at": "2026-05-18T04:01:10Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/9",
+    "merge_commit_sha": "e8b28724360425019168ae02261976cc221ca973",
+    "merged_at": "2026-07-24T03:12:00Z",
+    "title": "feat(vdd): export hardware cursor via shared memory",
+    "implementation": {
+      "sha": "c1ed5ec73756d77df435b65f9dc601305c587a7b",
+      "authored_at": "2026-05-18T03:25:11Z",
+      "title": "feat(vdd): export hardware cursor via shared memory"
+    }
+  },
+  "zako-vdd-17": {
+    "author": "qiin2333",
+    "created_at": "2026-07-12T06:25:16Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/17",
+    "merge_commit_sha": "4d54044d90b2269392789aa87be19177049ba76c",
+    "merged_at": "2026-07-12T11:07:32Z",
+    "title": "feat(vulkan): add verified HDR compatibility bridge",
+    "implementation": {
+      "sha": "671393687ad1817a60f58f0840c2739df8110d07",
+      "authored_at": "2026-07-12T06:23:34Z",
+      "title": "feat(vulkan): add verified HDR compatibility bridge"
+    }
+  },
+  "zako-vdd-45": {
+    "author": "skyhua0224",
+    "created_at": "2026-10-27T05:41:23Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/45",
+    "merge_commit_sha": "abadb3ae0a802694f6095893df4c8826a5b9d0e0",
+    "merged_at": "2026-10-27T09:19:29Z",
+    "title": "perf(modes): 原地更新已有模式并在发布失败后支持重试",
+    "implementation": {
+      "sha": "8be5fe3ee66c32813cf1533dc3073b2e5d812aa4",
+      "authored_at": "2026-10-27T05:39:59Z",
+      "title": "perf(modes): update live monitors in place when SETMODES adds no new mode"
+    }
+  },
+  "zako-vdd-52": {
+    "author": "Yundi339",
+    "created_at": "2026-12-15T08:53:08Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/52",
+    "merge_commit_sha": "dbd4baca6617e740ab51e8556b99593be2e526f7",
+    "merged_at": "2026-12-15T13:00:33Z",
+    "title": "fix(vdd): export ACM linear scRGB frames as SDR",
+    "implementation": {
+      "sha": "f265faaa419a8aaa48b2c807da122da0b50fa5a2",
+      "authored_at": "2026-12-15T08:52:25Z",
+      "title": "fix(vdd): export ACM linear scRGB frames as SDR"
+    }
+  },
+  "zako-vdd-53": {
+    "author": "Yundi339",
+    "created_at": "2026-12-16T15:02:44Z",
+    "html_url": "https://github.com/qiin2333/zako-vdd/pull/53",
+    "merge_commit_sha": "be074defe416a8b9f11dc302207fbda099eb81c0",
+    "merged_at": "2026-12-16T15:13:07Z",
+    "title": "fix(vdd): preserve HDR scRGB producer readiness",
+    "implementation": {
+      "sha": "bf73319b62ef6d7c0638057366d95d353de77c35",
+      "authored_at": "2026-12-16T14:49:37Z",
+      "title": "fix(vdd): preserve HDR scRGB producer readiness"
+    }
   }
 }

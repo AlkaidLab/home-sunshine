@@ -29,7 +29,7 @@ test('milestones group records chronologically and credit every project and auth
   }
 })
 
-test('timeline covers the archived PR and release snapshots with traceable credits', () => {
+test('timeline covers the archived commit, PR and release snapshots with traceable credits', () => {
   const raw = read('archive/timeline.json')
   assert.equal(createHash('sha256').update(raw).digest('hex'), read('archive/timeline.sha256').split(' ')[0])
   const records = JSON.parse(raw)
@@ -46,6 +46,16 @@ test('timeline covers the archived PR and release snapshots with traceable credi
       assert.ok(records[m.id].body.includes('by @' + m.author + ' in ' + repo + '/pull/'))
       assert.equal(m.time, records[m.id].published_at)
     } else {
+      if (!m.opened) {
+        const { sha, authored_at, title } = records[m.id].implementation
+        assert.match(sha, /^[a-f0-9]{40}$/)
+        assert.ok(title.trim())
+        assert.equal(m.url, repo + '/commit/' + sha)
+        assert.equal(m.implementation, m.url)
+        assert.equal(m.time, authored_at)
+        assert.equal(m.merged, undefined)
+        continue
+      }
       assert.equal(m.url, repo + '/pull/' + m.id.split('-').pop())
       assert.match(m.sha, /^[a-f0-9]{40}$/)
       assert.equal(m.commit, repo + '/commit/' + m.sha)
@@ -75,6 +85,14 @@ test('implementation dates exclude unrelated commits and later fixes', () => {
   })) assert.equal(milestones.find(item => item.id === id).entries[0].id, first)
 })
 
+test('ZakoVDD history includes direct commits before the first indexed PR', () => {
+  const control = milestones.find(item => item.id === 'virtual-control')
+  assert.equal(control.time.slice(0, 10), '2025-04-07')
+  assert.equal(control.entries[0].opened, undefined)
+  assert.equal(control.entries[1].id, 'zako-vdd-6')
+  assert.equal(entries.find(item => item.id === 'zako-vdd-9').time.slice(0, 10), '2026-05-18')
+})
+
 for (const prefix of ['', 'en/']) {
   test('static timeline and home links at /' + prefix, () => {
     const path = prefix + 'timeline/'
@@ -84,6 +102,7 @@ for (const prefix of ['', 'en/']) {
       assert.match(html, new RegExp('href="#' + first.id + '"[^>]*>' + year + ' ↓</a>'))
     }
     assert.ok(read('dist/' + prefix + 'index.html').split('href="/' + path + '"').length >= 4)
+    assert.doesNotMatch(html, /PR #[a-f0-9]{40}/)
     const panels = [...html.matchAll(/<details([^>]*)>(.*?)<\/details>/gs)]
     assert.equal(panels.length, milestones.length)
     for (const [index, group] of milestones.entries()) {
@@ -97,10 +116,10 @@ for (const prefix of ['', 'en/']) {
       assert.ok(html.includes('href="#' + m.id + '"'))
       assert.ok(html.includes(m.copy[prefix ? 1 : 0]))
       assert.ok(html.includes(m.url))
-      assert.ok(html.includes(m.commit || m.tag))
+      assert.ok(html.includes(m.commit || m.tag || m.implementation))
       if (!m.tag) {
         assert.ok(html.includes(m.implementation))
-        assert.ok(html.includes(m.merged.slice(0, 10)))
+        if (m.merged) assert.ok(html.includes(m.merged.slice(0, 10)))
       }
     }
   })

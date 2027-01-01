@@ -71,7 +71,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
               <p>{{ entry.copy[i+2] }}</p>
               <div class="sources">
                 <a v-if="entry.implementation" :href="entry.implementation">{{ en?'View code change':'查看实现提交' }} ↗</a>
-                <a :href="entry.url">{{ entry.tag || 'PR #'+entry.url.split('/').pop() }} ↗</a>
+                <a v-if="entry.tag || entry.opened" :href="entry.url">{{ entry.tag || 'PR #'+entry.url.split('/').pop() }} ↗</a>
                 <span v-if="entry.opened">{{ en?'PR opened':'提出 PR' }} {{ entry.opened.slice(0,10) }}</span>
                 <a v-if="entry.sha" :href="entry.commit" :title="entry.sha">{{ en?'Merged':'合入' }} {{ entry.merged.slice(0,10) }} <code>{{ entry.sha.slice(0,10) }}</code> ↗</a>
               </div>
