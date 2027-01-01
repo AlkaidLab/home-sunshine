@@ -11,64 +11,64 @@ const scenes = [
     'display',
     '熄屏串流',
     'Screen off',
-    '书房熄了灯，客厅接着玩。',
-    'Lights out in the study. Game on in the living room.',
-    '在电脑上启用虚拟显示器，关掉书房的屏幕。游戏照常运行，画面继续传到你手里的平板。',
-    'Switch to a virtual display and turn off the monitor in your study. The game keeps running on your PC and streaming to your tablet.',
+    '关掉显示器，在平板上接着玩。',
+    'Keep playing with the monitor off.',
+    '在 Sunshine 里切换到虚拟显示器。即使书房的屏幕关了，电脑也能继续把游戏画面传到平板上。',
+    'Switch to a virtual display in Sunshine. Your PC can keep streaming to your tablet even with the monitor off.',
   ],
   [
     'crown',
     '触控',
     'Touch',
-    '按键放哪儿，拇指说了算。',
-    'Make room for your thumbs.',
-    '把刹车键往左挪一点，再把换挡键放进轮盘。王冠布局可以按游戏保存，下一次上车，按键还在老地方。',
-    'Move the brake button closer or put your gear shifts on the wheel. Save a Crown layout for each game.',
+    '让拇指轻松够到刹车键。',
+    'Put the brakes within reach.',
+    '在「王冠」里，把刹车键拖近一点，再把升挡和降挡放进轮盘。每款游戏都能有自己的按键布局。',
+    'In Crown, drag the brake button closer to your thumb and add upshift and downshift controls to the radial menu. Save a layout for each game.',
   ],
   [
     'vibration',
     '音频振动',
     'Haptics',
-    '引擎一响，手心一震。',
+    '踩下油门，感受引擎的振动。',
     'Feel the engine rev.',
-    '开启音频振动，手机会跟着引擎声一起振动。踩下油门和松开油门，掌心的感觉也跟着变。',
-    'Audio haptics turn changes in sound into vibrations. Feel the engine go from idle to full throttle, even with headphones on.',
+    '打开音频振动，手机就会把游戏声音转化为振动。松开油门，引擎声渐弱，手心的振动也跟着变轻。',
+    'Audio haptics turn game sounds into vibrations on your phone. Ease off the gas and feel the engine settle back to a hum.',
   ],
   [
     'pad',
     '手柄',
     'Controller',
-    '熟悉的手感，跟着你走。',
-    'Bring your favorite controller.',
-    '在 Windows 上用蓝牙连接 DualSense，感受游戏里的路面变化。想听见手柄扬声器的声音，换上 USB 线。',
-    'On Windows, connect a DualSense over Bluetooth for tactile feedback in compatible games. Use USB for the controller speaker.',
+    '用 DualSense 感受路面的起伏。',
+    'Feel the road with DualSense.',
+    '在主机上配置好触觉组件后，用蓝牙将手柄连到 Windows 电脑，在 PC V+ 中开启原生触觉反馈。游戏需支持这项功能。使用手柄扬声器还需 USB 连接。',
+    'Set up haptics on the host, pair your DualSense with your Windows PC over Bluetooth, then enable native haptics in PC V+ for supported games. The controller speaker requires USB.',
   ],
   [
     'hdr',
     'HDR 画质',
     'HDR',
-    '落日够亮，车身的细节也看得清。',
-    'Bright skies. Detail in the shadows.',
-    '客厅电视和手边的平板，亮度各有不同。分别校准一次，换屏幕时就能沿用各自的设置。',
-    'Your TV and tablet have different brightness limits. Calibrate each once and keep its own settings.',
+    '换块屏幕，亮度不用重调。',
+    'Switch screens without readjusting HDR.',
+    '在 Sunshine 里为电视和平板分别设置 HDR 亮度。下次连接时，Sunshine 会沿用这台设备的设置。',
+    'Set HDR brightness for your TV and tablet separately in Sunshine. It remembers each device’s settings the next time you connect.',
   ],
   [
     'remote',
     '异地连接',
     'Remote play',
-    '住进酒店，连回家里的电脑。',
-    'Hotel room. Home PC.',
-    '出发前先在家完成配对，再通过 EasyTier 等工具组网。电脑留在家里开着，到了酒店就能试着连回去。',
+    '出门在外，也能连回家里的电脑。',
+    'Play away from home.',
+    '出门前先在家配对，再用 EasyTier 等工具把两台设备连到同一虚拟网络。记得让家里的电脑保持开机。',
     'Pair at home and set up a private network with a tool like EasyTier. Leave your PC running so you can connect on the road.',
   ],
   [
     'copy-files',
-    '桌面协同',
-    'Desktop',
+    '文件传输',
+    'Files',
     '在工作站上复制，在笔记本上粘贴。',
     'Copy on your workstation. Paste on your laptop.',
-    '剪完片子，想把成片带走？用 PC V+ 复制文件，再粘贴到本机文件夹。偶尔传一份文件，省去配置共享目录的步骤。',
-    'Finished an edit? Copy the export in PC V+ and paste it into a local folder without setting up a network share.',
+    '打开剪贴板同步，用 Moonlight V+ for PC 就能把剪好的视频复制到笔记本，无需设置共享文件夹。',
+    'Turn on clipboard sync to copy your finished video to your laptop in Moonlight V+ for PC. There’s no need to set up a shared folder.',
   ],
 ].map(([id, label, englishLabel, title, englishTitle, body, englishBody]) => ({
   ...features.find((f) => f.id === id),
@@ -102,7 +102,7 @@ function selectScene(scene) {
 <template>
   <section id="features" class="theater">
     <div class="wrap band">
-      <h2>{{ en ? 'Take it for a spin.' : '看看怎么玩。' }}</h2>
+      <h2>{{ en ? 'Try the features' : '试试这些功能' }}</h2>
       <div ref="panel" class="scene">
         <div class="choices">
           <button
@@ -134,13 +134,13 @@ function selectScene(scene) {
             </div>
           </div>
           <component v-if="demo" :is="demo" :scene="active.id" :en="en" />
-          <button v-else class="preview" @click="loadDemo">{{ en ? 'Load preview' : '加载交互示意' }}</button>
+          <button v-else class="preview" @click="loadDemo">{{ en ? 'Load preview' : '加载演示' }}</button>
         </div>
       </div>
       <div id="docs" class="links">
-        <a :href="pagePath(lang, 'features')">{{ en ? 'Explore all features' : '探索全部功能' }} →</a>
-        <a href="/docs/getting-started/features.html">{{ en ? 'Support matrix (中文)' : '功能与平台支持手册' }}</a>
-        <a :href="docsUrl(lang, '/getting-started/')">{{ en ? 'First stream' : '第一次串流' }}</a>
+        <a :href="pagePath(lang, 'features')">{{ en ? 'Explore all features' : '查看全部功能' }} →</a>
+        <a href="/docs/getting-started/features.html">{{ en ? 'Platform support (中文)' : '各平台支持的功能' }}</a>
+        <a :href="docsUrl(lang, '/getting-started/')">{{ en ? 'Start streaming' : '第一次串流' }}</a>
       </div>
     </div>
   </section>

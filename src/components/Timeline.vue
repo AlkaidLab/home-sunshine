@@ -41,13 +41,13 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
       <button v-for="(name, key) in options" :key="key" :aria-pressed="selected === key" @click="filter(key)">{{ name }}</button>
     </div>
     <div class="year-links">
-      <strong aria-live="polite">{{ visible.length }} {{ en?'milestones':'个里程碑' }}</strong>
+      <strong aria-live="polite">{{ visible.length }} {{ en?'milestones':'项进展' }}</strong>
       <nav v-if="yearStarts.length > 1" :aria-label="en?'Jump to year':'按年份跳转'">
         <a v-for="item in yearStarts" :key="item.id" :href="'#'+item.id">{{ item.time.slice(0,4) }} ↓</a>
       </nav>
     </div>
     <p class="legend">
-      {{ en?'Months follow the earliest implementation commit listed for each milestone (Git author date, UTC). Merge and release dates are shown separately.':'月份按每组收录的最早相关代码提交排列，采用 Git 作者时间（UTC）。合入与发布日期单独标注。' }}
+      {{ en?'Each milestone appears under the month of its earliest listed code change, using the Git author date in UTC. Merge and release dates are listed separately.':'每项进展按所列代码首次提交的月份排列，以 Git 作者时间（UTC）为准。合并和发布日期另列。' }}
     </p>
     <ol>
       <li v-for="item in visible" :key="item.id" :id="item.id">
@@ -60,7 +60,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
           <p>{{ item.copy[i+2] }}</p>
           <div class="credits">{{ en?'Contributors':'贡献者' }} {{ item.authors.map(name => '@'+name).join(' · ') }}</div>
           <details>
-            <summary>{{ en?'Technical history':'查看技术记录' }} ({{ item.entries.length }})</summary>
+            <summary>{{ en?'Development history':'查看开发记录' }} ({{ item.entries.length }})</summary>
             <section v-for="entry in item.entries" :key="entry.id" :id="entry.id">
               <div class="meta">
                 <span>{{ entry.tag ? (en?'Released':'公开发布') : (en?'Code change':'代码提交') }} <time :datetime="entry.time">{{ entry.time.slice(0,10) }}</time></span>
@@ -70,7 +70,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', reveal))
               <h3><a :href="'#'+entry.id">{{ entry.copy[i] }}</a></h3>
               <p>{{ entry.copy[i+2] }}</p>
               <div class="sources">
-                <a v-if="entry.implementation" :href="entry.implementation">{{ en?'View code change':'查看实现提交' }} ↗</a>
+                <a v-if="entry.implementation" :href="entry.implementation">{{ en?'View code change':'查看代码变更' }} ↗</a>
                 <a v-if="entry.tag || entry.opened" :href="entry.url">{{ entry.tag || 'PR #'+entry.url.split('/').pop() }} ↗</a>
                 <span v-if="entry.opened">{{ en?'PR opened':'提出 PR' }} {{ entry.opened.slice(0,10) }}</span>
                 <a v-if="entry.sha" :href="entry.commit" :title="entry.sha">{{ en?'Merged':'合入' }} {{ entry.merged.slice(0,10) }} <code>{{ entry.sha.slice(0,10) }}</code> ↗</a>

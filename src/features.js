@@ -56,7 +56,7 @@ export const features = [
     'clients/crown#create',
     '王冠触控布局',
     'Crown touch layouts',
-    '把按键拖到拇指落点，按游戏保存布局，也能导入其他玩家的配置。',
+    '把按键拖到顺手的位置，按游戏保存布局。也可以导入其他玩家分享的布局。',
     'Place buttons under your thumbs and save or import a layout for each game.',
   ),
   feature(
@@ -89,8 +89,8 @@ export const features = [
     'clients/settings#自动码率与丢包保护-fec',
     '自适应码率与丢包保护',
     'Adaptive bitrate and FEC',
-    '让 ABR 随带宽调整画质。遇到零星丢包时，可用 FEC 增加冗余。',
-    'ABR responds to bandwidth changes. FEC spends extra bandwidth to recover occasional lost packets.',
+    'ABR 会根据可用带宽调整码率。偶尔丢包时，FEC 可以用额外的带宽恢复丢失的数据。',
+    'ABR adjusts the bit rate as bandwidth changes. FEC uses extra bandwidth to help recover lost packets.',
   ),
   feature(
     'vivid',
@@ -112,7 +112,7 @@ export const features = [
     '音频振动',
     'Audio haptics',
     '让引擎轰鸣和鼓点带动手机振动，强度和细节取决于设备马达。',
-    'Feel engines and drum beats through the phone motor. Response varies by device.',
+    'Feel your phone vibrate with the sound of an engine or the beat of a drum. The effect varies by device.',
   ),
   feature(
     'metal',
@@ -199,7 +199,7 @@ export const features = [
     'clients/input#放大桌面上的小字',
     '三指手势与悬浮球',
     'Desktop gestures',
-    '放大桌面点选小按钮，三击呼出键盘。',
+    '放大桌面，更容易点中小按钮。连续轻点三下即可打开键盘。',
     'Zoom into small desktop controls and triple-tap for the keyboard.',
   ),
   feature(
@@ -221,7 +221,7 @@ export const features = [
     'server/audio-input#把客户端麦克风传回主机',
     '远程麦克风',
     'Microphone forwarding',
-    '授权客户端录音，配置主机麦克风通道，用身边的麦克风开黑。',
+    '允许客户端录音，在主机上设置麦克风输入，就能用本地麦克风和队友语音聊天。',
     'Grant recording access and configure a host audio input to use your local microphone.',
   ),
   feature(
@@ -293,8 +293,8 @@ export const features = [
   feature(
     'render-size', 0, 0, plus, 'clients/settings#render-resolution',
     '分开设置渲染与串流分辨率', 'Separate render and stream sizes',
-    '主机按游戏需要渲染，发到小屏时再缩小画面。需要两端都支持独立分辨率请求。',
-    'Render at one size and send a smaller stream to your screen when both ends support independent sizes.',
+    '主机可以用较高的分辨率运行游戏，再把画面缩小后传到手机。主机和客户端都要支持独立设置分辨率。',
+    'Run a game at a higher resolution on your PC and stream it at a lower resolution. Both devices must support separate resolutions.',
   ),
   feature(
     'codec', 0, 0, plus, 'getting-started/presets#codec',
@@ -311,7 +311,7 @@ export const features = [
   feature(
     'copy-files', 6, 0, 'Windows macOS', 'server/collaboration#file-clipboard',
     '跨电脑复制文件', 'Copy files between computers',
-    '用 PC V+ 复制文件，在另一台电脑的可写目录粘贴副本，无需先映射整个文件夹。',
+    '用 PC V+ 在两台电脑之间复制粘贴文件，无需映射整个文件夹。你需要有目标文件夹的写入权限。',
     'Copy files through PC V+ and paste into a writable folder on the other computer without mounting a share.',
   ),
   feature(
@@ -371,7 +371,7 @@ export const features = [
   feature(
     'hdr-formats', 0, 1, 'Host', 'server/hdr#hdr-formats',
     '动态 HDR 格式协商', 'Dynamic HDR formats',
-    '按实际显示链路核对 HDR10+、HDR Vivid 与 Dolby Vision，检查设备最终收到的格式。',
+    '检查设备收到的是 HDR10+、HDR Vivid 还是杜比视界，并确认主机和显示设备都支持该格式。',
     'Check HDR10+, HDR Vivid and Dolby Vision support throughout the display chain and confirm the negotiated format.',
   ),
   ...androidFeatures(feature),

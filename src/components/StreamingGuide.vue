@@ -396,7 +396,7 @@ onBeforeUnmount(() => {
               <strong>{{ clientResultTitle }}</strong>
               <small v-if="clientResultSubtitle" class="guide-result-subtitle">{{ clientResultSubtitle }}</small>
               <small v-if="selected==='windows'">{{ en?'Install this on the PC receiving the stream.':'安装在接收画面的另一台电脑上。' }}</small>
-              <small v-if="selected==='macos'">{{ en?'Intel or Apple silicon · Choose PC V+ for shared folders and desktop work.':'Intel / Apple 芯片 · 需要文件夹映射、跨平台办公，选 PC V+。' }}</small>
+              <small v-if="selected==='macos'">{{ en?'Intel or Apple silicon · Choose PC V+ for shared folders and desktop work.':'Intel / Apple 芯片 · 要映射远程文件夹，请选 PC V+。' }}</small>
               <ReleaseInfo :key="selected" :lang="lang" :slug="slug" :product="client.id" :project="client.project" :device="client.id==='android-vplus'?'android':selected" />
             </div>
             <div v-if="client.download" class="guide-result-actions">
@@ -431,7 +431,7 @@ onBeforeUnmount(() => {
           <div v-for="option in clientOtherOptions" :key="option.id" :id="option.id" class="guide-alternate-result">
             <div>
               <strong>Moonlight macOS Enhanced</strong>
-              <small>{{ en?'macOS 12+ · Intel or Apple silicon · Choose Enhanced for controller navigation and MetalFX.':'macOS 12+ · Intel / Apple 芯片 · 偏爱手柄导航和 MetalFX 画质增强，选 Enhanced。' }}</small>
+              <small>{{ en?'macOS 12+ · Intel or Apple silicon · Choose Enhanced for controller navigation and MetalFX.':'macOS 12+ · Intel / Apple 芯片 · 要用手柄浏览游戏或使用 MetalFX，请选 Enhanced。' }}</small>
               <ReleaseInfo :lang="lang" slug="macos" :product="option.id" :project="option.project" device="macos" />
             </div>
             <div class="guide-result-actions">
@@ -461,11 +461,11 @@ onBeforeUnmount(() => {
           <PhoneCode :lang="lang" :device="selected" :platforms="guide.platforms" />
         </div>
         <div id="pairing">
-          <p class="guide-step"><span>3</span>{{ en?'Pair for the first time':'第一次连接' }}</p>
-          <p>{{ en?'On the same local network, choose your PC in the client. Enter the displayed PIN in Sunshine on your PC. Start Desktop to check video, sound and input before adding games.':'两台设备连上同一局域网。在客户端选中电脑，把显示的 PIN 码填到电脑的 Sunshine 配对页面。先打开「桌面」确认画面、声音和操作正常，再添加游戏。' }}</p>
+          <p class="guide-step"><span>3</span>{{ en?'Pair your devices':'配对设备' }}</p>
+          <p>{{ en?'Select your PC in the client. On your PC, open the pairing page in Sunshine and enter the PIN shown in the client. Open Desktop in the client to check video, audio, and controls before adding games.':'在客户端选中电脑。打开电脑上的 Sunshine 配对页面，输入客户端显示的 PIN 码。先在客户端打开「桌面」，确认画面、声音和操作都正常，再添加游戏。' }}</p>
           <div class="guide-help-links">
             <a :href="docsUrl(lang,'/getting-started/')">{{ en?'Pairing guide':'图文配对教程' }} →</a>
-            <a v-if="selected==='android'" href="/docs/server/integrations.html#qr-pairing">{{ en?'QR pairing (experimental)':'已安装？试试扫码配对（实验性）' }}</a>
+            <a v-if="selected==='android'" href="/docs/server/integrations.html#qr-pairing">{{ en?'QR pairing (experimental)':'扫码配对（实验性）' }}</a>
             <a href="/docs/troubleshooting/connection.html">{{ en?'PC not found':'找不到电脑' }}</a>
             <a href="/docs/troubleshooting/performance.html">{{ en?'Stuttering':'画面卡顿' }}</a>
             <a href="/docs/getting-started/presets.html">{{ en?'Quality presets':'画质怎么选' }}</a>

@@ -23,7 +23,7 @@ export const siteMeta = {
   zh: {
     title: 'AlkaidLab 瑶光流梦 · 基地串流官网｜Foundation Sunshine 与 Moonlight V+',
     description:
-      '下载 Foundation Sunshine（Sunshine 基地版）和 Moonlight V+，将电脑游戏低延迟串流到手机、平板、电视等设备。支持 HDR、虚拟显示器及远程麦克风，提供安装教程与常见问题解答。',
+      '用 Foundation Sunshine（Sunshine 基地版）和 Moonlight V+，在手机、平板或电视上玩 Windows 电脑游戏。下载应用，按教程配对，了解如何设置 HDR、虚拟显示器和远程麦克风。',
     keywords:
       'AlkaidLab,瑶光流梦,游戏串流,Sunshine,Moonlight,HDR串流,虚拟显示器,远程串流,游戏流媒体,串流服务端',
     ogLocale: 'zh_CN',
@@ -33,7 +33,7 @@ export const siteMeta = {
   en: {
     title: 'AlkaidLab · PC Game Streaming with Foundation Sunshine & Moonlight V+',
     description:
-      'AlkaidLab Sunshine is a self-hosted game streaming host forked from LizardByte/Sunshine, adding HDR-friendly encoding, a built-in virtual display, remote microphone support and an advanced control panel for low-latency Moonlight streaming.',
+      'Stream games from your Windows PC to your phone, tablet, or TV with Foundation Sunshine and Moonlight V+. Download the apps, pair your devices, and set up HDR, a virtual display, or a remote microphone.',
     keywords:
       'AlkaidLab,Sunshine,game streaming,Moonlight,HDR streaming,virtual display,remote play,self-hosted game stream',
     ogLocale: 'en_US',

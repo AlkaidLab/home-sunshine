@@ -32,7 +32,7 @@ const matches = computed(() => group.value === -1 ? results.value :
   <template v-if="!ids">
     <div id="feature-search" class="filters">
       <input type="search" v-model="query" :aria-label="en ? 'Search' : '搜索功能'"
-        :placeholder="en ? 'Search HDR, USB, clipboard…' : '搜索功能，如王冠、HDR、USB、剪贴板'" />
+        :placeholder="en ? 'Search for HDR, USB, clipboard…' : '搜索王冠、HDR、USB 等功能'" />
       <button @click="reset">{{ en ? 'Reset' : '重置' }}</button>
     </div>
     <div class="categories" role="group" :aria-label="en ? 'Category' : '功能分类'">
@@ -42,10 +42,10 @@ const matches = computed(() => group.value === -1 ? results.value :
       </button>
     </div>
     <div class="summary">
-      <span aria-live="polite">{{ matches.length }} {{ en ? 'results' : '项功能' }}</span>
-      <a href="/docs/getting-started/features.html">{{ en ? 'Support matrix (中文)' : '功能与平台支持手册' }} ↗</a>
+      <span aria-live="polite">{{ matches.length }} {{ en ? (matches.length === 1 ? 'result' : 'results') : '项功能' }}</span>
+      <a href="/docs/getting-started/features.html">{{ en ? 'Platform support (中文)' : '各平台支持的功能' }} ↗</a>
     </div>
-    <p v-if="!matches.length">{{ en ? 'Try another keyword or reset the filters.' : '没有匹配项，试试其他关键词或重置筛选。' }}</p>
+    <p v-if="!matches.length">{{ en ? 'No matches. Try another keyword or reset the filters.' : '没找到相关功能。请换个关键词或重置筛选条件。' }}</p>
   </template>
   <div class="tiles">
     <article v-for="f in matches" :key="f.id" :id="'feature-' + f.id">

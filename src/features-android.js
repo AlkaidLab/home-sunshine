@@ -19,7 +19,7 @@ export const androidFeatures = (feature) => [
     '王冠网格吸附',
     'Snap Crown buttons to a grid',
     '按统一间距排好技能键，单独微调拇指附近的按钮。',
-    'Space skill buttons evenly and fine-tune individual thumb positions.',
+    'Space the skill buttons evenly, then move each one within reach of your thumb.',
   ),
   feature(
     'crown-haptics',
@@ -107,7 +107,7 @@ export const androidFeatures = (feature) => [
     '串流中手动调码率',
     'Live bitrate adjustment',
     '网络变差时直接降低码率，观察卡顿和画面细节的变化。',
-    'Lower the bitrate during a session and compare stutter with image detail.',
+    'Lower the bitrate as you play to see if the stream runs more smoothly and how much detail you lose.',
   ),
   feature(
     'frame-quality',
@@ -118,7 +118,7 @@ export const androidFeatures = (feature) => [
     '插帧画质与渲染比例',
     'Interpolation quality and scale',
     '按手机性能选择插帧处理分辨率，比较运动边缘和发热。',
-    'Adjust interpolation resolution and compare moving edges and device heat.',
+    'Change the interpolation resolution and check for artifacts around moving objects and heat buildup on your device.',
   ),
   feature(
     'frame-fallback',

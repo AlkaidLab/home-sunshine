@@ -112,10 +112,10 @@ const installLink = computed(() => {
   return home + '?device=' + installDevice.value + '#' + target
 })
 const nav = [
-  [home+'#stream-guide', en?'Download':'下载安装'],
-  [home+'features/', en?'Features':'功能探索'],
+  [home+'#stream-guide', en?'Download':'下载'],
+  [home+'features/', en?'Features':'功能'],
   [docsUrl(props.lang), en?'Docs':'使用文档'],
-  [home+'#stories', en?'Dev journal':'开发手记'],
+  [home+'#stories', en?'Developer journal':'开发手记'],
   [home+'timeline/', en?'Timeline':'时间线'],
   [home+'about/', en?'About':'关于我们'],
   [home+'business/', en?'Partnerships':'商务合作'],
@@ -480,7 +480,7 @@ const closeEggRoom = () => {
         <div class="section-header">
           <h2 class="section-title">{{ showcase.stories }}</h2>
           <p class="section-subtitle">{{ showcase.storiesSubtitle }}</p>
-          <a :href="home+'timeline/'">{{ en?'Explore the engineering timeline':'查看技术演进时间线' }} →</a>
+          <a :href="home+'timeline/'">{{ en?'View development timeline':'查看开发时间线' }} →</a>
           <div class="section-line"></div>
         </div>
         <div class="docs-grid">
@@ -501,8 +501,8 @@ const closeEggRoom = () => {
     <section id="adoption" class="section" aria-labelledby="adoption-title">
       <div class="container">
         <div class="section-header">
-          <h2 id="adoption-title" class="section-title">{{ en ? 'Projects using our technology' : '使用我们技术的项目' }}</h2>
-          <p class="section-subtitle">{{ en ? 'We’re glad to see other projects build on the work of the Foundation Streaming Community. We’re still refining the details to make streaming better for everyone.' : '很高兴看到基地串流社区的功能与方案被更多项目采用。我们也在继续打磨每一处细节，让串流体验越来越好。' }}</p>
+          <h2 id="adoption-title" class="section-title">{{ en ? 'Our work in other projects' : '哪些项目用到了我们的技术' }}</h2>
+          <p class="section-subtitle">{{ en ? 'See which features these projects use and follow the links to the original code and credits.' : '这里列出了各项目采用的功能。点开出处，可以查看相关代码和署名说明。' }}</p>
           <div class="section-line"></div>
         </div>
         <TechnologyAdoption :en="en" />
@@ -517,14 +517,14 @@ const closeEggRoom = () => {
       <template v-if="info">
         <small>{{ info.systems }}</small>
         <div class="links">
-          <a class="action" :href="installLink">{{ en?'Download & install':'下载与安装' }} →</a>
+          <a class="action" :href="installLink">{{ en?'Download':'下载' }} →</a>
           <a :href="'/docs/'+info.guide">{{ en?'Setup guide (中文)':'安装指南' }}</a>
           <a :href="product.project">GitHub ↗</a>
         </div>
         <FeatureExplorer :en="en" :ids="info.features" />
         <div class="links">
           <a :href="home+'features/'">{{ en?'All features':'全部功能' }} →</a>
-          <a :href="docsUrl(lang,'/getting-started/')">{{ en?'Pairing':'首次配对' }}</a>
+          <a :href="docsUrl(lang,'/getting-started/')">{{ en?'Pairing guide':'首次配对' }}</a>
           <a href="/docs/troubleshooting/">{{ en?'Troubleshooting (中文)':'常见问题' }}</a>
         </div>
       </template>
@@ -830,8 +830,8 @@ const closeEggRoom = () => {
           <div class="footer-section">
             <h4>{{ t.footer.links }}</h4>
             <ul>
-              <li><a :href="home+'timeline/'">{{ en?'Engineering timeline':'技术演进时间线' }}</a></li>
-              <li><a :href="home+'#adoption'">{{ en ? 'Projects using our technology' : '使用我们技术的项目' }}</a></li>
+              <li><a :href="home+'timeline/'">{{ en?'Development timeline':'开发时间线' }}</a></li>
+              <li><a :href="home+'#adoption'">{{ en ? 'Our work in other projects' : '哪些项目用到了我们的技术' }}</a></li>
               <li>
                 <a :href="GITHUB_REPO_URL" target="_blank" rel="noopener noreferrer">GitHub</a>
               </li>
