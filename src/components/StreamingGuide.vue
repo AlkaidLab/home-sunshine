@@ -576,4 +576,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary-color);
 #pairing p:not(.guide-step) {font-size:15px;color:var(--text-secondary);line-height:1.75}
 .guide-result-actions .btn,.guide-host-download {white-space:normal;text-align:center;overflow-wrap:anywhere}
 @media(max-width:900px){.guide-result,.guide-alternate-result,.guide-host-product {flex-wrap:wrap}.guide-result-actions {max-width:100%}}
+
+.stream-guide {
+  background:var(--background-primary);
+  padding-block:clamp(48px,7vw,104px);
+  .stream-guide-card {
+    padding:0;
+    background:none;
+    border:0;
+    box-shadow:none;
+  }
+  .guide-heading {
+    text-align:left;
+    margin-bottom:clamp(28px,3vw,44px);
+    h2 {font-size:var(--home-heading);letter-spacing:-.04em;}
+    p {line-height:1.8;}
+  }
+  .guide-step {font-size:clamp(16px,1.45vw,20px);margin-bottom:18px;}
+  .guide-columns {gap:clamp(24px,3vw,40px);}
+  .guide-host {padding-bottom:clamp(24px,3vw,40px);}
+}
+@media(max-width:700px) {
+  .stream-guide > .container {padding-inline:16px;}
+}
 </style>
