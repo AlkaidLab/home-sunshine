@@ -9,7 +9,6 @@ const stops = storyStops(pick)
 const gameCanvas = ref(null)
 let valley
 const story = ref(null)
-const focusMode = ref(false)
 const sleepy = ref(-1)
 const played = ref(false)
 const stage = ref(null)
@@ -135,7 +134,7 @@ onBeforeUnmount(() => {
     class="day"
     ref="story"
     :style="{ '--length': 1 + (stops.length - 1) * step + 0.24 }"
-    :class="{ english: en, focus: focusMode || failed.has(current) }"
+    :class="{ english: en, fallback: failed.has(current) }"
   >
     <div ref="stage" class="canvas">
       <div class="window">
@@ -154,7 +153,7 @@ onBeforeUnmount(() => {
                 @error="failed.add(n)"
               />
               <button
-                v-if="stop.cat && !focusMode && !failed.has(n)"
+                v-if="stop.cat && !failed.has(n)"
                 class="cat"
                 :class="{ sleepy: sleepy === n }"
                 :style="{ left: stop.cat[0] + '%', top: stop.cat[1] + '%' }"
@@ -223,13 +222,6 @@ onBeforeUnmount(() => {
               }}</a>
               <button v-else class="next" @click="go(n + 1)">
                 {{ pick('下一站', 'Next stop') }}<span> · {{ stops[n + 1].name }}</span> →
-              </button>
-              <button v-if="!failed.has(n)" class="toggle" :aria-pressed="focusMode" @click="focusMode = !focusMode">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="14" rx="3" />
-                  <path d="M8 21h8M12 18v3" />
-                </svg>
-                {{ focusMode ? pick('返回场景', 'View scene') : pick('只看设备', 'Focus on device') }}
               </button>
             </div>
           </div>
@@ -317,7 +309,7 @@ onBeforeUnmount(() => {
   height: max(100cqh, 100cqw);
   transition: opacity 0.4s;
 }
-.focus .world {
+.fallback .world {
   opacity: 0.06;
 }
 .landscape {
@@ -377,7 +369,7 @@ onBeforeUnmount(() => {
 .rig > :not(.glass) {
   visibility: hidden;
 }
-.focus .rig > :not(.glass) {
+.fallback .rig > :not(.glass) {
   visibility: visible;
 }
 .glass {
@@ -619,7 +611,6 @@ em {
   text-wrap: pretty;
 }
 .choices {
-  gap: 25px;
   margin-top: 34px;
   font-size: 15px;
   font-weight: 600;
@@ -633,12 +624,6 @@ em {
 .choices button:hover {
   color: var(--primary-hover);
   transform: translateY(-2px);
-}
-.choices .toggle {
-  color: var(--text-secondary);
-}
-.toggle svg {
-  width: 17px;
 }
 .scroll {
   position: absolute;
@@ -703,7 +688,6 @@ em {
   }
   .choices {
     margin-top: 18px;
-    gap: 18px;
   }
   .choices .action {
     padding: 10px 18px;
@@ -738,12 +722,6 @@ em {
   }
 }
 @media (max-width: 430px) {
-  .choices .next span {
-    display: none;
-  }
-  .choices {
-    gap: 10px;
-  }
   .choices button {
     min-height: 44px;
   }
