@@ -147,18 +147,14 @@ function selectScene(scene) {
 </template>
 <style scoped lang="less">
 .theater {
-  background: #101113;
-  color: #f5f5f7;
-  --primary-strong: #78e3cf;
-  --primary-action: #78e3cf;
-  --primary-action-text: #091917;
-  --primary-action-hover: #a7efdf;
+  background: var(--background-secondary);
+  color: var(--text-primary);
   h2,
   h3 {
     color: inherit;
   }
   h2 {
-    font-size: clamp(34px, 4vw, 58px);
+    font-size: var(--home-heading);
     letter-spacing: -0.04em;
     margin: 0;
   }
@@ -168,19 +164,19 @@ function selectScene(scene) {
   .links a.action {
     color: var(--primary-action-text);
     padding: 11px 19px;
-    border-radius: 99px;
+    border-radius: 12px;
   }
 }
 .choices {
   display: flex;
   gap: clamp(12px, 3vw, 44px);
   margin: 20px 0 0;
-  border-bottom: 1px solid #ffffff29;
+  border-bottom: 1px solid var(--border-color);
   flex-wrap: wrap;
 }
 .theater .choices button {
   background: none;
-  color: #b1b2b8;
+  color: var(--text-secondary);
   font-size: 16px;
   font-weight: 500;
   padding: 14px 0;
@@ -192,7 +188,7 @@ function selectScene(scene) {
   }
   &:hover,
   &[aria-pressed='true'] {
-    color: white;
+    color: var(--primary-strong);
   }
   &[aria-pressed='true']::after {
     content: '';
@@ -217,18 +213,18 @@ function selectScene(scene) {
 }
 .description {
   small {
-    color: #a9aaae;
+    color: var(--primary-strong);
     font-weight: 500;
   }
   h3 {
-    font-size: clamp(32px, 3.2vw, 48px);
+    font-size: clamp(26px, 2.6vw, 38px);
     line-height: 1.21;
     text-wrap: balance;
     letter-spacing: -0.04em;
     margin: 16px 0;
   }
   p {
-    color: #bfc0c6;
+    color: var(--text-secondary);
     font-size: 17px;
   }
   .note {
@@ -236,7 +232,7 @@ function selectScene(scene) {
   }
 }
 #docs {
-  border-top: 1px solid #ffffff29;
+  border-top: 1px solid var(--border-color);
   padding-top: 28px;
 }
 @media (max-width: 850px) {

@@ -241,7 +241,7 @@ function chooseKey(n) {
 </template>
 <style scoped lang="less">
 .demo {
-  border-radius: 0;
+  border-radius: 22px;
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 55%, #2b2d35, #101113 78%);
   color: #f5ffff;

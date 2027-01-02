@@ -4,7 +4,7 @@ import { translations } from './i18n.js'
 import { showcaseContent } from './showcase.js'
 import sponsorsData from './sponsors.json'
 import { DEFAULT_EGG_CLICKS, getEggEntry, getRandomEggEntry } from './eggs/index.js'
-import PlayIntro from './components/PlayIntro.vue'
+import DayStory from './components/DayStory.vue'
 import Scenarios from './components/Scenarios.vue'
 import TechnologyAdoption from './components/TechnologyAdoption.vue'
 import Company from './components/Company.vue'
@@ -469,9 +469,9 @@ const closeEggRoom = () => {
       </div>
     </header>
 
-    <main>
+    <main :class="{ 'home-page': !page }">
     <template v-if="!page">
-    <PlayIntro :en="en" />
+    <DayStory :en="en" />
     <StreamingGuide :lang="currentLang" :host-url="downloadLinks.windows" :mirror-url="downloadLinks.mirror" :project-url="GITHUB_REPO_URL" :resolve-host-download="resolveSunshineDownload" />
 
     <Scenarios :lang="lang" />
@@ -865,7 +865,7 @@ const closeEggRoom = () => {
           <p>{{ t.footer.copyright }}</p>
           <div class="beian-row">
             <span class="beian-item">
-              <img src="/police-badge.webp" :alt="t.footer.policeBadgeAlt" class="beian-badge" loading="lazy" decoding="async" />
+              <img :src="'/police-badge.webp'" :alt="t.footer.policeBadgeAlt" class="beian-badge" loading="lazy" decoding="async" />
               <span>{{ t.footer.policePlaceholder }}</span>
             </span>
             <a :href="t.footer.icpLink" class="beian-item" target="_blank" rel="noopener">
