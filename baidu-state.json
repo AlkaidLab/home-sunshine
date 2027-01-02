@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "commit": "e3d923b2d56a71508a00474b53af69202d22fbf6",
+  "commit": "139e81030e1581657d686d191d29fddb342ab4e1",
   "pages": {
-    "https://www.alkaidlab.com/": "4cbca43526ef49bf30cf0aee3da9ecbd9ec882a968fe640fc8f183da8407658b",
+    "https://www.alkaidlab.com/": "15d3525685ee4bb802e1f24eea248d9c1463aa547825126b41e0969c45fca5ba",
     "https://www.alkaidlab.com/en/": "cf10d6ac9880423983b678eb4de02fde63e11d959b02b3485553a2e49a757948",
     "https://www.alkaidlab.com/audio-haptics-demo": "b627d222cee99d5cc91b9608c67aaa9fb82c110354e1cc9a279cddf6ae0ce599",
     "https://www.alkaidlab.com/docs/clients/advanced-video": "202008a5ff95944b4afb1b9de802a244465930ae100c1a618fae602f0ab66556",
@@ -10,9 +10,9 @@
     "https://www.alkaidlab.com/docs/clients/controllers": "969d0f98d08d01dd603af54a49e182000a5ed25d8dd5e4835c417efdef2df735",
     "https://www.alkaidlab.com/docs/clients/crown": "34a5e6a938f3aa7cc79a0eb7c49b84b4f11cc5da5276f8d27989aee137aecf0a",
     "https://www.alkaidlab.com/docs/clients/desktop": "453f12638a765c56b1e8de58e03cb7a796984a581fbe3d523773027c3f054678",
-    "https://www.alkaidlab.com/docs/clients/harmony-apple": "76bfcb94248cb24d02a64826745661931a33985830bf1b68b738d83f276b609c",
+    "https://www.alkaidlab.com/docs/clients/harmony-apple": "795a79d62c072e33351010423356eb9e9315ff68c17b4b37245a6bac4fdf510e",
     "https://www.alkaidlab.com/docs/clients/": "255cf3e891d2259dbf6361ae3e1fb8f6e306d8ad0cae817eb7aad9aef65038e7",
-    "https://www.alkaidlab.com/docs/clients/settings": "0940f5a4b79376a8ae92c0c459ba27384ca56ea0b701cba5d2535914aba2a588",
+    "https://www.alkaidlab.com/docs/clients/settings": "df2d7994059586f7d73a7a3cf1a3af2eec50629d87d7c64f946df849a60e3468",
     "https://www.alkaidlab.com/docs/dolby-vision-dev-journal-zh": "260327ef2c1f92263e8745b05e4c121c52251eb4237950917e79356bea665a4c",
     "https://www.alkaidlab.com/docs/en/getting-started/": "02d3d975fa77bef8dbf53368129ff8eb38a3a2194f339c0e606c7322ce6cc9bb",
     "https://www.alkaidlab.com/docs/getting-started/": "3d0873ddea20fb6c967f958ec31b4d38f39c31b5a3d9b160c5191fad18b22f60",
@@ -39,13 +39,13 @@
     "https://www.alkaidlab.com/docs/troubleshooting/": "a0eb86445f9137261da03ca6806d922a2d40d08e390811fb6489a614bc70b645",
     "https://www.alkaidlab.com/docs/troubleshooting/logs": "6f267ceb89ba416d51a42024810ad67b0319f5b1cc603696ba7f4d24a145fe31",
     "https://www.alkaidlab.com/docs/troubleshooting/performance": "6307de600ec1e41a4ed160d165ec1afc1125253ccb7dbd578b20201e07427719",
-    "https://www.alkaidlab.com/docs/clients/input": "72e90a5bc502ecd2717bb8d34b8021eee61096bdb565aca857d67d4e31d9de04",
-    "https://www.alkaidlab.com/docs/clients/pyrowave": "003c8c53e810d723fe9d62b0e3f5821e3130dd5c119551356b39b0ef8fb6affb",
+    "https://www.alkaidlab.com/docs/clients/input": "ed6aca7e545e2a44f7d25f9e2eb2368c1609a6f01d66c37c31c2f56fabbd3201",
+    "https://www.alkaidlab.com/docs/clients/pyrowave": "a5e333773aed72cd123c0054188977d16529b489eb9c8eb1cdf26811f47a8fd2",
     "https://www.alkaidlab.com/docs/clients/spatial-audio": "aee81eae2a957ed20bd0cc45b54d691b2f36d12faf347ba2132084ef3871b19f",
     "https://www.alkaidlab.com/docs/getting-started/presets": "450744e08b9385db6b0966b4339c702e6175b2a8291e516325a0d343dea621ce",
     "https://www.alkaidlab.com/docs/server/usb-forwarding": "562624fd09d15e20f612b8e528d1671125b7ab28fa4b96fbb40c5e79974c3985",
     "https://www.alkaidlab.com/docs/server/usb-stream": "1dcc60561660b67a50e1367a317ff8697342ae309cbb13966714a8c7c1856b69",
-    "https://www.alkaidlab.com/about/": "267df58dabf9005d0f41cec87b46cb591491f8e61943829f95e8b50d7ef7218b",
-    "https://www.alkaidlab.com/business/": "dfaa2072996a953dd3e84c5579030ff2b4c152b3750aea9614c10f58cc76ddb6"
+    "https://www.alkaidlab.com/about/": "b89edfd1f4eb08e70d6702fb2019c72247a0de0806dc1fd43c32f39ce941483d",
+    "https://www.alkaidlab.com/business/": "d2c5fdb465d260ea38e1980ea008819ab2304d4d1b555345eb206f4510c3d79d"
   }
 }
