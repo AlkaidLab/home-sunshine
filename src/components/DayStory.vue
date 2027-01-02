@@ -16,6 +16,7 @@ const stage = ref(null)
 const current = ref(0)
 const requested = ref(new Set([0]))
 const ready = new Set()
+const failed = ref(new Set())
 let lastReady = 0
 const step = 0.78
 let frame
@@ -44,6 +45,7 @@ function pet(n) {
 }
 let layers = []
 function loaded(n) {
+  failed.value.delete(n)
   ready.add(n)
   schedule()
 }
@@ -133,7 +135,7 @@ onBeforeUnmount(() => {
     class="day"
     ref="story"
     :style="{ '--length': 1 + (stops.length - 1) * step + 0.24 }"
-    :class="{ english: en, focus: focusMode }"
+    :class="{ english: en, focus: focusMode || failed.has(current) }"
   >
     <div ref="stage" class="canvas">
       <div class="window">
@@ -142,14 +144,17 @@ onBeforeUnmount(() => {
             <div class="viewpoint" :style="stop.framing">
               <img
                 v-if="requested.has(n)"
+                sizes="(max-aspect-ratio: 11/10), (max-width: 760px) min(100vw, 63svh), min(60vw, 115svh)"
+                :srcset="stop.image.replace('.webp', '-864.webp') + ' 864w, ' + stop.image + ' 1254w'"
                 :src="stop.image"
                 :fetchpriority="n === 0 ? 'high' : 'auto'"
                 decoding="async"
                 alt=""
                 @load="loaded(n)"
+                @error="failed.add(n)"
               />
               <button
-                v-if="stop.cat && !focusMode"
+                v-if="stop.cat && !focusMode && !failed.has(n)"
                 class="cat"
                 :class="{ sleepy: sleepy === n }"
                 :style="{ left: stop.cat[0] + '%', top: stop.cat[1] + '%' }"
@@ -219,7 +224,7 @@ onBeforeUnmount(() => {
               <button v-else class="next" @click="go(n + 1)">
                 {{ pick('下一站', 'Next stop') }}<span> · {{ stops[n + 1].name }}</span> →
               </button>
-              <button class="toggle" :aria-pressed="focusMode" @click="focusMode = !focusMode">
+              <button v-if="!failed.has(n)" class="toggle" :aria-pressed="focusMode" @click="focusMode = !focusMode">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="2" y="4" width="20" height="14" rx="3" />
                   <path d="M8 21h8M12 18v3" />
